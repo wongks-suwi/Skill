@@ -1,0 +1,21 @@
+{
+  "name": "wongks-skills",
+  "metadata": {
+    "description": "Personal skills marketplace. Includes the watch plugin (video frames + transcript) from bradautomates/claude-video."
+  },
+  "owner": {
+    "name": "wongks-suwi"
+  },
+  "plugins": [
+    {
+      "name": "watch",
+      "description": "Watch a video (URL or local path). Downloads with yt-dlp, extracts frames with ffmpeg, transcribes via captions or Whisper.",
+      "author": {
+        "name": "Bradley Bonanno"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/bradautomates/claude-video"
+    }
+  ]
+}
