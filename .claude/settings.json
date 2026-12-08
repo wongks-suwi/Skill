@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "wongks-skills": {
+      "source": {
+        "source": "github",
+        "repo": "wongks-suwi/Skill"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "watch@wongks-skills": true
+  }
+}
