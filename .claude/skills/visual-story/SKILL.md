@@ -78,6 +78,14 @@ Set `"voice"` in story.json:
   computer's version of that scene.
 - left out: silent, with captions.
 
+**Record once, use in every clip** (free, runs on this machine, uploads nothing). Ask the user for 6-12
+seconds of clear speech in a quiet room and the exact words they said. Put the file in the story folder:
+`"narrator": {"clone": "me.m4a", "cloneText": "คำที่พูดในไฟล์"}` with `"voice": "scenes"`, then run `voice`.
+It needs `pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu` and then
+`pip install f5-tts`, in a venv named by `STORY_PYTHON`; the model is a 1.4 GB download on first use. Without
+a graphics card each scene takes a few minutes, so run it in the background. Keep the sample for next time.
+Let the user hear the result before rendering. The model is F5-TTS-THAI by VIZINTZOR, CC BY 4.0.
+
 Say when a voice is computer-made if the user asks, and never clone anyone's voice but the user's own.
 
 ## What it cannot do
