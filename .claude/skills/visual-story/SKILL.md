@@ -1,0 +1,87 @@
+---
+name: visual-story
+description: >-
+  Turn a story, tip or idea into a finished vertical video (Reels, TikTok, Shorts) without the user
+  appearing on camera: Thai script, 3D animated characters that act it out (eat, sit, stand, walk, bow,
+  look around, talk), Thai narration, captions, cover and post text, all with free tools. Use whenever the
+  user wants a faceless video, an animated or cartoon explainer, a 3D character clip, or says things like
+  "มีเรื่องอยากเล่าแต่ไม่อยากออกกล้อง", "ทำคลิปให้หน่อย", "ทำวิดีโอเล่าเรื่อง", "ทำการ์ตูน/แอนิเมชัน",
+  "คลิปไม่เห็นหน้า", "พากย์เสียงให้ด้วย". Not for editing footage the user already filmed.
+---
+
+# visual-story
+
+The user has something to tell and does not want to be filmed. They give the idea; you return a clip they
+can post. Everything here is free: no accounts, no keys. Talk to them in their language, plainly.
+
+`scripts/story.cjs` does the making. You write the script and direct the characters.
+
+```bash
+S=<this folder>/scripts/story.cjs
+node $S voice  <story>   # narration, one file per scene   (needs: pip install edge-tts)
+node $S styles <story>   # scene 1 in every look           -> out/styles.png
+node $S sheet  <story>   # one still per scene             -> out/sheet.png
+node $S motion <story>   # a frame every 0.4 s             -> out/motion.jpg
+node $S video  <story>   # -> out/video.mp4 (1080x1920) and out/cover.jpg
+```
+
+It needs ffmpeg, Node and Playwright with Chromium. If `python3` lacks edge-tts, make a venv and point
+`STORY_PYTHON` at its Python. A 30-second 3D clip takes roughly 7 minutes to render on 4 cores without a
+graphics card, so run `video` in the background and settle everything with `sheet` and `motion` first.
+
+## Steps
+
+1. **Find the one thing the story says.** If the idea is thin, ask one question: what happened, or what do
+   people get wrong? Check any fact you state (health, money, law) and phrase it no more strongly than the
+   source does.
+2. **Write the script**: 5-7 scenes, 20-45 seconds. Thai narration runs near 11 consonants-and-vowels a
+   second, so 30 seconds is about 6 lines of 45-60 characters. Scene 1 is the hook: a question or a
+   surprise, already in motion on the first frame. One idea per scene. The last scene asks for something
+   small. Write the way people talk; read it aloud in your head.
+3. **Make the story folder** outside the skill, in the user's working directory: copy
+   `examples/eat-slow/story.json` and rewrite it. Read `references/directing.md` first; it lists every
+   character, action, prop and set, and what makes acting readable.
+4. **Voice, then look.** Run `voice` first because its length sets the timing of every scene. Run `styles`
+   and show the picture so the user can choose, unless they already did.
+5. **Check before rendering.** Look at `sheet` for layout and `motion` for acting. Fix what you see: a hand
+   inside a head, a caption over a face, an action the scene ends before. Heed every `note:` printed.
+6. **Render, watch, deliver.** Pull a few frames from the finished video and confirm it has sound. Send
+   `video.mp4` and `cover.jpg`, with post text: a first line that works alone, 2-3 short lines, and 3-5
+   specific hashtags.
+
+If the user is away or said to just make it, choose for them, say what you chose, and deliver the clip.
+
+## Looks
+
+| Name | Feel | Good for |
+|---|---|---|
+| `clay` | soft hand-made clay | everyday life, food, family (the default) |
+| `toon` | bold outlines, bright | jokes, kids, energy |
+| `toy` | shiny vinyl figure | products, shops, trends |
+| `paper` | folded low-poly | history, nature, calm explaining |
+| `night` | moonlight and warm lamp | sleep, feelings, late-night stories |
+
+These five are 3D and characters really act. There are also five flat looks, `sticker`, `sketch`, `pastel`,
+`comic` and `chalk`, for diagrams and lists; drawings there only pop in, float or draw themselves, so do
+not choose them when the user asked for movement. `references/flat-art.md` covers drawing for them.
+
+## Voice
+
+Set `"voice"` in story.json:
+
+- `"scenes"`: one file per scene. `voice` makes them in `voice/auto/` with a Microsoft Edge voice: `th-TH-NiwatNeural` (male) or `th-TH-PremwadeeNeural` (female). The script text goes to
+  Microsoft's free online service, which sometimes refuses one voice for a while; try the other. Match
+  ครับ/ค่ะ to the voice. Where the voice misreads a word, give that scene a `"tts"` spelling.
+- `"my-voice.m4a"`: the user's own recording of the whole script. Give them the lines to read with a
+  one-second pause between scenes; the cuts land in those pauses. Per-scene phone recordings also work:
+  save them as `voice/1.m4a` and so on, and use `"scenes"`. A recording there replaces the
+  computer's version of that scene.
+- left out: silent, with captions.
+
+Say when a voice is computer-made if the user asks, and never clone anyone's voice but the user's own.
+
+## What it cannot do
+
+Be straight about this when it matters: characters are stylised toys built from simple shapes, not
+photoreal people, and cannot look like a specific person. Fingers do not move. New actions and props are a
+few lines each in `scripts/actors.js`, so add what a story needs rather than bending the story.

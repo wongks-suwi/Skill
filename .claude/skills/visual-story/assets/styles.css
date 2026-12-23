@@ -1,0 +1,76 @@
+/* Every look. 2D art uses only these variables, so one drawing re-skins to every style:
+   --ink outline/text  --paper light surface  --c1..--c5 colours  --soft quiet tint */
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--font);color:var(--ink);font-weight:600}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+.bg,.scene{position:absolute;inset:0}
+.tag{position:absolute;left:80px;top:220px;font-size:38px;line-height:1.5;padding:4px 26px}
+.title{position:absolute;left:80px;top:310px;width:920px}
+.title .line{display:table;white-space:nowrap;line-height:1.42}
+.art{position:absolute;left:60px;top:640px;width:960px;height:760px}
+.art svg,.art img{width:100%;height:100%;overflow:visible;object-fit:contain;display:block}
+.art text{font-family:var(--font);font-weight:600;fill:var(--ink)}
+.caps{position:absolute;left:80px;right:80px;top:1470px;height:150px;display:flex;align-items:center;justify-content:center}
+.cap{position:absolute;font-size:48px;line-height:1.45;padding:8px 30px;text-align:center;max-width:900px;text-wrap:balance}
+.label{position:absolute;font-size:64px;line-height:1.4;padding:10px 36px;border-radius:26px;background:var(--c2);white-space:nowrap}
+
+/* 1. sticker: paper cut-outs on a cutting mat */
+.sticker{--font:'Mitr';--ink:#26302c;--paper:#fffdf6;--soft:#dfe9df;--c1:#ff7a59;--c2:#ffcf3f;--c3:#5cb8e6;--c4:#f48fb1;--c5:#7a4b35;background:#1f6b50}
+.sticker .bg{background:
+ linear-gradient(#ffffff1c 2px,transparent 2px) 0 0/216px 216px,linear-gradient(90deg,#ffffff1c 2px,transparent 2px) 0 0/216px 216px,
+ linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/43.2px 43.2px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/43.2px 43.2px}
+.sticker .tag{background:var(--paper);border-radius:8px;rotate:-2deg}
+.sticker .line{background:var(--paper);padding:0 32px;border-radius:10px;box-shadow:0 8px 14px #0005;margin-bottom:10px;rotate:-1.6deg}
+.sticker .line:nth-child(even){rotate:1.2deg;margin-left:16px}
+.sticker .line.mark{background:var(--c2)}
+.sticker .piece{filter:url(#cut)}
+.sticker .cap{background:#0f3a2bee;color:#fff;border-radius:18px}
+
+/* 2. sketch: ink line drawing on cream, calm and explanatory */
+.sketch{--font:'IBM Plex Sans Thai';--ink:#25282b;--paper:#fffdf8;--soft:#d5dfcb;--c1:#e58a3c;--c2:#efc46a;--c3:#2f7f86;--c4:#e7a79b;--c5:#8a5a3c;background:#f3eee3}
+.sketch .bg{background:radial-gradient(#25282b14 1.5px,transparent 2px) 0 0/30px 30px}
+.sketch .tag{color:var(--c3);padding-left:0}
+.sketch .tag::before{content:'';display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c3);margin-right:16px}
+.sketch .line.mark{color:var(--c3);border-bottom:8px solid var(--c3);line-height:1.36}
+.sketch .art{border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);background:#fffdf8}
+.sketch .cap{background:var(--ink);color:#fff;border-radius:6px}
+
+/* 3. pastel: soft, round, cute */
+.pastel{--font:'Mali';--ink:#553a55;--paper:#ffffff;--soft:#c5ecd9;--c1:#ff9fae;--c2:#ffe08a;--c3:#9cccf5;--c4:#d9b8f2;--c5:#a9775f;background:#ffd5e3}
+.pastel .bg{background:
+ radial-gradient(ellipse 760px 330px at 22% 1900px,#bfe8d2 99%,transparent),radial-gradient(ellipse 860px 380px at 88% 1920px,#a9dfc4 99%,transparent),
+ radial-gradient(circle 46px at 850px 190px,#fff 97%,transparent),radial-gradient(circle 62px at 912px 176px,#fff 97%,transparent),radial-gradient(circle 42px at 972px 194px,#fff 97%,transparent)}
+.pastel .tag{background:#fff;border:4px solid var(--ink);border-radius:40px}
+.pastel .line{-webkit-text-stroke:16px #fff;paint-order:stroke fill;stroke-linejoin:round}
+.pastel .line.mark{color:#c93f75}
+.pastel .cap{background:#fff;border:4px solid var(--ink);border-radius:40px}
+
+/* 4. comic: loud halftone panels */
+.comic{--font:'Mitr';--ink:#17171c;--paper:#ffffff;--soft:#ffe9a8;--c1:#ff4b3e;--c2:#ffd400;--c3:#1fa2ff;--c4:#ff8ac2;--c5:#8a4b2a;background:#ffd400}
+.comic .bg{background:radial-gradient(#ff9d0088 7px,transparent 8px) 0 0/34px 34px,radial-gradient(#ff9d0088 7px,transparent 8px) 17px 17px/34px 34px}
+.comic .tag{background:var(--ink);color:#fff}
+.comic .line{background:#fff;border:7px solid var(--ink);padding:0 30px;margin-bottom:12px;box-shadow:12px 12px 0 var(--ink)}
+.comic .line.mark{background:var(--c1);color:#fff;margin-left:20px}
+.comic .cap{background:#fff;border:6px solid var(--ink)}
+/* 5. chalk: classroom board */
+.chalk{--font:'Mali';--ink:#f4f1e6;--paper:#3c4a44;--soft:#4b5b54;--c1:#e8796b;--c2:#c9a33f;--c3:#4f93b8;--c4:#b9718f;--c5:#8a6248;background:#2b3833}
+.chalk .bg{border:26px solid #a87845;background:radial-gradient(ellipse 700px 300px at 30% 40%,#ffffff0c,transparent),radial-gradient(ellipse 600px 400px at 80% 75%,#ffffff0a,transparent)}
+.chalk .line.mark{color:#ffe27a}
+.chalk .tag{border:4px dashed #f4f1e6aa;border-radius:16px}
+.chalk .cap{background:#18211dee;border-radius:18px}
+
+/* 3D looks: the picture comes from actors.js, these dress the words */
+.clay{--font:'Mali';--ink:#5b3527;--c1:#e2725b;--c2:#ffe3a3;background:#f6c9a8}
+.toon{--font:'Mitr';--ink:#3b2a2a;--c1:#ff5b4a;--c2:#fff;background:#ffe08a}
+.toy{--font:'Mitr';--ink:#28407c;--c1:#ff5c77;--c2:#fff2a8;background:#b9d3ff}
+.paper{--font:'IBM Plex Sans Thai';--ink:#3f342a;--c1:#b9502f;--c2:#fff8e8;background:#e9dfcb}
+.night{--font:'Mali';--ink:#2a2a5c;--c1:#ffd98f;--c2:#ffd98f;background:#323a78}
+.clay .tag,.toon .tag,.toy .tag,.paper .tag,.night .tag{background:#fff;border-radius:40px}
+.clay .line,.toon .line,.toy .line,.night .line{-webkit-text-stroke:18px #fff;paint-order:stroke fill;stroke-linejoin:round}
+.night .line{color:#fff;-webkit-text-stroke-color:#262c5e}
+.clay .mark,.toon .mark,.toy .mark,.paper .mark,.night .mark{color:var(--c1)}
+.toon .line{-webkit-text-stroke-color:#3b2a2a;color:#fff}.toon .line.mark{color:#ffd23c}
+.paper .line.mark{border-bottom:8px solid var(--c1);line-height:1.34}
+.clay .cap,.toon .cap,.toy .cap,.paper .cap,.night .cap{background:#1f1a24d9;color:#fff;border-radius:22px}
+.toon .label,.toy .label{box-shadow:0 0 0 7px var(--ink)}

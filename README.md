@@ -15,3 +15,17 @@ Then ask Claude to use the `watch` skill on a video URL or file.
 Requires `ffmpeg`, `yt-dlp`, and Python 3.10+ on your machine.
 
 `watch` is from [bradautomates/claude-video](https://github.com/bradautomates/claude-video) (MIT, see `skills/watch/LICENSE`).
+
+## visual-story
+
+Tell a story without going on camera: `.claude/skills/visual-story` turns an idea into a vertical video with 3D
+characters that act it out, Thai narration, captions and a cover. All free tools, no accounts or keys.
+
+Open this repo in Claude Code and say, for example, "ทำคลิป 30 วินาที เรื่องกินช้า ๆ ดีกว่า ไม่ต้องออกกล้อง".
+
+- 10 looks: 3D `clay`, `toon`, `toy`, `paper`, `night`; flat `sticker`, `sketch`, `pastel`, `comic`, `chalk`
+- 6 characters: cat, dog, rabbit, bear, girl, boy
+- Voice: a free computer voice, your own recording, or none
+
+Needs `ffmpeg`, Node with Playwright, and `pip install edge-tts` for the computer voice. Bundles
+[three.js](https://threejs.org) (MIT) and the Mitr, Mali and IBM Plex Sans Thai fonts (OFL).

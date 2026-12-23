@@ -1,0 +1,93 @@
+// Runs in the page. Every movement is a paused Web Animation, so seek(t) always draws the same frame.
+const {scenes, style, cast, env, q} = DATA;
+import {makeWorld, LOOKS} from './actors.js';
+const NS = 'http://www.w3.org/2000/svg';
+const stage = document.getElementById('stage');
+stage.className = style;
+stage.innerHTML = '<div class="bg"></div>';
+let draw3d = () => {};
+if (LOOKS[style]) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; stage.append(c);
+  draw3d = makeWorld(c, style, scenes, cast, env, q);
+}
+const anims = [];
+const run = (el, frames, at, dur, opt = {}) => {
+  const a = el.animate(frames, {delay: at * 1000, duration: dur * 1000, fill: 'both', easing: 'cubic-bezier(.2,.8,.3,1)', ...opt});
+  a.pause(); anims.push(a);
+};
+const POP = 'cubic-bezier(.3,1.6,.5,1)';
+const IN = {
+  pop: [{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'scale(1)'}],
+  rise: [{opacity: 0, transform: 'translateY(90px)'}, {opacity: 1, transform: 'none'}],
+  drop: [{opacity: 0, transform: 'translateY(-140px)'}, {opacity: 1, transform: 'none'}],
+  left: [{opacity: 0, transform: 'translateX(-220px)'}, {opacity: 1, transform: 'none'}],
+  right: [{opacity: 0, transform: 'translateX(220px)'}, {opacity: 1, transform: 'none'}],
+  fade: [{opacity: 0}, {opacity: 1}],
+};
+const LOOP = {
+  float: [[{transform: 'translateY(-9px)'}, {transform: 'translateY(9px)'}], 1.5],
+  wiggle: [[{transform: 'rotate(-4deg)'}, {transform: 'rotate(4deg)'}], .7],
+  pulse: [[{transform: 'scale(1)'}, {transform: 'scale(1.07)'}], .7],
+  spin: [[{transform: 'rotate(0)'}, {transform: 'rotate(360deg)'}], 6],
+};
+const el = (cls, parent, text) => {
+  const e = document.createElement('div'); e.className = cls; parent.append(e);
+  if (text) e.textContent = text;
+  return e;
+};
+const wrap = (node, cls) => {
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls);
+  node.replaceWith(g); g.append(node);
+  g.style.transformBox = 'fill-box'; g.style.transformOrigin = node.dataset.origin || 'center';
+  return g;
+};
+
+function build() {
+  scenes.forEach((s, i) => {
+    const last = i === scenes.length - 1, box = el('scene', stage);
+    // Scene 1 starts already on screen: frame 0 is what people see before they decide to stay.
+    if (i) run(box, [{opacity: 0}, {opacity: 1}], s.start, .2);
+    if (!last) run(box, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-60px)'}], s.end - .2, .2, {fill: 'forwards', easing: 'ease-in'});
+    if (s.tag) el('tag', box, s.tag);
+    const title = el('title', box);
+    const lines = (s.title || []).map(l => {
+      const mark = l.startsWith('*');
+      return el('line' + (mark ? ' mark' : ''), title, l.replace(/^\*/, ''));
+    });
+    let size = 112; // largest size at which every line fits its column and stays clear of the art
+    do title.style.fontSize = --size + 'px';
+    while (size > 40 && (lines.some(l => l.offsetWidth + l.offsetLeft > 920) || title.offsetHeight > 305));
+    s.titleSize = size;
+    lines.forEach((l, k) => run(l, IN.pop, i ? s.start + .1 + k * .22 : -.4, .45, {easing: POP}));
+
+    if (s.art) {
+      const art = el('art', box); art.innerHTML = s.art;
+      if (!art.querySelector('svg')) run(art, IN.rise, s.start + .3, .5);
+      art.querySelectorAll('[data-in],[data-loop]').forEach(n => {
+        const at = s.start + Number(n.dataset.at || (i ? .5 : 0)), kind = n.dataset.in;
+        if (LOOP[n.dataset.loop]) {
+          const [f, d] = LOOP[n.dataset.loop], spin = n.dataset.loop === 'spin';
+          run(wrap(n, ''), f, s.start, d, {iterations: 999, direction: spin ? 'normal' : 'alternate', easing: spin ? 'linear' : 'ease-in-out'});
+        }
+        const outer = wrap(n.dataset.loop ? n.parentNode : n, n.hasAttribute('data-flat') ? '' : 'piece');
+        if (n.dataset.origin) outer.style.transformOrigin = n.dataset.origin;
+        if (kind === 'draw') {
+          const shapes = n.matches('path,line,polyline,circle') ? [n] : n.querySelectorAll('path,line,polyline,circle');
+          run(outer, IN.fade, at, .05);
+          shapes.forEach(p => { p.setAttribute('pathLength', 1); p.style.strokeDasharray = 1; run(p, [{strokeDashoffset: 1}, {strokeDashoffset: 0}], at, .9, {easing: 'ease-in-out'}); });
+        } else if (IN[kind]) run(outer, IN[kind], at, .5, {easing: kind === 'pop' ? POP : undefined});
+      });
+    }
+    (s.labels || []).forEach(l => {
+      const at = s.start + (l.at ?? .5), n = el('label', box, l.text); n.style.left = l.x + 'px'; n.style.top = l.y + 'px';
+      run(n, [{opacity: 0, transform: 'translate(-50%,-50%) scale(.3)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'translate(-50%,-50%) scale(1)'}], at, .45, {easing: POP});
+      if (l.until) run(n, [{opacity: 1}, {opacity: 0}], s.start + l.until, .2, {fill: 'forwards'});
+    });
+    const caps = el('caps', box);
+    s.caps.forEach(c => run(el('cap', caps, c.text), [{opacity: 1}, {opacity: 1}], c.start, c.end - c.start, {fill: 'none'}));
+    caps.querySelectorAll('.cap').forEach(c => { c.style.opacity = 0; });
+  });
+}
+window.seek = t => { anims.forEach(a => { a.currentTime = t * 1000; }); draw3d(t); };
+window.ready = Promise.all(['Mitr', 'IBM Plex Sans Thai', 'Mali'].flatMap(f => ['ก', 'A'].map(c => document.fonts.load(`600 40px "${f}"`, c))))
+  .then(() => { build(); seek(0); return scenes.map(s => s.titleSize); });

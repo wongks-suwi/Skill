@@ -1,0 +1,82 @@
+{
+  "style": "clay",
+  "voice": "scenes",
+  "narrator": {"voice": "th-TH-NiwatNeural", "rate": "-2%"},
+  "cast": {
+    "mew": {"kind": "cat", "scarf": "#e2574c"},
+    "poi": {"kind": "rabbit", "shirt": "#7fa8d9"}
+  },
+  "scenes": [
+    {"tag": "เรื่องเล่าบนโต๊ะอาหาร",
+     "title": ["กินหมดชามแล้ว","*ทำไมยังไม่อิ่ม?"],
+     "say": "เคยเป็นไหมครับ กินหมดชามแล้ว | แต่ทำไมยังไม่อิ่มสักที",
+     "set": "kitchen",
+     "camera": "close",
+     "place": {"mew":{"sit":true,"z":-0.35}},
+     "props": [
+        {"kind": "stool", "z": -0.35},
+        {"kind": "table", "z": 0.32},
+        {"kind": "bowl", "y": 0.66, "z": 0.2, "empty": 2.4}],
+     "do": [
+        {"who": "mew", "do": "eat", "at": 0, "for": 2.5, "speed": 2.4},
+        {"who": "mew", "do": "look", "side": "both", "at": 2.4, "for": 1.6}]},
+    {"title": ["5 นาที หมดเกลี้ยง","*แล้วก็ขอเพิ่ม"],
+     "say": "เจ้าเหมียวกินรวดเดียว | หมดเกลี้ยงในห้านาที | แล้วก็ลุกไปหาชามที่สองทันที",
+     "set": "kitchen",
+     "orbit": 14,
+     "place": {"mew":{"sit":true,"x":-0.35,"z":-0.3}},
+     "props": [
+        {"kind": "stool", "x": -0.35, "z": -0.3}],
+     "do": [
+        {"who": "mew", "do": "rub", "at": 0.1, "for": 1.4},
+        {"who": "mew", "do": "stand", "at": 1.5},
+        {"who": "mew", "do": "walk", "to": 0.7, "toz": 0.45, "at": 2.5, "for": 1.4},
+        {"who": "mew", "do": "turn", "to": -10, "at": 3.9}]},
+    {"title": ["ท้องส่งข่าวช้า","*ราว 20 นาที"],
+     "say": "ความจริงคือ | ท้องต้องใช้เวลาราวยี่สิบนาที | กว่าจะส่งสัญญาณบอกสมอง ว่าอิ่มแล้ว",
+     "set": "studio",
+     "place": {"mew":{"x":-0.45,"face":12}},
+     "props": [
+        {"kind": "clock", "x": 0.72, "y": 1.75, "z": 0, "size": 1.25, "from": 12, "to": 12.333, "at": 1, "for": 3}],
+     "labels": [{"text":"+20 นาที","x":785,"y":1130,"at":2.6}],
+     "do": [
+        {"who": "mew", "do": "think", "at": 0.1, "for": 3.3},
+        {"who": "mew", "do": "idea", "at": 3.6, "for": 1.8}]},
+    {"title": ["รู้ตัวอีกที","*แน่นท้องไปแล้ว"],
+     "say": "พอรู้ตัวอีกที ก็กินเกินไปแล้ว | นั่งแน่นท้อง ลุกแทบไม่ไหว",
+     "set": "room",
+     "place": {"mew":{"sit":true,"z":-0.2}},
+     "props": [
+        {"kind": "sofa", "z": -0.25}],
+     "do": [
+        {"who": "mew", "do": "rub", "at": 0, "for": 2.2},
+        {"who": "mew", "do": "shake", "at": 2.3, "for": 1.2},
+        {"who": "mew", "do": "sad", "at": 3.4, "for": 2}]},
+    {"title": ["กินช้าลงอีกนิด","*เคี้ยวให้ละเอียด"],
+     "say": "ลองทำแบบเจ้าปุย กินคำเล็ก ๆ | เคี้ยวช้า ๆ แล้วจิบน้ำบ้าง | ก็อิ่มพอดี โดยไม่ต้องเติม",
+     "set": "kitchen",
+     "camera": "wide",
+     "place": {"poi":{"sit":true,"x":0.5,"z":-0.35,"face":-8},"mew":{"x":-0.72,"z":0.1,"face":45}},
+     "props": [
+        {"kind": "stool", "x": 0.5, "z": -0.35},
+        {"kind": "table", "x": 0.5, "z": 0.32},
+        {"kind": "bowl", "x": 0.42, "y": 0.66, "z": 0.2, "color": "#e2875b"}],
+     "do": [
+        {"who": "poi", "do": "eat", "at": 0, "for": 4},
+        {"who": "poi", "do": "drink", "at": 4.1, "for": 2.6},
+        {"who": "mew", "do": "nod", "at": 2.2, "for": 1.4},
+        {"who": "mew", "do": "clap", "at": 4.4, "for": 1.8}]},
+    {"title": ["มื้อหน้า","*ลองจับเวลาดู"],
+     "say": "มื้อหน้าลองจับเวลาดูนะครับ | แล้วมาเล่าให้ฟังหน่อย ว่ากินกี่นาที | วันนี้ขอบคุณครับ",
+     "set": "garden",
+     "camera": "wide",
+     "place": {"mew":{"x":-0.5,"face":8},"poi":{"x":0.55,"face":-8}},
+     "do": [
+        {"who": "mew", "do": "talk", "at": 0, "for": 3.6},
+        {"who": "poi", "do": "look", "side": "left", "at": 0.3, "for": 1.6},
+        {"who": "poi", "do": "wave", "side": "right", "at": 2.1, "for": 1.8},
+        {"who": "mew", "do": "bow", "at": 3.7, "for": 1.8},
+        {"who": "poi", "do": "bow", "at": 3.8, "for": 1.8},
+        {"who": "mew", "do": "wave", "at": 5.5, "for": 2}]}
+  ]
+}

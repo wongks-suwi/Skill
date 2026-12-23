@@ -1,0 +1,13 @@
+<svg viewBox="0 0 960 760" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <defs><clipPath id="g"><path d="M0 0h280l-34 380H34z"/></clipPath></defs>
+  <g data-in="left" data-at="0.4"><g transform="translate(70 190)">
+    <path d="M0 0h280l-34 380H34z" fill="var(--paper)"/><path d="M0 40h280v340H0z" fill="var(--c5)" clip-path="url(#g)"/><path d="M0 0h280l-34 380H34z"/>
+    <path d="M-20 0h320" stroke-width="22" stroke="var(--ink)"/></g></g>
+  <g data-in="pop" data-at="0.8"><rect x="95" y="620" width="230" height="96" rx="24" fill="var(--c2)"/><text x="210" y="687" text-anchor="middle" font-size="54" stroke="none">16:00</text></g>
+  <g data-in="draw" data-at="1.6" data-flat stroke="var(--c1)" stroke-width="20"><path d="M385 380H560"/><path d="M515 330l55 50-55 50"/></g>
+  <g data-in="pop" data-at="1.9"><rect x="378" y="190" width="204" height="88" rx="44" fill="var(--c3)"/><text x="480" y="250" text-anchor="middle" font-size="44" stroke="none">+5 ชม.</text></g>
+  <g data-in="right" data-at="3.2"><g transform="translate(610 190)">
+    <path d="M0 0h280l-34 380H34z" fill="var(--paper)"/><path d="M0 210h280v170H0z" fill="var(--c5)" clip-path="url(#g)"/><path d="M0 0h280l-34 380H34z"/>
+    <path d="M-20 0h320" stroke-width="22"/></g></g>
+  <g data-in="pop" data-at="3.6"><rect x="635" y="620" width="230" height="96" rx="24" fill="var(--c4)"/><text x="750" y="687" text-anchor="middle" font-size="54" stroke="none">21:00</text></g>
+</svg>

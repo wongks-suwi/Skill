@@ -1,0 +1,14 @@
+<svg viewBox="0 0 960 760" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <g data-in="drop" data-at="0.4" data-loop="float"><path d="M250 60a120 120 0 1 0 110 170A100 100 0 0 1 250 60z" fill="var(--c2)"/></g>
+  <g data-in="pop" data-at="0.7" data-loop="pulse"><path d="M470 110l13 30 32 3-24 22 7 32-28-17-28 17 7-32-24-22 32-3z" fill="var(--c2)"/></g>
+  <g data-in="rise" data-at="0.5">
+    <path d="M90 380v330M870 520v190" stroke-width="30"/><rect x="90" y="560" width="780" height="100" rx="20" fill="var(--c5)"/>
+    <rect x="120" y="455" width="260" height="120" rx="50" fill="var(--paper)"/>
+    <circle cx="290" cy="430" r="98" fill="var(--c2)"/><path d="M196 405q10-95 100-88 92 0 92 88-50-40-95-32-50 6-97 32z" fill="var(--ink)"/>
+    <circle cx="258" cy="432" r="24" fill="var(--paper)"/><circle cx="332" cy="432" r="24" fill="var(--paper)"/><circle cx="260" cy="428" r="8" fill="var(--ink)"/><circle cx="334" cy="428" r="8" fill="var(--ink)"/>
+    <path d="M240 470q18 10 36 0M316 470q18 10 36 0" stroke-width="5"/><path d="M280 502q15-14 30 0"/>
+    <path d="M350 560q40-90 160-84h280q80 0 80 90v60H330z" fill="var(--c3)"/><path d="M470 482q-30 60-20 140M640 478q-14 70 0 146" stroke-width="5" opacity=".5"/>
+  </g>
+  <g data-in="pop" data-at="2.8"><path d="M560 170h300a34 34 0 0 1 34 34v116a34 34 0 0 1-34 34H640l-60 52 8-52h-28a34 34 0 0 1-34-34V204a34 34 0 0 1 34-34z" fill="var(--paper)"/>
+    <text x="710" y="288" text-anchor="middle" font-size="74" stroke="none">−1 ชม.</text></g>
+</svg>
