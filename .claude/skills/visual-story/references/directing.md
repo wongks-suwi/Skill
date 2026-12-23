@@ -1,4 +1,4 @@
-# Directing the 3D characters
+# Directing the characters
 
 ## story.json
 
@@ -25,10 +25,14 @@
 - **say**: also the captions. Put `|` where a caption should change; aim for under 25 characters each.
 - **Units**: a character is about 2 tall. `x` runs left to right, comfortably -0.8 to 0.8. `z` is towards
   the viewer. `face` and `turn` are degrees: 0 faces the viewer, positive turns to the viewer's right.
+- **night**: `true` turns the set to evening, in any look.
 - **camera**: `wide`, `mid`, `close`. `orbit` is how many degrees it drifts (8 by default).
-- **labels**: pixels in the 1080x1920 frame, centred on x, y. Keep them between y 700 and 1400.
+- **labels**: pixels in the 1080x1920 frame, centred on x, y. Keep them between y 700 and 1400. `"align": "left"`
+  starts them at x, for lists; `size` is the text size in pixels.
 - **at / for**: seconds from the start of the scene. Leave `for` out to use an action's natural length, or
-  the rest of the scene for the ones that keep going.
+  the rest of the scene for the ones that keep going. `"c3"` means the moment caption 3 appears, `"c3+0.5"` half a
+  second later; as `for`, it means "until then". Prefer these: they stay right when the voice changes. Long
+  captions get split, so count them in what `sheet` prints.
 
 ## Cast
 
@@ -51,7 +55,9 @@
 | `look` | `side`: `left`, `right`, `up`, `down`, `both` |
 | `bow`, `wave`, `nod`, `shake`, `clap`, `point` | `wave` takes `side: "right"`; `point` takes `left`, `right`, `up` |
 | `think`, `idea`, `surprise`, `sad`, `sleep`, `rub` | `rub` is the belly; add `"mood": "full"` for a happy one |
-| `cheer`, `jump`, `dance` | |
+| `cheer`, `jump`, `dance`, `heart`, `release` | `heart` is hands on the chest; `release` opens the arms upward |
+| `write`, `fold`, `pick`, `burn` | seated at a table: write on `paper`, fold a slip, lift one from a `jar` at `x`, let one fall into a `firebowl` |
+| `pray`, `sweep` | palms together with eyes closed; a broom |
 | `talk` | the mouth follows the real narration; `"hands": false` keeps the hands still |
 
 Different passing actions can overlap, such as `look` during `rub`, but two that use the same hand will fight.
@@ -60,7 +66,8 @@ Different passing actions can overlap, such as `look` during `rub`, but two that
 
 Props: `stool`, `chair`, `sofa`, `table` (`w`), `bowl` (`food`, `empty`: seconds until it is eaten), `plate`,
 `cup`, `bed`, `plant`, `tree`, `clock` (`from`, `to` in hours, `at`, `for`), `window`, `picture`, `lamp`,
-`shelf`, `phone`, `laptop`, `book`, `box`, `ball`. All take `x`, `y`, `z`, `turn`, `size`, `color`.
+`shelf`, `phone`, `laptop`, `book`, `box`, `ball`, `candle` and `firebowl` (lit from `at` to `until`), `jar` and
+`slips` (`count`, filling from `at` over `for`), `paper`, `pen`, `notebook`, `moon`, `stars`. All take `x`, `y`, `z`, `turn`, `size`, `color`.
 Table tops are at y 0.66. Wall things hang at y 1.2-1.6 so they stay below the title.
 
 Sets: `studio` (plain, best for explaining), `room`, `kitchen`, `bedroom`, `garden`.

@@ -2,9 +2,9 @@
 name: visual-story
 description: >-
   Turn a story, tip or idea into a finished vertical video (Reels, TikTok, Shorts) without the user
-  appearing on camera: Thai script, 3D animated characters that act it out (eat, sit, stand, walk, bow,
+  appearing on camera: Thai script, 2D or 3D animated characters that act it out (eat, sit, stand, walk, bow,
   look around, talk), Thai narration, captions, cover and post text, all with free tools. Use whenever the
-  user wants a faceless video, an animated or cartoon explainer, a 3D character clip, or says things like
+  user wants a faceless video, an animated or cartoon explainer, a 2D or 3D character clip, or says things like
   "มีเรื่องอยากเล่าแต่ไม่อยากออกกล้อง", "ทำคลิปให้หน่อย", "ทำวิดีโอเล่าเรื่อง", "ทำการ์ตูน/แอนิเมชัน",
   "คลิปไม่เห็นหน้า", "พากย์เสียงให้ด้วย". Not for editing footage the user already filmed.
 ---
@@ -34,7 +34,8 @@ graphics card, so run `video` in the background and settle everything with `shee
 1. **Find the one thing the story says.** If the idea is thin, ask one question: what happened, or what do
    people get wrong? Check any fact you state (health, money, law) and phrase it no more strongly than the
    source does.
-2. **Write the script**: 5-7 scenes, 20-45 seconds. Thai narration runs near 11 consonants-and-vowels a
+2. **Write the script**: 5-7 scenes, 20-45 seconds, unless the user wants everything in one clip:
+   `examples/twelve-nights` is a 23-scene, step-by-step guide of 2 min 40 s. Thai narration runs near 11 consonants-and-vowels a
    second, so 30 seconds is about 6 lines of 45-60 characters. Scene 1 is the hook: a question or a
    surprise, already in motion on the first frame. One idea per scene. The last scene asks for something
    small. Write the way people talk; read it aloud in your head.
@@ -55,13 +56,14 @@ If the user is away or said to just make it, choose for them, say what you chose
 
 | Name | Feel | Good for |
 |---|---|---|
+| `cartoon` | 2D, flat colour and ink outlines | how-to, lists, longer explainers, anyone who asks for 2D |
 | `clay` | soft hand-made clay | everyday life, food, family (the default) |
 | `toon` | bold outlines, bright | jokes, kids, energy |
 | `toy` | shiny vinyl figure | products, shops, trends |
 | `paper` | folded low-poly | history, nature, calm explaining |
 | `night` | moonlight and warm lamp | sleep, feelings, late-night stories |
 
-These five are 3D and characters really act. There are also five flat looks, `sticker`, `sketch`, `pastel`,
+Characters really act in all six; `cartoon` is the same rig seen as a flat drawing. There are also five still-drawing looks, `sticker`, `sketch`, `pastel`,
 `comic` and `chalk`, for diagrams and lists; drawings there only pop in, float or draw themselves, so do
 not choose them when the user asked for movement. `references/flat-art.md` covers drawing for them.
 

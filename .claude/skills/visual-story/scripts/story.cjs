@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const {spawnSync} = require('child_process');
 
-const FLAT = ['sticker', 'sketch', 'pastel', 'comic', 'chalk'], SOLID = ['clay', 'toon', 'toy', 'paper', 'night'], STYLES = [...SOLID, ...FLAT], FPS = 30, W = 1080, H = 1920;
+const FLAT = ['sticker', 'sketch', 'pastel', 'comic', 'chalk'], SOLID = ['cartoon', 'clay', 'toon', 'toy', 'paper', 'night'], STYLES = [...SOLID, ...FLAT], FPS = 30, W = 1080, H = 1920;
 const SKILL = path.join(__dirname, '..');
 const die = m => { console.error('error: ' + m); process.exit(1); };
 const [cmd, dirArg] = process.argv.slice(2);
@@ -164,10 +164,6 @@ function load(tmp) {
   scenes.forEach((s, i) => {
     s.start = cuts[i]; s.end = cuts[i + 1];
     if (!(s.end > s.start)) die(`scene ${i + 1} ends before it starts: check the "start" values`);
-    (s.do || []).forEach(a => {
-      a.for ??= s.end - s.start - a.at;
-      if (a.at >= s.end - s.start) console.log(`note: scene ${i + 1} lasts ${(s.end - s.start).toFixed(1)}s, so ${a.who} never gets to ${a.do} at ${a.at}s`);
-    });
     const ph = phrases(s.say), sum = ph.reduce((x, p) => x + weight(p), 0), from = s.start + .12, to = s.end - (s.gap || .22), f = path.join(dir, 'voice/auto', `${i + 1}.json`);
     // Real word times when the voice service gave them, otherwise in proportion to length.
     let clock = x => from + x * (to - from);
@@ -177,6 +173,18 @@ function load(tmp) {
     }
     let acc = 0; const marks = [0, ...ph.map(p => (acc += weight(p)) / sum)].map((x, k, l) => k === l.length - 1 ? to + .1 : clock(x));
     s.caps = ph.map((text, k) => ({text, start: marks[k], end: marks[k + 1]}));
+    // "c3" means the moment caption 3 appears, "c3+0.5" half a second later. It survives a change of voice.
+    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || [])]) for (const k of ['at', 'until', 'for']) {
+      const m = typeof o[k] === 'string' && /^c(\d+)([+-][\d.]+)?$/.exec(o[k]);
+      if (typeof o[k] === 'string' && !m) die(`scene ${i + 1}: "${k}": "${o[k]}" should be seconds, or a caption such as "c2" or "c2+0.5"`);
+      if (!m) continue;
+      if (!s.caps[m[1] - 1]) die(`scene ${i + 1}: "${k}": "${o[k]}", but it has ${s.caps.length} captions`);
+      o[k] = Math.max(0, s.caps[m[1] - 1].start - s.start + Number(m[2] || 0)); if (k === 'for') o[k] -= o.at || 0;
+    }
+    (s.do || []).forEach(a => {
+      a.for ??= s.end - s.start - a.at;
+      if (a.at >= s.end - s.start) console.log(`note: scene ${i + 1} lasts ${(s.end - s.start).toFixed(1)}s, so ${a.who} never gets to ${a.do} at ${a.at}s`);
+    });
   });
   return {story, scenes, voice, env, total: cuts.at(-1)};
 }

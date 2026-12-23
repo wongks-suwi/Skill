@@ -80,7 +80,8 @@ function build() {
     }
     (s.labels || []).forEach(l => {
       const at = s.start + (l.at ?? .5), n = el('label', box, l.text); n.style.left = l.x + 'px'; n.style.top = l.y + 'px';
-      run(n, [{opacity: 0, transform: 'translate(-50%,-50%) scale(.3)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'translate(-50%,-50%) scale(1)'}], at, .45, {easing: POP});
+      const mid = l.align === 'left' ? 'translate(0,-50%)' : 'translate(-50%,-50%)'; if (l.size) n.style.fontSize = l.size + 'px'; if (l.align === 'left') n.style.transformOrigin = 'left';
+      run(n, [{opacity: 0, transform: mid + ' scale(.3)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: mid + ' scale(1)'}], at, .45, {easing: POP});
       if (l.until) run(n, [{opacity: 1}, {opacity: 0}], s.start + l.until, .2, {fill: 'forwards'});
     });
     const caps = el('caps', box);

@@ -12,15 +12,19 @@ const {sin, cos, PI, abs, max} = Math;
 export const LOOKS = {
   clay: {wall: '#f6c9a8', floor: '#eeb48d', accent: '#7fb7a3', wood: '#b9764a', grass: '#a9cf8a', sky: '#bfe3ee', rough: .95, sun: 2.5, fill: 1.5, bump: true, soft: 1.35},
   toon: {wall: '#ffe08a', floor: '#ffc65c', accent: '#4aa3df', wood: '#c97b45', grass: '#8fd16a', sky: '#9fdcff', toon: true, sun: 2.6, fill: 1.7},
+  cartoon: {wall: '#ffd9a0', floor: '#f2b872', accent: '#4fb0a5', wood: '#b8703f', grass: '#8ccf6b', sky: '#a9dff5', toon: true, two: true, sun: 0, fill: 0},
   toy: {wall: '#b9d3ff', floor: '#93b8f5', accent: '#ff7d92', wood: '#ffb45e', grass: '#7edb9a', sky: '#c4e6ff', rough: .22, env: .55, sun: 2.0, fill: 1.0},
   paper: {wall: '#e9dfcb', floor: '#d9c7a5', accent: '#cf6a4c', wood: '#a5764e', grass: '#9db87a', sky: '#cfe0dc', rough: 1, flat: true, sun: 2.7, fill: 1.3},
   night: {wall: '#4a56a6', floor: '#3a4488', accent: '#f2a65a', wood: '#6b4a78', grass: '#33597a', sky: '#1f2659', rough: .75, sun: 1.9, fill: 1.5, sunColor: '#a9b8ff', lamp: true},
 };
+// "night": true on a scene re-colours its set for the evening, whatever the look.
+const NIGHT = {wall: '#4a4690', floor: '#37346f', sky: '#252a63', grass: '#2f5f66', lamp: true};
 let look, mats, ramp;
 function mat(color) {
   const k = color; if (mats[k]) return mats[k];
   let m;
-  if (look.toon) m = new T.MeshToonMaterial({color, gradientMap: ramp});
+  if (look.two) m = new T.MeshBasicMaterial({color});
+  else if (look.toon) m = new T.MeshToonMaterial({color, gradientMap: ramp});
   else m = new T.MeshStandardMaterial({color, roughness: look.rough, flatShading: !!look.flat});
   if (look.bump) m.bumpMap = thumbprints(), m.bumpScale = 1.6;
   return mats[k] = m;
@@ -81,8 +85,29 @@ export const PROPS = {
   laptop(g) { mesh(rbox(.62, .03, .4, .02), '#d5d8de', g, {pos: [0, .015, 0]}); const s = group(g, 0, .03, .2); s.rotation.x = .25; mesh(rbox(.62, .42, .03, .02), '#d5d8de', s, {pos: [0, .21, 0]}); },
   book(g, p) { mesh(rbox(.42, .06, .3, .02), p.color || look.accent, g, {pos: [0, .03, 0]}); mesh(rbox(.38, .04, .28, .01), '#fffaf0', g, {pos: [.015, .035, .015], line: false}); },
   box(g, p) { mesh(rbox(p.w || .5, p.h || .5, p.d || .5, .05), p.color || look.accent, g, {pos: [0, (p.h || .5) / 2, 0]}); },
+  // Ceremony and desk things. "at" is when a flame starts or papers begin to arrive.
+  candle(g, p) { mesh(cyl(.13, .15, .04), look.wood, g, {pos: [0, .02, 0]}); mesh(cyl(.065, .07, .24), p.color || '#fff3dc', g, {pos: [0, .16, 0]}); const f = flame(g, .3, .55); g.tick = (u, t) => f(u >= (p.at ?? -1) && u < (p.until ?? 1e9) ? ease((u - (p.at ?? -1)) / .3) : 0, t); },
+  firebowl(g, p) { bowl(g, p.color || '#7d6a78', '#4a3b46'); g.food.scale.y = .03; g.food = null; const f = flame(g, .15, 1.15); g.tick = (u, t) => f(ease((u - (p.at ?? 0)) / .5) * ease(((p.until ?? 1e9) - u) / .6), t); },
+  jar(g, p) {
+    const n = p.count ?? 13, slips = [...Array(n)].map((_, i) => mesh(rbox(.1, .055, .05, .01), ['#fff8ea', '#ffe1e6', '#fff1b8'][i % 3], g, {pos: [.075 * cos(i * 2.4), .06 + .028 * Math.floor(i / 1.5), .075 * sin(i * 2.4)], rot: [0, i, .3 * sin(i * 5)]}));
+    const glass = new T.MeshBasicMaterial({color: '#dff4ff', transparent: true, opacity: .28, depthWrite: false}); mesh(cyl(.17, .16, .38), glass, g, {pos: [0, .19, 0], line: false, shadow: false});
+    for (const y of [.005, .38]) mesh(new T.TorusGeometry(.17, .012, 8, 40), '#8fb9cc', g, {pos: [0, y, 0], rot: [PI / 2, 0, 0], line: false});
+    for (const x of [-.168, .168]) mesh(cyl(.009, .009, .38), '#8fb9cc', g, {pos: [x, .19, 0], line: false});
+    g.tick = u => slips.forEach((m, i) => { m.visible = p.at == null || u > p.at + i / n * (p.for || 2); });
+  },
+  slips(g, p) { const n = p.count ?? 13, ms = [...Array(n)].map((_, i) => { const m = mesh(rbox(.15, .012, .11, .005), ['#fff8ea', '#ffe1e6', '#fff1b8'][i % 3], g, {pos: [((i % 5) - 2) * .18 + (i > 9 ? .18 : 0), .01, (Math.floor(i / 5) - 1) * .15], rot: [0, .25 * sin(i * 3), 0]}); return m; }); g.tick = u => ms.forEach((m, i) => { const w = p.at == null ? 1 : ease((u - p.at - i / n * (p.for || 2)) / .25); m.visible = w > .02; m.scale.setScalar(max(.02, w)); }); },
+  paper(g, p) { mesh(rbox(.34, .012, .26, .005), p.color || '#fffaf0', g, {pos: [0, .01, 0]}); for (const z of [-.06, 0, .06]) mesh(rbox(.24, .004, .012, .002), '#9aa0b8', g, {pos: [0, .02, z], line: false}); },
+  pen(g, p) { mesh(cyl(.018, .018, .28), p.color || '#e2574c', g, {pos: [0, .02, 0], rot: [0, 0, PI / 2]}); },
+  notebook(g, p) { mesh(rbox(.44, .05, .32, .02), p.color || '#8b6fc0', g, {pos: [0, .025, 0]}); mesh(rbox(.05, .056, .325, .01), '#ffd76b', g, {pos: [-.14, .027, 0], line: false}); },
+  moon(g) { mesh(ball(.34), glow('#fff0b8'), g); for (const [x, y, k] of [[-.1, .08, .06], [.12, -.06, .08], [.02, .17, .04]]) mesh(ball(k), glow('#f1dc93'), g, {pos: [x, y, .3], scale: [1, 1, .3], line: false}); },
+  stars(g) { const st = [[-1.2, .3], [-.7, .75], [-.2, .2], [.35, .7], [.9, .15], [1.3, .6], [-1.35, .9], [.1, 1.05]].map(([x, y], i) => mesh(new T.OctahedronGeometry(.045 + .02 * (i % 3)), glow('#fff3c4'), g, {pos: [x, y, 0], line: false, shadow: false})); g.tick = (u, t) => st.forEach((m, i) => m.scale.setScalar(.75 + .35 * sin(t * 2.3 + i * 1.7))); },
   ball(g, p) { mesh(ball(p.r || .2), p.color || look.accent, g, {pos: [0, p.r || .2, 0]}); },
 };
+function flame(parent, y, k) { // returns a function that sets its size, 0..1, and flickers
+  const g = group(parent, 0, y, 0), drop = new T.LatheGeometry([[0, 0], [.07, .03], [.1, .1], [.075, .2], [.03, .3], [0, .38]].map(p => new T.Vector2(...p)), 28), side = {side: T.DoubleSide};
+  const out = mesh(drop, Object.assign(new T.MeshBasicMaterial({color: '#ff8a3c'}), side), g, {line: false, shadow: false}), mid = mesh(drop, Object.assign(new T.MeshBasicMaterial({color: '#ffd45e'}), side), g, {pos: [0, .01, .05], scale: [.62, .66, .62], line: false, shadow: false});
+  return (w, t) => { g.visible = w > .02; const f = 1 + .13 * sin(t * 17) + .09 * sin(t * 29 + 1); g.scale.set(k * w, k * w * f, k * w); out.rotation.z = .09 * sin(t * 9); mid.rotation.z = -.1 * sin(t * 12); };
+}
 function bowl(g, color, food) {
   const pts = [[0, 0], [.1, 0], [.12, .02], [.2, .1], [.235, .17], [.215, .17], [.18, .1], [.1, .04], [0, .035]].map(p => new T.Vector2(...p));
   mesh(new T.LatheGeometry(pts, look.flat ? 9 : 40), color, g, {line: false}); if (look.toon) mesh(cyl(.235, .1, .17), inkMat(), g, {pos: [0, .085, 0], scale: [1.07, 1.05, 1.07], line: false});
@@ -176,6 +201,9 @@ class Actor {
       spoon: hold(0, g => { mesh(cyl(.013, .013, .24), '#c9ced6', g, {pos: [.02, 0, .15], rot: [PI / 2, 0, 0], line: false}); mesh(ball(), '#c9ced6', g, {pos: [.02, 0, .29], scale: [.045, .018, .06], line: false}); g.bite = mesh(ball(), k.food || '#fff6e6', g, {pos: [.02, .03, .29], scale: [.045, .035, .05], line: false}); }),
       cup: hold(0, g => { const c = group(g, .13, -.06, .08); cup(c, look.accent); }),
       bowl: hold(1, g => { const c = group(g, -.1, .02, .12); bowl(c, look.accent, k.food || '#fff6e6'); }),
+      pen: hold(0, g => mesh(cyl(.02, .01, .26), '#e2574c', g, {pos: [.03, .06, .06], rot: [.6, 0, -.35]})),
+      slip: hold(0, g => { g.sheet = group(g, .06, -.02, .1); mesh(rbox(.17, .15, .014, .005), '#fff8ea', g.sheet, {pos: [0, -.04, 0]}); }),
+      broom: hold(0, g => { const c = group(g, .03, 0, .05); mesh(cyl(.022, .022, 1.05), '#c98a4f', c, {pos: [0, -.12, 0]}); mesh(cyl(.06, .17, .26), '#f0c75e', c, {pos: [0, -.72, 0]}); }),
       phone: hold(0, g => { const c = group(g, .02, .12, .05); c.rotation.set(-.3, PI, 0); PROPS.phone(c, {}); }),
       book: hold(1, g => { const c = group(g, -.2, .05, .1); c.rotation.x = .9; PROPS.book(c, {}); }),
     };
@@ -233,6 +261,7 @@ class Actor {
     this.ears.forEach((g, i) => { g.rotation.x = -P.lean * .3 + .05 * sin(t * 1.7 + i) + P.ear; });
     for (const n in this.held) this.held[n].visible = (hold[n] || 0) > .35;
     if (this.held.spoon.visible) this.held.spoon.bite.visible = !!hold.bite;
+    if (this.held.slip.visible) { this.held.slip.sheet.scale.setScalar(hold.size ?? 1); this.held.slip.sheet.position.y = -.02 - (hold.drop || 0); }
     if (this.held.book.visible) this.held.book.rotation.y = .2;
   }
 }
@@ -272,6 +301,16 @@ export const ACTIONS = {
   type(P, w, u, d, a, {lerp3}) { lerp3(P.R, -.14, .14 + .035 * sin(u * 17), .42); lerp3(P.L, .14, .14 + .035 * sin(u * 17 + 2), .42); add(P, 'lean', .12, w); add(P, 'hp', .18, w); to(P, 'hy', .1 * sin(u * 1.5), w); },
   phone(P, w, u, d, a, {hold, lerp3}) { lerp3(P.R, -.1, .22, .4); lerp3(P.L, .12, .16, .36); add(P, 'hp', .28, w); add(P, 'hr', .05 * sin(u), w); hold.phone = w; },
   read(P, w, u, d, a, {hold, lerp3}) { lerp3(P.R, -.2, .16, .4); lerp3(P.L, .2, .16, .4); add(P, 'hp', .26, w); to(P, 'hy', .18 * sin(u * 1.4), w); hold.book = w; },
+  write(P, w, u, d, a, {hold, lerp3}) { const x = (u * .55) % 1; lerp3(P.R, -.16 + .16 * x, .17 + .014 * sin(u * 19), .43 + .02 * sin(u * 13)); lerp3(P.L, .2, .12, .42); add(P, 'lean', .13, w); add(P, 'hp', .24, w); to(P, 'hy', -.08 + .14 * x, w); if (u % 3.6 > 2.9) { add(P, 'hp', -.2, w); to(P, 'happy', 1, w); } hold.pen = w; },
+  fold(P, w, u, d, a, {hold, lerp3}) { const c = .5 + .5 * sin(u * 5); lerp3(P.R, -.06 - .1 * c, .25 + .03 * c, .42); lerp3(P.L, .06 + .1 * c, .25 + .03 * c, .42); add(P, 'hp', .26, w); add(P, 'lean', .06, w); hold.slip = w; hold.size = .62 + .4 * c; },
+  // Reach down for one slip, then lift it to look at the outside of it.
+  pick(P, w, u, d, a, {hold, lerp3}) { const up = ease((u / d - .4) / .25), x = a.x ?? -.36; lerp3(P.R, lerp(x, -.16, up), lerp(.44 + .05 * sin(u * 8) * (1 - up), .36, up), .44); lerp3(P.L, .2, .1, .36); add(P, 'hp', lerp(.24, .1, up), w); to(P, 'hy', lerp(x, -.08, up), w); to(P, 'happy', up > .9 ? 1 : 0, w); if (up > .05) hold.slip = w; },
+  // The paper is let go before anything burns: viewers copy what they see. Start the firebowl about 45% in.
+  burn(P, w, u, d, a, {hold, lerp3}) { const q = u / d, fall = clamp((q - .3) / .12), back = ease((q - .42) / .15); lerp3(P.R, lerp(-.08, -.2, back), lerp(.4, .1, back), lerp(.5, .34, back)); lerp3(P.L, .22, .08, .34); add(P, 'hp', .16, w); if (q > .7) to(P, 'lid', 1, w); hold.slip = fall < 1 ? w : 0; hold.drop = fall * fall * .26; },
+  pray(P, w, u, d, a, {lerp3}) { const b = sin(u * 1.9); lerp3(P.R, -.055, .3 + .02 * b, .36); lerp3(P.L, .055, .3 + .02 * b, .36); to(P, 'lid', 1, w); add(P, 'hp', .1 - .05 * b, w); P.hy *= 1 - w; P.hipY += .008 * b * w; to(P, 'open', 0, w); },
+  heart(P, w, u, d, a, {lerp3}) { lerp3(P.R, .03, .23, .36); lerp3(P.L, -.02, .15, .38); to(P, 'happy', 1, w); add(P, 'side', .09 * sin(u * 2.2), w); add(P, 'hr', .1 * sin(u * 2.2), w); },
+  release(P, w, u, d, a, {lerp3}) { const k = ease((u / d - .15) / .5); lerp3(P.R, lerp(-.06, -.62, k), lerp(.25, .6, k), lerp(.38, .2, k)); lerp3(P.L, lerp(.06, .62, k), lerp(.25, .6, k), lerp(.38, .2, k)); add(P, 'hp', lerp(.15, -.25, k), w); add(P, 'lean', -.08 * k, w); to(P, 'happy', 1, w); to(P, 'open', .3 * k, w); },
+  sweep(P, w, u, d, a, {hold, lerp3}) { const b = sin(u * 4.2); lerp3(P.R, -.12 + .16 * b, .3, .42); lerp3(P.L, .06 + .14 * b, .1, .42); add(P, 'twist', .35 * b, w); add(P, 'lean', .2, w); add(P, 'hp', .1, w); P.wrist = [-.2 * w, 0, .32 * b * w]; hold.broom = w; },
   // Mouth follows the loudness of the real narration, so it is quiet when the voice is.
   talk(P, w, u, d, a, {env, lerp3}) { to(P, 'open', max(P.open, env), w); add(P, 'hp', .07 * sin(u * 3.1) - .04 * env, w); add(P, 'hr', .07 * sin(u * 2.1), w); add(P, 'twist', .1 * sin(u * 1.7), w); if (a.hands !== false) { lerp3(P.R, -.36, .2 + .12 * sin(u * 3.3), .34); lerp3(P.L, .36, .17 + .12 * sin(u * 2.7 + 1.5), .34); } },
 };
@@ -292,18 +331,19 @@ export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
   look = LOOKS[name]; mats = {};
   const g = new Uint8Array([150, 215, 255]); ramp = new T.DataTexture(g, 3, 1, T.RedFormat); ramp.needsUpdate = true;
   const R = new T.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); R.setSize(1080 * q, 1920 * q, false);
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = look.toon ? T.NoToneMapping : look.soft ? T.ACESFilmicToneMapping : T.NeutralToneMapping; R.toneMappingExposure = look.soft || 1;
+  R.shadowMap.enabled = !look.two; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = look.toon ? T.NoToneMapping : look.soft ? T.ACESFilmicToneMapping : T.NeutralToneMapping; R.toneMappingExposure = look.soft || 1;
   const envTex = look.env && new T.PMREMGenerator(R).fromScene(new T.RoomEnvironment(), .04).texture;
 
   const worlds = scenes.map((s, si) => {
     if (!s.place) return null;
+    look = s.night ? {...LOOKS[name], ...NIGHT} : LOOKS[name];
     const S = new T.Scene(), garden = s.set === 'garden'; S.background = new T.Color(garden ? look.sky : look.wall);
     if (envTex) { S.environment = envTex; S.environmentIntensity = look.env; }
     S.add(new T.HemisphereLight('#ffffff', garden ? look.grass : look.floor, look.fill));
     const sun = new T.DirectionalLight(look.sunColor || '#fff3e0', look.sun); sun.position.set(-2.6, 5.5, 4.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, {left: -3.4, right: 3.4, top: 4, bottom: -3, near: .5, far: 14}); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; S.add(sun);
     if (look.lamp) { const l = new T.PointLight('#ffb765', 9, 7, 1.6); l.position.set(1.4, 2.2, 1.6); S.add(l); }
-    const flat = c => look.toon ? new T.MeshToonMaterial({color: c, gradientMap: ramp}) : new T.MeshStandardMaterial({color: c, roughness: 1});
+    const flat = c => look.two ? new T.MeshBasicMaterial({color: c}) : look.toon ? new T.MeshToonMaterial({color: c, gradientMap: ramp}) : new T.MeshStandardMaterial({color: c, roughness: 1});
     mesh(new T.PlaneGeometry(40, 40), flat(garden ? look.grass : look.floor), S, {rot: [-PI / 2, 0, 0], line: false, shadow: false});
     if (garden) { for (const [x, y, k] of [[-1, 3.5, 1], [1.1, 3.9, .8]]) { const c = group(S, x, y, -4); for (const [a, b, r] of [[0, 0, .4], [-.4, -.08, .28], [.42, -.06, .32]]) mesh(ball(), glow(look.lamp ? '#49539a' : '#ffffff'), c, {pos: [a * k, b * k, 0], scale: r * k, line: false, shadow: false}); } S.fog = new T.Fog(look.sky, 13, 26); }
     else { mesh(new T.PlaneGeometry(40, 12), flat(look.wall), S, {pos: [0, 6, -1.35], line: false, shadow: false}); mesh(rbox(40, .16, .06, .02), '#fff8ee', S, {pos: [0, .08, -1.31], line: false, shadow: false});
@@ -311,18 +351,22 @@ export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
     const props = [], put = (kind, p) => { const q = group(S, p.x || 0, p.y || 0, p.z ?? (WALL.includes(kind) && p.y ? -1.25 : 0)); q.rotation.y = (p.turn || 0) * PI / 180; if (p.size) q.scale.setScalar(p.size); PROPS[kind](q, p); props.push({q, p, kind}); };
     (SETS[s.set || 'studio'])(put); (s.props || []).forEach(p => put(p.kind, p));
     const actors = Object.entries(s.place).map(([id, p], i) => new Actor(S, cast[id], p, (s.do || []).filter(a => a.who === id), i + si * .37));
-    const cam = new T.PerspectiveCamera(26, 1080 / 1920, .1, 60);
+    // A flat camera with no perspective is what makes the cartoon look read as a drawing.
+    const cam = look.two ? new T.OrthographicCamera(-1, 1, 1, -1, -30, 60) : new T.PerspectiveCamera(26, 1080 / 1920, .1, 60);
+    if (look.two) actors.forEach(a => { a.shade = mesh(new T.CircleGeometry(.5, 40), new T.MeshBasicMaterial({color: '#1d1430', transparent: true, opacity: .2, depthWrite: false}), S, {rot: [-PI / 2, 0, 0], scale: [1, .6, 1], line: false, shadow: false}); });
     return {S, props, actors, cam, s};
   });
   return t => {
     const i = scenes.findIndex((s, k) => t < s.end || k === scenes.length - 1), w = worlds[i]; canvas.style.visibility = w ? 'visible' : 'hidden'; if (!w) return;
     const {s, cam} = w, u = t - s.start, len = s.end - s.start, c = {wide: [0, 13.2, .95], mid: [0, 11.5, 1.02], close: [0, 9.6, 1.12]}[s.camera || 'mid'], x = s.lookx || 0;
     const push = ease(u / len) * .5, sw = (s.orbit ?? 8) * PI / 180 * (u / len - .5), d = c[1] - push;
-    cam.position.set(x + sin(sw) * d, c[2] + 1.35, cos(sw) * d); cam.lookAt(x, c[2] + .12, 0);
+    if (cam.isOrthographicCamera) { const h = d * .2309; cam.top = h; cam.bottom = -h; cam.right = h * .5625; cam.left = -cam.right; cam.updateProjectionMatrix(); }
+    cam.position.set(x + (cam.isOrthographicCamera ? 0 : 1) * sin(sw) * d, c[2] + 1.35, cos(sw) * d); cam.lookAt(x, c[2] + .12, 0);
     const e = env ? env[Math.round(t * 30)] || 0 : .5 + .5 * sin(t * 13) * sin(t * 5.3);
-    w.actors.forEach(a => a.update(u, e));
+    w.actors.forEach(a => { a.update(u, e); if (a.shade) a.shade.position.set(a.root.position.x, .03, a.root.position.z); });
     w.props.forEach(({q, p, kind}) => {
       if (kind === 'clock') { const h = lerp(p.from ?? 12, p.to ?? p.from ?? 12, ease((u - (p.at || 0)) / (p.for || len - 1))); q.hands[1].rotation.z = -h / 12 * 2 * PI; q.hands[0].rotation.z = -h * 2 * PI; }
+      if (q.tick) q.tick(u, t);
       if (q.leaves) q.leaves.forEach((l, k) => { l.rotation.z = -.5 + .05 * sin(t * 1.6 + k); });
       if (q.food && p.empty) { const f = 1 - ease((u - (p.at || 0)) / p.empty); q.food.scale.set(.2 * (.6 + .4 * f), .1 * max(.02, f), .2 * (.6 + .4 * f)); q.food.position.y = .06 + .07 * f; }
     });
