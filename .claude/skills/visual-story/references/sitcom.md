@@ -66,7 +66,8 @@ Also: `folder` (its name), `pick` (which menu row), `modeName`, `file` and `rows
 `light`, `shots`, `talk` (`rows`), `home`, `pick`, `cut`, `text` (`typed`), `caps`, `cover`, `post` (`rows`, `full`). `prop: {pic}` puts one
 `PICS` drawing beside the speaker on the title scenes. Example: `examples/phone-sell-clip-sitcom`.
 
-The user's current format: ลุงชิต alone, no story and no jokes, straight to the numbered steps.
+The user's current format: ลุงชิต alone, no story and no jokes, straight to the numbered steps. Say only the key words
+(press what, choose what), 2-6 words a caption; the step number goes on the phone's heading, never in the speech.
 
 ## Voices without a recording
 
