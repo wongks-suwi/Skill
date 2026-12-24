@@ -4,7 +4,9 @@ const {sin, cos, PI, abs, max, min, floor, hypot} = Math, TAU = PI * 2, INK = '#
 const clamp = (x, a = 0, b = 1) => max(a, min(b, x)), lerp = (a, b, k) => a + (b - a) * k, ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const back = x => { x = clamp(x) - 1; return 1 + 2.7 * x ** 3 + 1.7 * x * x; };
 const hash = n => { const x = sin(n * 127.1 + 11.7) * 43758.5453; return x - floor(x); };
-let g, boil = 0, seed = 0, T = 0;
+let g, boil = 0, seed = 0, T = 0, far = false; // far: drawing the set, which gets thinner, softer lines than the cast
+const HAZE = {kitchen: 'rgba(255,226,170,.42)', jelly: 'rgba(255,236,190,.38)', cats: 'rgba(48,58,130,.42)', sauce: 'rgba(226,84,84,.36)'}, SOFT = {kitchen: '#8a5a3a', jelly: '#7a5aa8', cats: '#1d2354', sauce: '#7a1a2c'};
+let soft = INK;
 
 // ---------------------------------------------------------------- pen
 const jit = a => (hash(++seed * 1.37 + boil * 91.3) - .5) * 2 * a;
@@ -20,12 +22,12 @@ function trace(p, {smooth, open, amp = 2.2} = {}) {
 function shape(p, fill, o = {}) {
   const {lw = 7, shade, ink = INK} = o; trace(p, o); if (fill) { g.fillStyle = fill; g.fill(); }
   if (shade) { const xs = p.map(a => a[0]), ys = p.map(a => a[1]), a = min(...xs), b = max(...xs), c = min(...ys), d = max(...ys); g.save(); g.clip(); g.fillStyle = 'rgba(20,0,40,.17)'; g.fillRect(lerp(a, b, shade === true ? .7 : shade), c - 20, b - a + 40, d - c + 40); g.restore(); }
-  if (lw) { if (shade) { seed -= 0; } g.strokeStyle = ink; g.lineWidth = lw; g.lineJoin = g.lineCap = 'round'; g.stroke(); }
+  if (lw) { if (shade) { seed -= 0; } g.strokeStyle = far && ink === INK ? soft : ink; g.lineWidth = far ? lw * .6 : lw; g.lineJoin = g.lineCap = 'round'; g.stroke(); }
 }
 const poly = (p, f, o) => shape(p, f, o), blob = (p, f, o) => shape(p, f, {smooth: true, ...o});
 const oval = (x, y, a, b, f, o) => blob([...Array(12)].map((_, i) => [x + a * 1.035 * cos(i / 12 * TAU), y + b * 1.035 * sin(i / 12 * TAU)]), f, o);
 const rect = (x, y, w, h, f, o = {}) => { const r = min(o.r ?? 8, w / 2, h / 2), c = r * .3; poly(r < 2 ? [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] : [[x + r, y], [x + w - r, y], [x + w - c, y + c], [x + w, y + r], [x + w, y + h - r], [x + w - c, y + h - c], [x + w - r, y + h], [x + r, y + h], [x + c, y + h - c], [x, y + h - r], [x, y + r], [x + c, y + c]], f, o); };
-const line = (p, w = 6, c = INK, smooth = true) => { trace(p, {smooth: smooth && p.length > 2, open: true, amp: 1.6}); g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); };
+const line = (p, w = 6, c = INK, smooth = true) => { trace(p, {smooth: smooth && p.length > 2, open: true, amp: 1.6}); g.strokeStyle = far && c === INK ? soft : c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); };
 const tube = (p, w, c) => { const k = seed; line(p, w + 13); seed = k; line(p, w, c); };
 const word = (s, x, y, size, c = INK, o = {}) => { g.save(); g.translate(x, y); g.rotate(o.r || 0); g.font = `600 ${size}px Mitr`; g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (o.edge) { g.strokeStyle = o.edge; g.lineWidth = o.ew || 12; g.strokeText(s, 0, 0); } g.fillStyle = c; g.fillText(s, 0, 0); g.restore(); };
 const at = (x, y, s, f, r = 0, sx = 1) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s * sx, s); f(); g.restore(); };
@@ -174,7 +176,7 @@ const WORLDS = {
     const B = [['#4a2433', '#e5533d'], ['#e5533d', '#8bc34a'], ['#f2c14e', '#e5333d'], ['#6b8f3a', '#fff4e6'], ['#8a4a2a', '#42c7bd'], ['#fff1cf', '#3f6fd0']]; for (const [r, y] of [[0, 470], [1, 730], [2, 990]]) { for (let i = 0; i < 15; i++) bottle(-250 + i * 112, y, .98 + .1 * hash(i + r * 9), {liquid: B[(i + r * 2) % 6][0], cap: B[(i + r * 2) % 6][1], fish: false}); rect(-300, y, 1700, 30, '#fff4e6', {lw: 8}); for (let i = 0; i < 9; i++) rect(-240 + i * 190, y + 4, 84, 34, '#ffd23f', {r: 4, lw: 5}); }
     at(540, 1070, 1, () => { rect(-330, -40, 660, 104, '#2b2f6b', {r: 20, lw: 9}); word('นครเครื่องปรุง', 0, 14, 72, sin(t * 9) > -.8 ? '#ffe27a' : '#fff'); });
     const folk = (x, y, k, c, cap, n) => at(x, y - 16 * abs(sin(t * 4 + n)), k, () => { line([[-22, -4], [-24, 40]], 14); line([[22, -4], [24, 40]], 14); bottle(0, 0, 1.5, {liquid: c, cap, fish: false}); eye(-24, -98, 20, 22, .2, .4 * sin(t + n), 0, 6, c); eye(24, -98, 20, 22, .2, .4 * sin(t + n), 0, 6, c); mouth(0, -54, 16, .1 + .3 * abs(sin(t * 5 + n)), -1); }); [[-190, 1], [-20, 2], [160, 3], [330, 4], [520, 5], [690, 0], [1080, 1], [1240, 3]].forEach(([x, i], n) => folk(x, 1300, .92 + .16 * hash(n), ...B[i], n));
-    fillAll('#fff1d0', 1336, 900); for (let r = 0; r < 7; r++) for (let i = -9; i < 10; i++) if ((i + r) % 2) { const y = k => 1340 + k * k * 11 + k * 34, f = (a, v) => 540 + a * (110 + (v - 1340) * .24); g.fillStyle = '#42b4ae'; g.beginPath(); g.moveTo(f(i, y(r)), y(r)); g.lineTo(f(i + 1, y(r)), y(r)); g.lineTo(f(i + 1, y(r + 1)), y(r + 1)); g.lineTo(f(i, y(r + 1)), y(r + 1)); g.fill(); } line([[-300, 1338], [1400, 1338]], 9);
+    fillAll('#fff1d0', 1336, 900); for (let r = 0; r < 7; r++) for (let i = -9; i < 10; i++) if ((i + r) % 2) { const y = k => 1340 + k * k * 11 + k * 34, f = (a, v) => 540 + a * (110 + (v - 1340) * .24); g.fillStyle = '#f2a65e'; g.beginPath(); g.moveTo(f(i, y(r)), y(r)); g.lineTo(f(i + 1, y(r)), y(r)); g.lineTo(f(i + 1, y(r + 1)), y(r + 1)); g.lineTo(f(i, y(r + 1)), y(r + 1)); g.fill(); } line([[-300, 1338], [1400, 1338]], 9);
   },
 };
 // Things nearest the viewer: they fill the bottom of the frame and slide a little against the rest.
@@ -192,7 +194,7 @@ export function makeSitcom(canvas, scenes, cast, env) {
     const on = s.place[s.on || s.who], kind = cast[s.on || s.who]?.kind, Z = {wide: 1, two: 1.28, close: 1.72}[s.camera || 'wide'] * (1 + .045 * ease(u / len)) * (1 + .05 * (1 - ease(u / .16)) * (s.camera === 'close' ? 1 : 0));
     let cx = 540, cy = 960; if (s.camera === 'close') { cx = on.x + (s.dx || 0); cy = (on.y ?? 1430) + HEAD[kind] * (on.size || .8) + 960 / Z - 960 / Z * .84; } else if (s.camera === 'two') { cx = s.cx ?? 540; cy = 1040; }
     const shakeIt = s.shake ? 7 : 1.6; cx += shakeIt * sin(time * (s.shake ? 31 : 1.3)); cy += shakeIt * cos(time * (s.shake ? 27 : 1.7)); const view = k => g.setTransform(Z, 0, 0, Z, 540 - (540 + (cx - 540) * k) * Z, 960 - cy * Z);
-    view(.9); seed = 0; WORLDS[s.set](time, s); view(1); if (s.fridge !== false) { seed = 40000; const f = {...s.fridge}, d = FRIDGE[s.set]; fridge(f.x ?? d[0], f.y ?? d[1], f.size ?? d[2], f.open === undefined ? 1 : typeof f.open === 'number' && f.openAt === undefined ? f.open : ease((u - f.openAt) / .25)); }
+    view(.9); seed = 0; far = true; soft = SOFT[s.set]; WORLDS[s.set](time, s); far = false; view(1); g.fillStyle = HAZE[s.set]; g.fillRect(-900, -900, 3000, 3800); if (s.fridge !== false) { seed = 40000; const f = {...s.fridge}, d = FRIDGE[s.set]; fridge(f.x ?? d[0], f.y ?? d[1], f.size ?? d[2], f.open === undefined ? 1 : typeof f.open === 'number' && f.openAt === undefined ? f.open : ease((u - f.openAt) / .25)); }
     Object.entries(s.place).sort((a, b) => (a[1].y ?? 1430) - (b[1].y ?? 1430)).forEach(([id, p], n) => person(cast[id].kind, p, (s.do || []).filter(a => a.who === id), u, id === s.who ? clamp(volume * 1.15 - .08) : 0, Object.keys(cast).indexOf(id) + 1));
     if (s.camera !== 'close') { seed = 60000; view(1.15); FRONT[s.set](time); }
     g.setTransform(1, 0, 0, 1, 0, 0); seed = 80000;

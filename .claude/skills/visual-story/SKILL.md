@@ -43,6 +43,8 @@ asked, in every scene:
 - Fill the top, both sides, the floor and the foreground, and let small things move. Titles, captions and faces stay readable.
 - Check `sheet` for bare areas before rendering, and fill any you find.
 
+- Full does not mean loud: the set gets softer colours and thinner lines than the characters, so faces and words come first.
+
 Only a direct request for a plain background overrides this.
 
 ## Steps
