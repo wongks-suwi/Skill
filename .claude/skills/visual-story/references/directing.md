@@ -29,6 +29,14 @@
 - **shot**: shows a picture from the story folder in a card, for selling or explaining a real thing:
   `{"image": "page.png", "moves": [{"x": 527, "y": 746, "w": 1054}, {"at": "c2", "x": 260, "y": 465, "w": 500}]}`. Each move
   is the centre and width of what to show, in picture pixels. The card sits on the left, so place the character at `x` 0.7.
+- **backdrop**: a picture from the story folder that fills the frame (1080x1920; other shapes are cropped to fit).
+  Rigged characters stand in front of it, without the set or floor. Keep y 220-620 calm for the title and y 1470-1620
+  for captions, and leave ground where feet go.
+- **sprites**: the user's own characters, as transparent PNGs in several poses. In `cast`:
+  `{"mimi": {"poses": {"smile": "smile.png", "point": "point.png"}}}`. In a scene:
+  `"sprites": [{"who": "mimi", "x": 540, "y": 1420, "h": 760, "poses": [{"pose": "smile", "at": 0}, {"pose": "point", "at": "c2"}]}]`.
+  `x`, `y` are where the feet stand and `h` the height, in pixels. They squash on each change of pose and breathe with
+  the voice; they cannot walk or bend. Give every pose the same canvas size and foot line, or the character jumps.
 - **camera**: `wide`, `mid`, `close`. `orbit` is how many degrees it drifts (8 by default).
 - **labels**: pixels in the 1080x1920 frame, centred on x, y. Keep them between y 700 and 1400. `"align": "left"`
   starts them at x, for lists; `size` is the text size in pixels.

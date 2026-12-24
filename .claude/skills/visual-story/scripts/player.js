@@ -10,7 +10,8 @@ if (LOOKS[style]) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; stage.append(c);
   draw3d = makeWorld(c, style, scenes, cast, env, q);
 }
-const anims = [], pics = [];
+const anims = [], pics = [], alive = [];
+const picture = (parent, file) => { const img = document.createElement('img'); img.src = 'shot/' + encodeURIComponent(file.split('/').pop()); parent.append(img); pics.push(img.decode()); return img; };
 const run = (el, frames, at, dur, opt = {}) => {
   const a = el.animate(frames, {delay: at * 1000, duration: dur * 1000, fill: 'both', easing: 'cubic-bezier(.2,.8,.3,1)', ...opt});
   a.pause(); anims.push(a);
@@ -43,11 +44,31 @@ const wrap = (node, cls) => {
 };
 
 function build() {
+  // Backdrops sit under the 3D canvas, so rigged characters can stand in front of them.
+  scenes.forEach(s => {
+    if (!s.backdrop) return;
+    const layer = el('backdrop', stage); stage.insertBefore(layer, stage.children[1]);
+    const img = picture(layer, s.backdrop);
+    run(layer, [{opacity: 1}, {opacity: 1}], s.start, s.end - s.start, {fill: 'none'});
+    run(img, [{transform: 'scale(1)'}, {transform: 'scale(1.05)'}], s.start, s.end - s.start, {easing: 'linear'});
+  });
   scenes.forEach((s, i) => {
     const last = i === scenes.length - 1, box = el('scene', stage);
     // Scene 1 starts already on screen: frame 0 is what people see before they decide to stay.
     if (i) run(box, [{opacity: 0}, {opacity: 1}], s.start, .2);
     if (!last) run(box, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-60px)'}], s.end - .2, .2, {fill: 'forwards', easing: 'ease-in'});
+    (s.sprites || []).forEach((c, n) => {
+      const {x = 540, y = 1420, h = 760} = c, spot = el('sprite', box);
+      Object.assign(spot.style, {left: x + 'px', top: y + 'px'});
+      c.poses.forEach((q, k) => {
+        const from = s.start + q.at, to = k + 1 < c.poses.length ? s.start + c.poses[k + 1].at : s.end, pose = el('pose', spot), img = picture(pose, q.src);
+        img.style.height = h + 'px';
+        run(pose, [{opacity: 1}, {opacity: 1}], from, to - from, {fill: 'none'});
+        // Squash and stretch on every change hides the jump between two drawings.
+        if (i || k) run(img.parentNode, [{transform: 'scale(1.08,.9)'}, {transform: 'scale(.96,1.05)', offset: .5}, {transform: 'scale(1)'}], from, .3, {fill: 'none', easing: 'ease-out'});
+        alive.push({img, from, to, phase: n * 1.7});
+      });
+    });
     if (s.tag) el('tag', box, s.tag);
     const title = el('title', box);
     const lines = (s.title || []).map(l => {
@@ -104,6 +125,10 @@ function build() {
     caps.querySelectorAll('.cap').forEach(c => { c.style.opacity = 0; });
   });
 }
-window.seek = t => { anims.forEach(a => { a.currentTime = t * 1000; }); draw3d(t); };
+window.seek = t => {
+  anims.forEach(a => { a.currentTime = t * 1000; }); draw3d(t);
+  const voice = env ? env[Math.round(t * 30)] || 0 : 0;
+  alive.forEach(a => { if (t >= a.from && t < a.to) { const b = .008 * Math.sin(t * 2.6 + a.phase) + .03 * voice; a.img.style.transform = `translateX(-50%) scale(${1 - b / 2},${1 + b})`; } });
+};
 window.ready = Promise.all(['Mitr', 'IBM Plex Sans Thai', 'Mali'].flatMap(f => ['ก', 'A'].map(c => document.fonts.load(`600 40px "${f}"`, c))))
   .then(async () => { build(); await Promise.all(pics); seek(0); return scenes.map(s => s.titleSize); });

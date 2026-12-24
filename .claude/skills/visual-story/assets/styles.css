@@ -81,3 +81,8 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .cartoon .label{border:6px solid var(--ink)}
 .shot{position:absolute;overflow:hidden;border:10px solid #fff;border-radius:26px;box-shadow:0 14px 34px #0004;background:#fff;box-sizing:content-box}
 .shot img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.backdrop,.backdrop img{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.backdrop{opacity:0;overflow:hidden}
+.sprite{position:absolute;width:0;height:0}
+.pose{position:absolute;left:0;bottom:0;width:0;transform-origin:0 100%;opacity:0}
+.pose img{position:absolute;left:0;bottom:0;width:auto;max-width:none;transform-origin:50% 100%}

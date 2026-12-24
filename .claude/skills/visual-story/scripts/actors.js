@@ -330,26 +330,27 @@ export const SET_NAMES = Object.keys(SETS);
 export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
   look = LOOKS[name]; mats = {};
   const g = new Uint8Array([150, 215, 255]); ramp = new T.DataTexture(g, 3, 1, T.RedFormat); ramp.needsUpdate = true;
-  const R = new T.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true}); R.setSize(1080 * q, 1920 * q, false);
+  const R = new T.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true, alpha: true}); R.setSize(1080 * q, 1920 * q, false);
   R.shadowMap.enabled = !look.two; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = look.toon ? T.NoToneMapping : look.soft ? T.ACESFilmicToneMapping : T.NeutralToneMapping; R.toneMappingExposure = look.soft || 1;
   const envTex = look.env && new T.PMREMGenerator(R).fromScene(new T.RoomEnvironment(), .04).texture;
 
   const worlds = scenes.map((s, si) => {
     if (!s.place) return null;
     look = s.night ? {...LOOKS[name], ...NIGHT} : LOOKS[name];
-    const S = new T.Scene(), garden = s.set === 'garden'; S.background = new T.Color(garden ? look.sky : look.wall);
+    const S = new T.Scene(), garden = s.set === 'garden'; S.background = s.backdrop ? null : new T.Color(garden ? look.sky : look.wall);
     if (envTex) { S.environment = envTex; S.environmentIntensity = look.env; }
     S.add(new T.HemisphereLight('#ffffff', garden ? look.grass : look.floor, look.fill));
     const sun = new T.DirectionalLight(look.sunColor || '#fff3e0', look.sun); sun.position.set(-2.6, 5.5, 4.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, {left: -3.4, right: 3.4, top: 4, bottom: -3, near: .5, far: 14}); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; S.add(sun);
     if (look.lamp) { const l = new T.PointLight('#ffb765', 9, 7, 1.6); l.position.set(1.4, 2.2, 1.6); S.add(l); }
     const flat = c => look.two ? new T.MeshBasicMaterial({color: c}) : look.toon ? new T.MeshToonMaterial({color: c, gradientMap: ramp}) : new T.MeshStandardMaterial({color: c, roughness: 1});
-    mesh(new T.PlaneGeometry(40, 40), flat(garden ? look.grass : look.floor), S, {rot: [-PI / 2, 0, 0], line: false, shadow: false});
-    if (garden) { for (const [x, y, k] of [[-1, 3.5, 1], [1.1, 3.9, .8]]) { const c = group(S, x, y, -4); for (const [a, b, r] of [[0, 0, .4], [-.4, -.08, .28], [.42, -.06, .32]]) mesh(ball(), glow(look.lamp ? '#49539a' : '#ffffff'), c, {pos: [a * k, b * k, 0], scale: r * k, line: false, shadow: false}); } S.fog = new T.Fog(look.sky, 13, 26); }
+    // With a picture behind them the characters bring no floor, wall or set of their own.
+    if (!s.backdrop) mesh(new T.PlaneGeometry(40, 40), flat(garden ? look.grass : look.floor), S, {rot: [-PI / 2, 0, 0], line: false, shadow: false});
+    if (s.backdrop) {} else if (garden) { for (const [x, y, k] of [[-1, 3.5, 1], [1.1, 3.9, .8]]) { const c = group(S, x, y, -4); for (const [a, b, r] of [[0, 0, .4], [-.4, -.08, .28], [.42, -.06, .32]]) mesh(ball(), glow(look.lamp ? '#49539a' : '#ffffff'), c, {pos: [a * k, b * k, 0], scale: r * k, line: false, shadow: false}); } S.fog = new T.Fog(look.sky, 13, 26); }
     else { mesh(new T.PlaneGeometry(40, 12), flat(look.wall), S, {pos: [0, 6, -1.35], line: false, shadow: false}); mesh(rbox(40, .16, .06, .02), '#fff8ee', S, {pos: [0, .08, -1.31], line: false, shadow: false});
       if (s.set && s.set !== 'studio') mesh(cyl(1.55, 1.55, .025, 64), look.accent, S, {pos: [0, .012, .15], scale: [1, 1, .62], line: false, shadow: false}); }
     const props = [], put = (kind, p) => { const q = group(S, p.x || 0, p.y || 0, p.z ?? (WALL.includes(kind) && p.y ? -1.25 : 0)); q.rotation.y = (p.turn || 0) * PI / 180; if (p.size) q.scale.setScalar(p.size); PROPS[kind](q, p); props.push({q, p, kind}); };
-    (SETS[s.set || 'studio'])(put); (s.props || []).forEach(p => put(p.kind, p));
+    if (!s.backdrop) (SETS[s.set || 'studio'])(put); (s.props || []).forEach(p => put(p.kind, p));
     const actors = Object.entries(s.place).map(([id, p], i) => new Actor(S, cast[id], p, (s.do || []).filter(a => a.who === id), i + si * .37));
     // A flat camera with no perspective is what makes the cartoon look read as a drawing.
     const cam = look.two ? new T.OrthographicCamera(-1, 1, 1, -1, -30, 60) : new T.PerspectiveCamera(26, 1080 / 1920, .1, 60);

@@ -90,6 +90,14 @@ Let the user hear the result before rendering. The model is F5-TTS-THAI by VIZIN
 
 Say when a voice is computer-made if the user asks, and never clone anyone's voice but the user's own.
 
+## The user's own pictures
+
+Backgrounds (`backdrop`), a product (`shot`) and characters in several poses (`sprites`) can all come from the user;
+`references/directing.md` gives the fields. Copy the files into the story folder, from wherever they keep them. A
+single drawing of a character can only bounce and breathe: ask for 4-6 poses, on a transparent background. For
+anything being sold, ask whether they may use the picture commercially, and do not commit their pictures to a public
+repository.
+
 ## What it cannot do
 
 Be straight about this when it matters: characters are stylised toys built from simple shapes, not
