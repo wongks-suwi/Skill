@@ -16,6 +16,10 @@ Requires `ffmpeg`, `yt-dlp`, and Python 3.10+ on your machine.
 
 `watch` is from [bradautomates/claude-video](https://github.com/bradautomates/claude-video) (MIT, see `skills/watch/LICENSE`).
 
+## phut-san
+
+พูดสั้น กระชับ ได้ใจความ: พิมพ์ `/phut-san` หรือบอกว่า "พูดสั้นๆ" แล้วทุกคำตอบในแชตนั้นจะสั้นลง
+
 ## visual-story
 
 Tell a story without going on camera: `.claude/skills/visual-story` turns an idea into a vertical video with 2D or 3D
@@ -23,7 +27,7 @@ characters that act it out, Thai narration, captions and a cover. All free tools
 
 Open this repo in Claude Code and say, for example, "ทำคลิป 30 วินาที เรื่องกินช้า ๆ ดีกว่า ไม่ต้องออกกล้อง".
 
-- 12 looks: `popup`, a storybook that opens on a desk; 2D `cartoon`; 3D `clay`, `toon`, `toy`, `paper`, `night`; flat `sticker`, `sketch`, `pastel`, `comic`, `chalk`
+- 13 looks: `sitcom`, a loud ink cartoon with a cast and lesson cards; `popup`, a storybook that opens on a desk; 2D `cartoon`; 3D `clay`, `toon`, `toy`, `paper`, `night`; flat `sticker`, `sketch`, `pastel`, `comic`, `chalk`
 - 6 characters: cat, dog, rabbit, bear, girl, boy
 - Voice: a free computer voice, your own recording, a free clone of your voice, or none
 

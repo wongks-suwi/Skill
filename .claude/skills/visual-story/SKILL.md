@@ -84,10 +84,10 @@ If the user is away or said to just make it, choose for them, say what you chose
 | `toy` | shiny vinyl figure | products, shops, trends |
 | `paper` | folded low-poly | history, nature, calm explaining |
 | `night` | moonlight and warm lamp | sleep, feelings, late-night stories |
-
 | `popup` | a storybook that opens on a real desk; paper scenery springs up, pages really turn, the hero can jump out | a story with a journey, a strong ending, showing a printed product on the desk |
+| `sitcom` | thick wobbly ink lines, loud packed sets, characters who bicker; lesson cards | jokes, teaching by conversation, a series with a cast (read `references/sitcom.md`) |
 
-Characters really act in all seven; `popup` is built differently, so read `references/popup-book.md` before using it. `cartoon` is the same rig seen as a flat drawing. There are also five still-drawing looks, `sticker`, `sketch`, `pastel`,
+Characters really act in all eight; `popup` is built differently, so read `references/popup-book.md` before using it. `cartoon` is the same rig seen as a flat drawing. There are also five still-drawing looks, `sticker`, `sketch`, `pastel`,
 `comic` and `chalk`, for diagrams and lists; drawings there only pop in, float or draw themselves, so do
 not choose them when the user asked for movement. `references/flat-art.md` covers drawing for them.
 

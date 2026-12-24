@@ -1,0 +1,51 @@
+# The `sitcom` look
+
+Flat 2D with thick ink lines that wobble, fast cuts, loud packed sets and two or three characters who react to each other.
+Good for jokes and for teaching through a conversation. Full example: `examples/five-jobs-sitcom`.
+
+## A scene
+
+```json
+{
+  "who": "mali", "say": "ลุง! | มันทำงานเสร็จก่อนหนูตื่นอีก!", "mood": "shock",
+  "set": "shop", "camera": "wide", "shake": true, "vivid": true,
+  "place": {"mali": {"x": 190}, "lung": {"x": 500, "y": 1400}},
+  "do": [{"who": "mali", "do": "panic", "at": 0}],
+  "pc": {"mode": "cook"}, "pause": 0.4
+}
+```
+
+- **who**: the speaker. One speaker a scene; the caption shows their name.
+- **set**: `kitchen`, `jelly`, `cats`, `sauce`, `shop` (computer repair), `mess` (paper everywhere), `dojo` (skill school).
+- **camera**: `wide`, `two`, `close` (on the speaker). Places are pixels: `x` 0-1080, feet near `y` 1430, `size` .8.
+- **vivid**: stronger set colours, for the first and last scene. Otherwise sets stay softer than the characters.
+- **pc**: a computer with arms, `cook`, `type` or `done`. It takes the place of the fridge.
+- **do**: `panic`, `point` (`up`), `you`, `shrug`, `think`, `lookup`, `stare`, `peek`, `grab`, `hop`, `smile`, `walk`, `leave`, `arrive`. `at` takes seconds or `"c2"`.
+- **cast** kinds: `uncle`, `nephew`, `niece`, `soy`.
+
+## Lesson cards: `teach`
+
+A card at the top over a blurred set. Shrink the characters (`size` .7) so they stand below it. One idea a card.
+
+| `kind` | Shows | Fields |
+|---|---|---|
+| `task` | number, what to type, the result | `n`, `items` (two lines, 17 characters each), `pic`, `at` |
+| `save` | five numbered lines to save | `head`, `items` |
+| `prompt` | a chat box being typed into | `head`, `items`, `speed` |
+| `list`, `compare` | points, or two sides | `head`, `items` |
+
+`pic`: `site`, `files`, `table`, `poster`, `toon`, `photo`, `ad`, `phone`, `bills`, `plan`, `script`, `board`, `voice`, `book`.
+
+## Voices and feeling
+
+Each character can have a voice. `"cast": {"mali": {"kind": "niece", "clone": "voice/me.wav", "cloneText": "..."}}`
+clones the user's own sample for that character; the others keep the `narrator` voice. `mood` on a cloned line changes
+pitch, melody and pace: `calm`, `shock`, `panic`, `excited`, `curious`, `sad` (needs `pip install pyworld`).
+A real recording with real feeling always beats it: save it as `voice/<scene>.wav`.
+
+## A clip people save
+
+1. Scene 1 shouts the result, with the title on screen. No greeting.
+2. Three to five cards, the best one last. Tease it in the scene before.
+3. A `save` card that repeats every line, held about 1.8 seconds.
+4. End on a question people can answer in a comment, and use the answers for the next clip.
