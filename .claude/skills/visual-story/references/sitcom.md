@@ -72,6 +72,9 @@ The user's current format: ลุงชิต alone, no story and no jokes, stra
 
 ## Voices without a recording
 
+Thai lines of one or two short words blur together. Give each caption part a full phrase, put a comma before every `|` in `tts`, spell cell names
+(`บีสอง`), and transcribe the files to find misheard words before rendering. Do not fix clarity with EQ or pitch: the user heard that as broken.
+
 Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate, plain, clear}`. Prefer natural voices with `plain: true`
 (no pitch, speed or mood change): the user heard raised and boosted voices as broken. The user's
 choice is ลุงชิต in `th-TH-NiwatNeural`, rate -9%, as in `examples/twelve-nights`. Without `plain`, a scene's `mood` changes pitch and speed;
