@@ -230,7 +230,7 @@ function load(tmp) {
     let acc = 0; const marks = [0, ...ph.map(p => (acc += weight(p)) / sum)].map((x, k, l) => k === l.length - 1 ? to + .1 : clock(x));
     s.caps = ph.map((text, k) => ({text, start: marks[k], end: marks[k + 1]}));
     // "c3" means the moment caption 3 appears, "c3+0.5" half a second later. It survives a change of voice.
-    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || []), ...(s.shot?.moves || []), ...(typeof s.paint === 'string' ? [s] : []), ...(s.sprites || []).flatMap(c => c.poses), ...(book ? [s.spread, s.cover, s.lamp, ...(s.spread?.pieces || []), ...(s.cues || []), ...Object.values(s.place || {})] : [])].filter(Boolean)) for (const k of TIMES) {
+    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.teach?.items || []), ...(s.props || []), ...(s.shot?.moves || []), ...(typeof s.paint === 'string' ? [s] : []), ...(s.sprites || []).flatMap(c => c.poses), ...(book ? [s.spread, s.cover, s.lamp, ...(s.spread?.pieces || []), ...(s.cues || []), ...Object.values(s.place || {})] : [])].filter(Boolean)) for (const k of TIMES) {
       const m = typeof o[k] === 'string' && /^c(\d+)([+-][\d.]+)?$/.exec(o[k]);
       if (typeof o[k] === 'string' && !m) die(`scene ${i + 1}: "${k}": "${o[k]}" should be seconds, or a caption such as "c2" or "c2+0.5"`);
       if (!m) continue;
