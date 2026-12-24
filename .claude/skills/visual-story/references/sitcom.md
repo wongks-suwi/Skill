@@ -64,5 +64,7 @@ Also: `folder` (its name), `pick` (which menu row), `modeName`, `file` and `rows
 
 ## Voices without a recording
 
-Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate}`. Mali: `en-US-AvaMultilingualNeural`, +52Hz, -10%,
-`clear: true` (crisper and louder), polite lines ending in คะ/ค่ะ. Uncle: `th-TH-NiwatNeural`, -22Hz, +6%. A scene's `mood` changes pitch and speed a little more.
+Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate, plain, clear}`. Prefer natural voices with `plain: true`
+(no pitch, speed or mood change): the user heard raised and boosted voices as broken. Mali: `en-US-AvaMultilingualNeural`; uncle:
+`en-US-BrianMultilingualNeural`; both speak Thai. Mali's lines end in คะ/ค่ะ. Without `plain`, a scene's `mood` changes pitch and speed;
+`clear: true` adds EQ and compression, so use it only when the user asks.
