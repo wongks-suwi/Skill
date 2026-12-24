@@ -47,11 +47,23 @@ asked, in every scene:
 
 Only a direct request for a plain background overrides this.
 
-## Standing rule: give people a reason to follow
+## Iron rule (กฎเหล็ก): clips must earn followers so the page can earn money
 
-The user wants every clip to earn follows, saves and shares. In any look: open on the result, give something worth
-saving, say what the next clip brings, then ask for the follow out loud and on screen. Number a series ("ตอน 2/7").
-The ask must be true: never promise a next clip that is not planned, and never tell the user that follows are guaranteed.
+The owner's first priority for every clip, in every look, without being asked: people follow, so the page can reach
+monetization. Every script and every edit is judged by this. Before rendering, check all of these:
+
+1. **First 2 seconds**: open on the result or a surprise, already moving. No greeting.
+2. **Really teaches**: the viewer can do it afterwards. For software, show where to press and what to choose, step by step
+   (`teach` kind `screen` in `sitcom`). Any length is fine, but every line is short and none is filler.
+3. **Worth saving**: one card with the steps or the exact words to copy.
+4. **Worth commenting**: one easy question, such as what they want taught free next.
+5. **Worth following**: number the series ("ตอน 2/7"), say what the next clip brings, then ask for the follow out loud and
+   on screen (`badge`, `follow`). Ask for the share last.
+6. **Safe for monetization**: original script and pictures, no copied clips, music or logos, no near-duplicate posts; remind
+   the user to turn on the platform's AI label.
+
+Keep it true: promise only a next clip that is planned, say what costs money, and never tell the user or viewers that
+follows or income are guaranteed.
 
 ## Steps
 

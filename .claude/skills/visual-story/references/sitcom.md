@@ -52,3 +52,15 @@ A real recording with real feeling always beats it: save it as `voice/<scene>.wa
 3. A `save` card that repeats every line, held about 1.8 seconds.
 4. End with what the next clip gives them, "กดติดตามไว้", and the `follow` button. Put a question to answer in the
    comments in the title, and use the answers for the next clip.
+
+## Teaching an app click by click
+
+`teach: {kind: "screen", view, head, items: [{at}], text}` draws a stand-in for the Claude desktop app, labelled "ภาพจำลอง".
+`view` is `download`, `code`, `env`, `folder`, `mode`, `type`, `approve` or `result`; each `items[].at` is one click
+(a caption such as `c2`, or `c2+0.6`). `text` is what gets typed in `type` and `result`. Check the buttons against the official docs first,
+because the app changes.
+
+## Voices without a recording
+
+Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate}`. Mali: `en-US-EmmaMultilingualNeural`, +65Hz, -2%, polite lines
+ending in คะ/ค่ะ. Uncle: `th-TH-NiwatNeural`, -22Hz, +6%. A scene's `mood` changes pitch and speed a little more.
