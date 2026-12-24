@@ -145,6 +145,7 @@ function load(tmp) {
     if (!s.say) die(`scene ${i + 1} has no "say"`);
     if (solid && !s.place) die(`scene ${i + 1}: the ${story.style} look is 3D, so every scene needs a "place"`);
     if (s.place) checkScene(A, story, s, i);
+    if (s.shot && !fs.existsSync(path.join(dir, path.basename(s.shot.image)))) die(`scene ${i + 1}: ${s.shot.image} not found in the story folder`);
     if (!s.art) return;
     const p = path.join(dir, s.art), ext = path.extname(p).slice(1).toLowerCase();
     if (!fs.existsSync(p)) die(`scene ${i + 1}: ${s.art} not found`);
@@ -174,7 +175,7 @@ function load(tmp) {
     let acc = 0; const marks = [0, ...ph.map(p => (acc += weight(p)) / sum)].map((x, k, l) => k === l.length - 1 ? to + .1 : clock(x));
     s.caps = ph.map((text, k) => ({text, start: marks[k], end: marks[k + 1]}));
     // "c3" means the moment caption 3 appears, "c3+0.5" half a second later. It survives a change of voice.
-    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || [])]) for (const k of ['at', 'until', 'for']) {
+    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || []), ...(s.shot?.moves || [])]) for (const k of ['at', 'until', 'for']) {
       const m = typeof o[k] === 'string' && /^c(\d+)([+-][\d.]+)?$/.exec(o[k]);
       if (typeof o[k] === 'string' && !m) die(`scene ${i + 1}: "${k}": "${o[k]}" should be seconds, or a caption such as "c2" or "c2+0.5"`);
       if (!m) continue;
@@ -209,6 +210,7 @@ async function open(browser, data, style) {
   await page.route('http://story.local/**', r => {
     const n = path.basename(new URL(r.request().url()).pathname);
     if (n === 'index.html') return r.fulfill({contentType: 'text/html; charset=utf-8', body: html(data, style)});
+    if (r.request().url().includes('/shot/')) return r.fulfill({contentType: /\.png$/i.test(n) ? 'image/png' : 'image/jpeg', body: fs.readFileSync(path.join(dir, decodeURIComponent(n)))});
     const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
     return f ? r.fulfill({contentType: 'text/javascript; charset=utf-8', body: fs.readFileSync(f, 'utf8')}) : r.fulfill({status: 404, body: ''});
   });

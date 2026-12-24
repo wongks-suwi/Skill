@@ -10,7 +10,7 @@ if (LOOKS[style]) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; stage.append(c);
   draw3d = makeWorld(c, style, scenes, cast, env, q);
 }
-const anims = [];
+const anims = [], pics = [];
 const run = (el, frames, at, dur, opt = {}) => {
   const a = el.animate(frames, {delay: at * 1000, duration: dur * 1000, fill: 'both', easing: 'cubic-bezier(.2,.8,.3,1)', ...opt});
   a.pause(); anims.push(a);
@@ -78,6 +78,21 @@ function build() {
         } else if (IN[kind]) run(outer, IN[kind], at, .5, {easing: kind === 'pop' ? POP : undefined});
       });
     }
+    // A picture of the real thing in a card; "moves" glide the view to each part: {at, x, y, w} in picture pixels.
+    if (s.shot) {
+      const {image, moves, x = 50, y = 640, w = 540, h = 764} = s.shot, card = el('shot', box), img = document.createElement('img');
+      Object.assign(card.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'}); card.append(img);
+      img.src = 'shot/' + encodeURIComponent(image);
+      pics.push(img.decode().then(() => {
+        const W = img.naturalWidth, H = img.naturalHeight, at = m => {
+          const k = Math.max(w / (m?.w || W), w / W, h / H), tx = Math.min(0, Math.max(w - W * k, w / 2 - (m?.x ?? W / 2) * k)), ty = Math.min(0, Math.max(h - H * k, h / 2 - (m?.y ?? H / 2) * k));
+          return `translate(${tx}px,${ty}px) scale(${k})`;
+        };
+        img.style.transform = at(moves?.[0]);
+        (moves || []).slice(1).forEach((m, k) => run(img, [{transform: at(moves[k])}, {transform: at(m)}], s.start + m.at, .8, {easing: 'ease-in-out', fill: k ? 'forwards' : 'both'}));
+      }));
+      if (i) run(card, IN.left, s.start + .05, .45);
+    }
     (s.labels || []).forEach(l => {
       const at = s.start + (l.at ?? .5), n = el('label', box, l.text); n.style.left = l.x + 'px'; n.style.top = l.y + 'px';
       const mid = l.align === 'left' ? 'translate(0,-50%)' : 'translate(-50%,-50%)'; if (l.size) n.style.fontSize = l.size + 'px'; if (l.align === 'left') n.style.transformOrigin = 'left';
@@ -91,4 +106,4 @@ function build() {
 }
 window.seek = t => { anims.forEach(a => { a.currentTime = t * 1000; }); draw3d(t); };
 window.ready = Promise.all(['Mitr', 'IBM Plex Sans Thai', 'Mali'].flatMap(f => ['ก', 'A'].map(c => document.fonts.load(`600 40px "${f}"`, c))))
-  .then(() => { build(); seek(0); return scenes.map(s => s.titleSize); });
+  .then(async () => { build(); await Promise.all(pics); seek(0); return scenes.map(s => s.titleSize); });

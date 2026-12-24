@@ -79,3 +79,5 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .cartoon .line{color:#fff;-webkit-text-stroke:20px var(--ink);paint-order:stroke fill;stroke-linejoin:round}.cartoon .line.mark{color:#ffd84d}
 .cartoon .cap{background:#241a33e6;color:#fff;border-radius:22px}
 .cartoon .label{border:6px solid var(--ink)}
+.shot{position:absolute;overflow:hidden;border:10px solid #fff;border-radius:26px;box-shadow:0 14px 34px #0004;background:#fff;box-sizing:content-box}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}

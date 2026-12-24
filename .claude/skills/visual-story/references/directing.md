@@ -26,6 +26,9 @@
 - **Units**: a character is about 2 tall. `x` runs left to right, comfortably -0.8 to 0.8. `z` is towards
   the viewer. `face` and `turn` are degrees: 0 faces the viewer, positive turns to the viewer's right.
 - **night**: `true` turns the set to evening, in any look.
+- **shot**: shows a picture from the story folder in a card, for selling or explaining a real thing:
+  `{"image": "page.png", "moves": [{"x": 527, "y": 746, "w": 1054}, {"at": "c2", "x": 260, "y": 465, "w": 500}]}`. Each move
+  is the centre and width of what to show, in picture pixels. The card sits on the left, so place the character at `x` 0.7.
 - **camera**: `wide`, `mid`, `close`. `orbit` is how many degrees it drifts (8 by default).
 - **labels**: pixels in the 1080x1920 frame, centred on x, y. Keep them between y 700 and 1400. `"align": "left"`
   starts them at x, for lists; `size` is the text size in pixels.
