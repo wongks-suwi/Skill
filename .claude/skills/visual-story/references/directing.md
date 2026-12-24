@@ -50,7 +50,7 @@
 `kind`: `cat`, `dog`, `rabbit`, `bear`, `girl`, `boy`. Optional: `color` (fur or skin), `shirt`, `pants`,
 `scarf`, `shoes`, `food` (what is on the spoon). For people also `hair` and `hairstyle` (`short`, `long`,
 `bun`,
-`pony`, `twin`) and `glasses` (`true` or a frame colour). Give each character one strong colour so viewers can tell them apart.
+`pony`, `twin`, `flow` for hair to the middle of the back) and `glasses` (`true` or a frame colour). Give each character one strong colour so viewers can tell them apart.
 
 ## Actions
 

@@ -186,8 +186,9 @@ export class Actor {
       const cap = new T.SphereGeometry(1, 40, 24, 0, PI * 2, 0, PI * .5);
       mesh(cap, k.hair, head, {pos: [0, this.hc + .05, -.04], scale: [.535, .45, .49], rot: [-.3, 0, 0], line: false});
       for (const s of [-1, 0, 1]) mesh(ball(), k.hair, head, {pos: [s * .22, this.hc + .3, .3 - abs(s) * .05], scale: [.19, .11, .12], rot: [.5, 0, -s * .45], line: false});
+      if (k.hairstyle === 'flow') { mesh(ball(), k.hair, head, {pos: [0, this.hc - .12, -.2], scale: [.53, .55, .34]}); mesh(ball(), k.hair, head, {pos: [0, this.hc - .55, -.33], scale: [.47, .58, .17]}); for (const s of [-1, 1]) { mesh(ball(), k.hair, head, {pos: [s * .47, this.hc - .28, .02], scale: [.11, .5, .15], rot: [0, 0, s * .06]}); mesh(ball(), k.hair, head, {pos: [s * .4, this.hc - .7, -.12], scale: [.12, .32, .13], rot: [0, 0, -s * .2]}); } }
       if (k.hairstyle === 'long') { mesh(ball(), k.hair, head, {pos: [0, this.hc - .1, -.18], scale: [.5, .52, .35]}); for (const s of [-1, 1]) mesh(ball(), k.hair, head, {pos: [s * .46, this.hc - .14, .02], scale: [.1, .33, .15], line: false}); }
-      for (const s of [-1, 1]) if (k.hairstyle !== 'long') mesh(ball(), fur, head, {pos: [s * .5, this.hc - .04, 0], scale: [.06, .09, .06]});
+      for (const s of [-1, 1]) if (k.hairstyle !== 'long' && k.hairstyle !== 'flow') mesh(ball(), fur, head, {pos: [s * .5, this.hc - .04, 0], scale: [.06, .09, .06]});
       if (k.hairstyle === 'bun') mesh(ball(.19), k.hair, head, {pos: [0, this.hc + .52, -.08]});
       if (k.hairstyle === 'pony') { mesh(ball(.14), k.hair, head, {pos: [.3, this.hc + .36, -.3]}); mesh(ball(), k.hair, head, {pos: [.56, this.hc + .06, -.3], scale: [.15, .34, .15], rot: [0, 0, .5]}); mesh(ball(.075), shirt, head, {pos: [.4, this.hc + .3, -.26], line: false}); }
       if (k.hairstyle === 'twin') for (const s of [-1, 1]) { mesh(ball(.075), shirt, head, {pos: [s * .48, this.hc + .12, -.1], line: false}); mesh(ball(), k.hair, head, {pos: [s * .6, this.hc - .15, -.1], scale: [.16, .3, .15], rot: [0, 0, s * .3]}); }
