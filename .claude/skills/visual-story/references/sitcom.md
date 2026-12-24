@@ -56,9 +56,11 @@ A real recording with real feeling always beats it: save it as `voice/<scene>.wa
 ## Teaching an app click by click
 
 `teach: {kind: "screen", view, head, items: [{at}], text}` draws a stand-in for the Claude desktop app, labelled "ภาพจำลอง".
-`view` is `download`, `code`, `env`, `folder`, `mode`, `type`, `approve` or `result`; each `items[].at` is one click
+`view` is `download`, `code`, `env`, `folder`, `mode`, `attach` (the + menu), `type`, `approve` or `result`; each `items[].at` is one click
 (a caption such as `c2`, or `c2+0.6`). `text` is what gets typed in `type` and `result`. Check the buttons against the official docs first,
 because the app changes.
+Also: `folder` (its name), `pick` (which menu row), `modeName`, `file` and `rows` (approve), `pic` (a `PICS` name for `result` and `attach`),
+`slash` (the command shown after picking Slash commands).
 
 ## Voices without a recording
 
