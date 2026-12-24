@@ -47,6 +47,12 @@ asked, in every scene:
 
 Only a direct request for a plain background overrides this.
 
+## Standing rule: give people a reason to follow
+
+The user wants every clip to earn follows, saves and shares. In any look: open on the result, give something worth
+saving, say what the next clip brings, then ask for the follow out loud and on screen. Number a series ("ตอน 2/7").
+The ask must be true: never promise a next clip that is not planned, and never tell the user that follows are guaranteed.
+
 ## Steps
 
 1. **Find the one thing the story says.** If the idea is thin, ask one question: what happened, or what do

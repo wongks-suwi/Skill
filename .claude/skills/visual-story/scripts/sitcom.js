@@ -118,6 +118,12 @@ function teach(k, u) { // the lesson card, over a blurred set. One idea a shot
 }
 
 // ---------------------------------------------------------------- people: p = pose, feet at 0,0
+function follow(u) { // a follow button that a finger presses, for the last 2.5 seconds of a clip
+  const k = back(u / .3); if (u <= 0) return; const hit = u > 1.05, dip = u > .95 && u < 1.15 ? .9 : 1 + .03 * sin(T * 7);
+  at(540, 1290, k * dip, () => { rect(-270, -72, 540, 144, hit ? '#2f9e5b' : '#ff3d6e', {r: 40, lw: 13}); word(hit ? 'ติดตามแล้ว' : '+ ติดตาม', hit ? 38 : 0, 5, hit ? 70 : 82, '#fff'); if (hit) line([[-226, 4], [-206, 24], [-174, -20]], 17, '#fff', false); });
+  if (hit) for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, r = 190 + 260 * ease((u - 1.05) / .6), w = 1 - ease((u - 1.35) / .5); if (w > 0) at(540 + r * 1.25 * cos(a), 1290 + r * .6 * sin(a), w, () => i % 2 ? oval(0, 0, 17, 17, '#ffd23f', {lw: 6}) : blob([[0, 26], [-26, -2], [-13, -20], [0, -8], [13, -20], [26, -2]], '#ff5d8f', {lw: 6})); }
+  const y = 1330 + 330 * (1 - ease((u - .45) / .45)) + (hit ? 40 * ease((u - 1.15) / .3) : 0); if (u > .4) at(700, y, 1.15, () => { tube([[30, 230], [14, 90]], 66, '#ff7aa8'); tube([[-14, 60], [-24, 0]], 32, '#f6c9a0'); blob([[-36, 40], [40, 34], [58, 76], [44, 128], [-20, 132], [-42, 90]], '#f6c9a0', {lw: 9}); for (let i = 0; i < 2; i++) line([[8 + i * 22, 44], [8 + i * 22, 68]], 6); }, -.12);
+}
 function arm(sx, sy, hx, hy, w, c, skin, bend = 1, sleeve = 1) {
   const d = hypot(hx - sx, hy - sy) || 1, k = max(20, 150 - d * .35) * bend, ex = (sx + hx) / 2 + (hy - sy) / d * k, ey = (sy + hy) / 2 - (hx - sx) / d * k;
   const pts = [[sx, sy], [ex, ey], [hx, hy]]; tube(pts, w, sleeve ? c : skin); oval(hx, hy, w * .72, w * .68, skin, {lw: 6}); line([[hx - w * .2, hy - w * .1], [hx + w * .1, hy + w * .28]], 4);
@@ -309,6 +315,8 @@ export function makeSitcom(canvas, scenes, cast, env) {
     if (s.camera !== 'close') { seed = 60000; view(1.15); FRONT[s.set](time); }
     g.setTransform(1, 0, 0, 1, 0, 0); seed = 80000;
     if (s.teach) teach(s.teach, u);
+    if (s.badge) { const k = back(u / .25); if (k > 0) at(190, 236, k, () => { rect(-125, -44, 250, 88, '#ff3d6e', {r: 24, lw: 9}); word(s.badge, 0, 3, 50, '#fff'); }, -.05); }
+    if (s.follow) follow(u - (len - 2.5));
     if (s.plate) { const k = back(u / .3), n = floor((u - .2) * 26), a = s.plate.map((x, j) => [...new Intl.Segmenter('th').segment(x)].map(q => q.segment).slice(0, max(0, n - j * 8)).join('')); at(80 + 210, 270, k, () => { rect(-215, -78, 470, 156, s.plateColor || '#ff6a3d', {r: 16, lw: 9}); word('▶ ' + a[0], -190, -28, 50, '#fff', {align: 'left'}); word(a[1] || '', -190, 36, 38, '#fff4d6', {align: 'left'}); }); }
     if (s.warp && u < .5) { const R = 1500 * ease(u / .5); g.save(); g.beginPath(); g.rect(0, 0, 1080, 1920); g.arc(540, 960, R, 0, TAU, true); g.clip(); g.translate(540, 960); swirl(1300); g.restore(); g.translate(540, 960); if (R > 20) oval(0, 0, R, R, null, {lw: 16}); g.setTransform(1, 0, 0, 1, 0, 0); }
   };

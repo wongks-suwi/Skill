@@ -21,6 +21,8 @@ Good for jokes and for teaching through a conversation. Full example: `examples/
 - **vivid**: stronger set colours, for the first and last scene. Otherwise sets stay softer than the characters.
 - **pc**: a computer with arms, `cook`, `type` or `done`. It takes the place of the fridge.
 - **do**: `panic`, `point` (`up`), `you`, `shrug`, `think`, `lookup`, `stare`, `peek`, `grab`, `hop`, `smile`, `walk`, `leave`, `arrive`. `at` takes seconds or `"c2"`.
+- **badge**: a short tag on the scene, such as `"ตอน 2/7"`. **follow**: `true` on the last scene shows a follow button that a
+  finger presses in the last 2.5 seconds; give that scene `"pause": 1.5`.
 - **cast** kinds: `uncle`, `nephew`, `niece`, `soy`.
 
 ## Lesson cards: `teach`
@@ -48,4 +50,5 @@ A real recording with real feeling always beats it: save it as `voice/<scene>.wa
 1. Scene 1 shouts the result, with the title on screen. No greeting.
 2. Three to five cards, the best one last. Tease it in the scene before.
 3. A `save` card that repeats every line, held about 1.8 seconds.
-4. End on a question people can answer in a comment, and use the answers for the next clip.
+4. End with what the next clip gives them, "กดติดตามไว้", and the `follow` button. Put a question to answer in the
+   comments in the title, and use the answers for the next clip.
