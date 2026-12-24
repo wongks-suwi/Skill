@@ -253,7 +253,7 @@ export class Actor {
       f(P, w, u, a.for, a, {hold, sit, env, lerp3: (h, x, y, z) => h.lerp(V(x, y, z), w)});
     }
     // apply
-    const r = this.root; r.position.set(s.x, P.jump + (s.up || 0), s.z); r.rotation.y = s.yaw * PI / 180 + P.spin;
+    const r = this.root; r.position.set(s.x, P.jump + (s.up || 0) + (this.place.y || 0), s.z); if (this.place.size) r.scale.setScalar(this.place.size); r.rotation.y = s.yaw * PI / 180 + P.spin;
     this.hips.position.set(P.hipX, P.hipY, P.hipZ - max(0, P.lean) * .16 * (1 - sit)); this.hips.rotation.set(P.lean * .5, P.twist * .5, P.side * .5, 'YXZ');
     this.chest.rotation.set(P.lean * .5, P.twist * .5, P.side * .5, 'YXZ'); this.head.rotation.set(P.hp, P.hy, P.hr, 'YXZ');
     this.arms.forEach(({s: S, ik, hand}) => { const {end, q} = ik(V(S * .26, .27, .02), S < 0 ? P.R : P.L, V(S * .75, -.6, -.5)); hand.position.copy(end); hand.quaternion.identity(); if (P.wrist && S < 0) hand.rotation.set(...P.wrist); });
@@ -280,7 +280,7 @@ export const ACTIONS = {
   sit() {}, stand() {}, turn() {}, walk() {},
   // Crouch, fly with arms and knees up, land soft. Where it goes is worked out in state().
   leap(P, w, u, d, a, {lerp3}) { const q = u / d, dip = sin(PI * clamp(q / .22)) + .8 * sin(PI * clamp((q - .8) / .2)), air = ease((q - .2) / .12) * ease((.84 - q) / .12); P.hipY -= .16 * dip; P.lean += .35 * dip; lerp3(P.R, lerp(-.3, -.52, air), lerp(.05, .66, air), lerp(-.1, .16, air)); lerp3(P.L, lerp(.3, .52, air), lerp(.05, .66, air), lerp(-.1, .16, air)); P.fR.y += .2 * air; P.fL.y += .1 * air; P.fL.z -= .25 * air; P.fR.z += .15 * air; to(P, 'open', .8 * air, w); to(P, 'happy', air > .5 || q > .85 ? 1 : 0, w); },
-  ride(P, w, u, d, a, {lerp3}) { lerp3(P.R, -.3, .1, .4); lerp3(P.L, .4, .5 + .08 * sin(u * 3), .12); add(P, 'lean', .12, w); add(P, 'hr', .08 * sin(u * 1.8), w); to(P, 'happy', sin(u * 1.1) > 0 ? 1 : 0, w); to(P, 'open', .35, w); },
+  ride(P, w, u, d, a, {lerp3}) { lerp3(P.R, -.3, .1, .4); lerp3(P.L, .4, .5 + .08 * sin(u * 3), .12); add(P, 'lean', .12, w); P.jump = (P.jump || 0) + .06 * sin(u * 2.2); add(P, 'hr', .08 * sin(u * 1.8), w); to(P, 'happy', sin(u * 1.1) > 0 ? 1 : 0, w); to(P, 'open', .35, w); },
   eat(P, w, u, d, a, {hold, sit, lerp3}) {
     const n = 1.7 / (a.speed || 1), q = (u / n) % 1, up = ease((q - .22) / .2) * (1 - ease((q - .56) / .2)), chew = q > .5 || q < .2 ? .5 + .5 * sin(u * 15) : 0;
     const seat = sit > .5; // seated: bowl is on the table; standing: it is in the other hand
@@ -335,6 +335,7 @@ const SETS = {
   garden(add) { add('tree', {x: -1.25, z: -1.6}); add('tree', {x: 1.4, z: -2.1}); },
   bedroom(add) { add('window', {x: .95, y: 1.25}); add('lamp', {x: -1.3, z: -.8}); },
 };
+export const SCENERY = {}; // dense 2D sets, filled in by scenery.js
 export const SET_NAMES = Object.keys(SETS);
 
 export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
@@ -348,6 +349,7 @@ export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
     if (!s.place) return null;
     look = s.night ? {...LOOKS[name], ...NIGHT} : LOOKS[name];
     const S = new T.Scene(), garden = s.set === 'garden'; S.background = s.backdrop ? null : new T.Color(garden ? look.sky : look.wall);
+    const scenery = SCENERY[s.set]?.(S, s);
     if (envTex) { S.environment = envTex; S.environmentIntensity = look.env; }
     S.add(new T.HemisphereLight('#ffffff', garden ? look.grass : look.floor, look.fill));
     const sun = new T.DirectionalLight(look.sunColor || '#fff3e0', look.sun); sun.position.set(-2.6, 5.5, 4.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -355,17 +357,17 @@ export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
     if (look.lamp) { const l = new T.PointLight('#ffb765', 9, 7, 1.6); l.position.set(1.4, 2.2, 1.6); S.add(l); }
     const flat = c => look.two ? new T.MeshBasicMaterial({color: c}) : look.toon ? new T.MeshToonMaterial({color: c, gradientMap: ramp}) : new T.MeshStandardMaterial({color: c, roughness: 1});
     // With a picture behind them the characters bring no floor, wall or set of their own.
-    if (!s.backdrop) mesh(new T.PlaneGeometry(40, 40), flat(garden ? look.grass : look.floor), S, {rot: [-PI / 2, 0, 0], line: false, shadow: false});
-    if (s.backdrop) {} else if (garden) { for (const [x, y, k] of [[-1, 3.5, 1], [1.1, 3.9, .8]]) { const c = group(S, x, y, -4); for (const [a, b, r] of [[0, 0, .4], [-.4, -.08, .28], [.42, -.06, .32]]) mesh(ball(), glow(look.lamp ? '#49539a' : '#ffffff'), c, {pos: [a * k, b * k, 0], scale: r * k, line: false, shadow: false}); } S.fog = new T.Fog(look.sky, 13, 26); }
+    if (!s.backdrop && !scenery) mesh(new T.PlaneGeometry(40, 40), flat(garden ? look.grass : look.floor), S, {rot: [-PI / 2, 0, 0], line: false, shadow: false});
+    if (s.backdrop || scenery) {} else if (garden) { for (const [x, y, k] of [[-1, 3.5, 1], [1.1, 3.9, .8]]) { const c = group(S, x, y, -4); for (const [a, b, r] of [[0, 0, .4], [-.4, -.08, .28], [.42, -.06, .32]]) mesh(ball(), glow(look.lamp ? '#49539a' : '#ffffff'), c, {pos: [a * k, b * k, 0], scale: r * k, line: false, shadow: false}); } S.fog = new T.Fog(look.sky, 13, 26); }
     else { mesh(new T.PlaneGeometry(40, 12), flat(look.wall), S, {pos: [0, 6, -1.35], line: false, shadow: false}); mesh(rbox(40, .16, .06, .02), '#fff8ee', S, {pos: [0, .08, -1.31], line: false, shadow: false});
       if (s.set && s.set !== 'studio') mesh(cyl(1.55, 1.55, .025, 64), look.accent, S, {pos: [0, .012, .15], scale: [1, 1, .62], line: false, shadow: false}); }
-    const props = [], put = (kind, p) => { const q = group(S, p.x || 0, p.y || 0, p.z ?? (WALL.includes(kind) && p.y ? -1.25 : 0)); q.rotation.y = (p.turn || 0) * PI / 180; if (p.size) q.scale.setScalar(p.size); PROPS[kind](q, p); props.push({q, p, kind}); };
-    if (!s.backdrop) (SETS[s.set || 'studio'])(put); (s.props || []).forEach(p => put(p.kind, p));
+    const props = [], put = (kind, p) => { const q = group(S, p.x || 0, p.y || 0, p.z ?? (WALL.includes(kind) && p.y ? -1.25 : 0)); if (kind !== 'crumple') q.rotation.y = (p.turn || 0) * PI / 180; if (p.size) q.scale.setScalar(p.size); PROPS[kind](q, p); props.push({q, p, kind}); };
+    if (!s.backdrop && !scenery) (SETS[s.set || 'studio'])(put); (s.props || []).forEach(p => put(p.kind, p));
     const actors = Object.entries(s.place).map(([id, p], i) => new Actor(S, cast[id], p, (s.do || []).filter(a => a.who === id), i + si * .37));
     // A flat camera with no perspective is what makes the cartoon look read as a drawing.
     const cam = look.two ? new T.OrthographicCamera(-1, 1, 1, -1, -30, 60) : new T.PerspectiveCamera(26, 1080 / 1920, .1, 60);
     if (look.two) actors.forEach(a => { a.shade = mesh(new T.CircleGeometry(.5, 40), new T.MeshBasicMaterial({color: '#1d1430', transparent: true, opacity: .2, depthWrite: false}), S, {rot: [-PI / 2, 0, 0], scale: [1, .6, 1], line: false, shadow: false}); });
-    return {S, props, actors, cam, s};
+    return {S, props, actors, cam, s, scenery};
   });
   return t => {
     const i = scenes.findIndex((s, k) => t < s.end || k === scenes.length - 1), w = worlds[i]; canvas.style.visibility = w ? 'visible' : 'hidden'; if (!w) return;
@@ -375,6 +377,7 @@ export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
     cam.position.set(x + (cam.isOrthographicCamera ? 0 : 1) * sin(sw) * d, c[2] + 1.35, cos(sw) * d); cam.lookAt(x, c[2] + .12, 0);
     const e = env ? env[Math.round(t * 30)] || 0 : .5 + .5 * sin(t * 13) * sin(t * 5.3);
     w.actors.forEach(a => { a.update(u, e); if (a.shade) a.shade.position.set(a.root.position.x, .03, a.root.position.z); });
+    w.scenery?.(u, len);
     w.props.forEach(({q, p, kind}) => {
       if (kind === 'clock') { const h = lerp(p.from ?? 12, p.to ?? p.from ?? 12, ease((u - (p.at || 0)) / (p.for || len - 1))); q.hands[1].rotation.z = -h / 12 * 2 * PI; q.hands[0].rotation.z = -h * 2 * PI; }
       if (q.tick) q.tick(u, t);

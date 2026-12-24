@@ -100,6 +100,8 @@ export const PIECES = {
   // A crumpled ball with a grumpy face, opened out at `unfold`, a paper plane from `fold`, off at `fly`.
   crumple(g, p) { return sheet(g, p); },
 };
+// The paper ball also works as a prop in the other looks; its times then count from the start of the scene.
+PROPS.crumple = (g, p) => { const f = sheet(g, {...p, x: 0, z: 0, flat: true}); g.tick = u => f(u); };
 function sheet(g, p) {
   const N = 14, geo = new T.PlaneGeometry(1, 1, N, N).toNonIndexed(), uv = geo.attributes.uv, n = uv.count, r = seeded(77), rough = {}, B = [], F = [], P = [], S = p.size0 || 1;
   const jag = (i, j) => rough[i + ',' + j] ||= [r() - .5, r() - .5, r() - .5];
@@ -110,18 +112,23 @@ function sheet(g, p) {
     const a = abs(u), wd = (1 - v) / 2; P.push(a < .16 ? [Math.sign(u) * a * .5 * wd, -.3 * wd * (1 - a / .16), -v * .95] : [Math.sign(u) * (.08 + (a - .16) * .8) * wd, .2 * (a - .16) * wd, -v * .95]);
   }
   const body = new T.Mesh(geo, new T.MeshStandardMaterial({color: p.color || '#fff6e2', roughness: 1, flatShading: true, side: T.DoubleSide})); body.castShadow = body.receiveShadow = true;
-  const q = group(g), tilt = group(q); tilt.add(body); q.scale.setScalar(S);
+  const q = group(g), tilt = group(q); tilt.add(body);
+  // Without lights the facets are shaded by hand, with a dark copy behind as the ink line.
+  const tint = p.flat && new T.BufferAttribute(new Float32Array(n * 3), 3), base = new T.Color(p.color || '#fff6e2'), line = p.flat && new T.Mesh(geo, new T.MeshBasicMaterial({color: '#3b2a4a', side: T.DoubleSide}));
+  if (p.flat) { geo.setAttribute('color', tint); body.material = new T.MeshBasicMaterial({vertexColors: true, side: T.DoubleSide}); q.add(line); } q.scale.setScalar(S);
   const face = group(tilt, 0, .55, .62); const eyes = [-1, 1].map(s => mesh(ball(), glow('#2b2230'), face, {pos: [s * .16, 0, 0], scale: [.05, .07, .03], shadow: false})), brows = [-1, 1].map(s => mesh(rbox(.17, .035, .03, .01), glow('#2b2230'), face, {pos: [s * .16, .14, .01], shadow: false})), mouth = mesh(new T.TorusGeometry(.08, .016, 8, 20, PI), glow('#2b2230'), face, {pos: [0, -.2, 0], shadow: false});
   q.where = new T.Vector3(); const home = [p.x || 0, 0, p.z ?? 2];
   const pos = geo.attributes.position;
   const tick = t => {
     const open = ease((t - at(p.unfold)) / 1.0), dart = ease((t - at(p.fold)) / .55), off = clamp((t - at(p.fly)) / (p.for || 3)), sq = sin(PI * clamp((t - at(p.fold)) / .55));
     for (let k = 0; k < n; k++) { const m = i => lerp(lerp(B[k][i], F[k][i], open), P[k][i], dart); pos.setXYZ(k, m(0), m(1), m(2)); } pos.needsUpdate = true; geo.computeVertexNormals();
+    if (p.flat) { const m = geo.attributes.normal; for (let k = 0; k < n; k++) { const l = .7 + .3 * abs(m.getX(k) * -.35 + m.getY(k) * .75 + m.getZ(k) * .55); tint.setXYZ(k, base.r * l * l, base.g * l * l, base.b * l); } tint.needsUpdate = true; }
     const calm = max(open, dart), hop = (1 - calm) * .1 * abs(sin(t * 5)) * (sin(t * 1.3) > 0 ? 1 : .2);
     // Facing: the finished plane points along its path; `turn` sets which way it waits.
     const from = [0, dart * (p.rest ?? 1), 0], dst = p.to ? [p.to[0] - home[0], p.to[1], (p.to[2] ?? home[2]) - home[2]] : from, e = off < 1 && p.loop !== false && p.to ? off * off * (3 - 2 * off) : off;
     q.position.set(lerp(from[0], dst[0], e), lerp(from[1], dst[1], e) + (off ? .22 * sin(t * 2.4) * (1 - .3 * off) : dart * .06 * sin(t * 2.2)) + hop + sq * .35, lerp(from[2], dst[2], e));
     q.scale.setScalar(S * (1 + .25 * sq)); tilt.rotation.set(dart * .12, dart * (p.turn ?? 70) * PI / 180 + sq * 2, dart * .12 * sin(t * 1.8)); if (calm < .5) tilt.rotation.z = .07 * sin(t * 2.6) * (1 - calm);
+    if (p.flat) { tilt.rotation.x += dart * .42; line.rotation.copy(tilt.rotation); line.scale.set(1.07, 1.06, 1.07); line.position.set(0, -.113 - .06 * lerp(lerp(.5, .8, open), 0, dart), -1.2); /* the camera looks down a little, so further back means lower */ }
     face.visible = dart < .3; face.position.set(0, lerp(.55, .9, open), lerp(.6, .2, open)); brows.forEach((b, i) => { b.rotation.z = (i ? 1 : -1) * lerp(.45, -.25, open); }); mouth.rotation.z = open > .5 ? PI : 0; mouth.position.y = open > .5 ? -.12 : -.2;
     eyes.forEach(o => { o.scale.y = .07 * (t % 2.7 < .12 ? .1 : 1); });
   };

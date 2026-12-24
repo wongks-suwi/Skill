@@ -84,6 +84,17 @@ Table tops are at y 0.66. Wall things hang at y 1.2-1.6 so they stay below the t
 
 Sets: `studio` (plain, best for explaining), `room`, `kitchen`, `bedroom`, `garden`.
 
+Packed 2D sets, for `cartoon` only: `study` (bedroom at night), `village`, `forest`, `sky` (flying over the sea, everything
+streams past). Choose these when the user wants rich backgrounds or says the picture looks empty.
+
+- `"night": true` turns `village` and `sky` to night (lamps, stars, lanterns).
+- `"paint": 0.7` draws the set as an uncoloured pencil page that fills with colour from the middle at that time
+  (`"c2+0.5"` works too). A large number such as 99 keeps it uncoloured for the whole scene.
+- `place` also takes `y` (height above the ground) and `size`; `ride` keeps someone seated in the air.
+- Prop `crumple` is a ball of paper: `size0`, then `unfold` and `fold` (seconds into the scene) make it a sheet and then
+  a paper plane, `rest` is the plane's height and `turn` its heading. Use -9 for both to start as a plane.
+- Use `mid` or `wide`; `close` crops the detail away. See `examples/next-year-2d`.
+
 Seating that lines up: put the seat at the character's own `x` and `z`, the table 0.67 further forward, and
 the bowl 0.55 forward at y 0.66. To stand up freely, leave the table out of that scene.
 

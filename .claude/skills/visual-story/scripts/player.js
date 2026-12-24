@@ -2,6 +2,7 @@
 const {scenes, style, cast, env, q} = DATA;
 import {makeWorld, LOOKS} from './actors.js';
 import {makeBook} from './book.js';
+import './scenery.js';
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
 stage.className = style;

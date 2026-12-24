@@ -62,7 +62,7 @@ If the user is away or said to just make it, choose for them, say what you chose
 
 | Name | Feel | Good for |
 |---|---|---|
-| `cartoon` | 2D, flat colour and ink outlines | how-to, lists, longer explainers, anyone who asks for 2D |
+| `cartoon` | 2D, flat colour and ink outlines | how-to, lists, longer explainers, anyone who asks for 2D; has packed scenery sets (`study`, `village`, `forest`, `sky`) |
 | `clay` | soft hand-made clay | everyday life, food, family (the default) |
 | `toon` | bold outlines, bright | jokes, kids, energy |
 | `toy` | shiny vinyl figure | products, shops, trends |

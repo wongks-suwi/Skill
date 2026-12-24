@@ -126,7 +126,7 @@ function import3d() {
   const src = fs.readFileSync(path.join(__dirname, 'actors.js'), 'utf8'), names = (from, to, re) => [...src.slice(src.indexOf(from), src.indexOf(to)).matchAll(re)].map(m => m[1]);
   const bk = fs.readFileSync(path.join(__dirname, 'book.js'), 'utf8'), keys = n => [...new RegExp(`const ${n} = \\{([\\s\\S]*?)\\n?\\};`).exec(bk)[1].matchAll(/(\w+): [\['"]/g)].map(m => m[1]);
   return {pieces: [...bk.slice(bk.indexOf('export const PIECES'), bk.indexOf('function sheet')).matchAll(/^  (\w+)\(g/gm)].map(m => m[1]), views: keys('VIEWS'),
-    props: names('export const PROPS', 'function bowl', /^  (\w+)\(g/gm), acts: names('export const ACTIONS', 'export const LENGTH', /(?:^  |}, |\) \{\}, )(\w+)\((?:P|\))/gm), kinds: names('const KINDS', 'export const KIND_NAMES', /^  (\w+): \{/gm), sets: names('const SETS', 'export const SET_NAMES', /^  (\w+)\(/gm),
+    props: [...names('export const PROPS', 'function bowl', /^  (\w+)\(g/gm), 'crumple'], acts: names('export const ACTIONS', 'export const LENGTH', /(?:^  |}, |\) \{\}, )(\w+)\((?:P|\))/gm), kinds: names('const KINDS', 'export const KIND_NAMES', /^  (\w+): \{/gm), sets: [...names('const SETS', 'export const SET_NAMES', /^  (\w+)\(/gm), ...[...fs.readFileSync(path.join(__dirname, 'scenery.js'), 'utf8').matchAll(/^  (\w+)\(L, r, night\)/gm)].map(m => m[1])],
     length: Object.fromEntries([...src.slice(src.indexOf('export const LENGTH')).split('\n')[0].matchAll(/(\w+): ([\d.]+)/g)].map(m => [m[1], +m[2]]))};
 }
 function checkScene(A, story, s, i) {
@@ -137,7 +137,7 @@ function checkScene(A, story, s, i) {
 }
 
 // The pop-up book: scenes with a "spread" turn to a new page, the others stay on the page before.
-const TIMES = ['at', 'until', 'for', 'rise', 'set', 'open', 'unfold', 'fold', 'fly', 'skyAt', 'pop'];
+const TIMES = ['at', 'until', 'for', 'rise', 'set', 'open', 'unfold', 'fold', 'fly', 'skyAt', 'pop', 'paint'];
 function checkBook(A, scenes, need) {
   if (!scenes[0].spread) die('the popup look opens its book in scene 1, so scene 1 needs a "spread"');
   let page;
@@ -215,7 +215,7 @@ function load(tmp) {
     let acc = 0; const marks = [0, ...ph.map(p => (acc += weight(p)) / sum)].map((x, k, l) => k === l.length - 1 ? to + .1 : clock(x));
     s.caps = ph.map((text, k) => ({text, start: marks[k], end: marks[k + 1]}));
     // "c3" means the moment caption 3 appears, "c3+0.5" half a second later. It survives a change of voice.
-    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || []), ...(s.shot?.moves || []), ...(s.sprites || []).flatMap(c => c.poses), ...(book ? [s.spread, s.cover, s.lamp, ...(s.spread?.pieces || []), ...(s.cues || []), ...Object.values(s.place || {})] : [])].filter(Boolean)) for (const k of TIMES) {
+    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || []), ...(s.shot?.moves || []), ...(typeof s.paint === 'string' ? [s] : []), ...(s.sprites || []).flatMap(c => c.poses), ...(book ? [s.spread, s.cover, s.lamp, ...(s.spread?.pieces || []), ...(s.cues || []), ...Object.values(s.place || {})] : [])].filter(Boolean)) for (const k of TIMES) {
       const m = typeof o[k] === 'string' && /^c(\d+)([+-][\d.]+)?$/.exec(o[k]);
       if (typeof o[k] === 'string' && !m) die(`scene ${i + 1}: "${k}": "${o[k]}" should be seconds, or a caption such as "c2" or "c2+0.5"`);
       if (!m) continue;
@@ -256,7 +256,7 @@ async function open(browser, data, style) {
     const n = path.basename(new URL(r.request().url()).pathname);
     if (n === 'index.html') return r.fulfill({contentType: 'text/html; charset=utf-8', body: html(data, style)});
     if (r.request().url().includes('/shot/')) return r.fulfill({contentType: 'image/' + (/\.(png|webp)$/i.exec(n)?.[1].toLowerCase() || 'jpeg'), body: fs.readFileSync(path.join(dir, decodeURIComponent(n)))});
-    const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'book.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
+    const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'book.js': path.join(__dirname, n), 'scenery.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
     return f ? r.fulfill({contentType: 'text/javascript; charset=utf-8', body: fs.readFileSync(f, 'utf8')}) : r.fulfill({status: 404, body: ''});
   });
   await page.goto('http://story.local/index.html'); await page.waitForFunction(() => window.ready);
