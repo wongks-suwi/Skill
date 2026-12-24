@@ -62,9 +62,15 @@ because the app changes.
 Also: `folder` (its name), `pick` (which menu row), `modeName`, `file` and `rows` (approve), `pic` (a `PICS` name for `result` and `attach`),
 `slash` (the command shown after picking Slash commands).
 
+`kind: "phone"` does the same on a phone with a finger that taps, for one presenter beside it (`place` x 215, size .74). `view`:
+`light`, `shots`, `talk` (`rows`), `home`, `pick`, `cut`, `text` (`typed`), `caps`, `cover`, `post` (`rows`, `full`). `prop: {pic}` puts one
+`PICS` drawing beside the speaker on the title scenes. Example: `examples/phone-sell-clip-sitcom`.
+
+The user's current format: ลุงชิต alone, no story and no jokes, straight to the numbered steps.
+
 ## Voices without a recording
 
 Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate, plain, clear}`. Prefer natural voices with `plain: true`
-(no pitch, speed or mood change): the user heard raised and boosted voices as broken. Mali: `en-US-AvaMultilingualNeural`; uncle:
-`en-US-BrianMultilingualNeural`; both speak Thai. Mali's lines end in คะ/ค่ะ. Without `plain`, a scene's `mood` changes pitch and speed;
+(no pitch, speed or mood change): the user heard raised and boosted voices as broken. The user's
+choice is ลุงชิต in `th-TH-NiwatNeural`, rate -9%, as in `examples/twelve-nights`. Without `plain`, a scene's `mood` changes pitch and speed;
 `clear: true` adds EQ and compression, so use it only when the user asks.
