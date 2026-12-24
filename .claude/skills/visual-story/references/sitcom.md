@@ -63,8 +63,9 @@ Also: `folder` (its name), `pick` (which menu row), `modeName`, `file` and `rows
 `slash` (the command shown after picking Slash commands).
 
 `kind: "phone"` does the same on a phone with a finger that taps, for one presenter beside it (`place` x 215, size .74). `view`:
-`light`, `shots`, `talk` (`rows`), `home`, `pick`, `cut`, `text` (`typed`), `caps`, `cover`, `post` (`rows`, `full`). `prop: {pic}` puts one
-`PICS` drawing beside the speaker on the title scenes. Example: `examples/phone-sell-clip-sitcom`.
+`light`, `shots`, `talk` (`rows`), `home`, `pick`, `cut`, `text` (`typed`), `caps`, `cover`, `post` (`rows`, `full`). `sheets` (the app's + menu) and `grid` (a
+spreadsheet: `cells`, `steps: [{c, t, v, range, set, fast}]`, one per `items[]`; a typed formula also shows large). `prop: {pic}` puts one
+`PICS` drawing beside the speaker on the title scenes. Examples: `examples/phone-sell-clip-sitcom`, `examples/money-sheet-sitcom`.
 
 The user's current format: ลุงชิต alone, no story and no jokes, straight to the numbered steps. Say only the key words
 (press what, choose what), 2-6 words a caption; the step number goes on the phone's heading, never in the speech.
