@@ -1,6 +1,6 @@
 """Narration in the user's own voice, made on this machine with F5-TTS-THAI (free, CC BY 4.0).
 Needs: pip install f5-tts, and about 1.4 GB for the model on first use. Nothing is uploaded.
-stdin: {"ref","refText","speed","items":[{"text","out"}]}, writes a wav per item."""
+stdin: {"ref","refText","speed","items":[{"text","out","mood"}]}, writes a wav per item."""
 import json, sys
 
 import soundfile as sf
@@ -14,6 +14,9 @@ tts = F5TTS(model="F5TTS_Base", ckpt_file=job.get("model") or str(cached_path(re
 for i in job["items"]:
     # A fixed seed gives the same reading each time, so re-running one scene does not change the others.
     wav, rate, _ = tts.infer(job["ref"], job["refText"], i["text"], seed=job.get("seed", 7),
-                             speed=job.get("speed", 1.0), show_info=lambda *a: None)
+                             speed=i.get("speed") or job.get("speed") or 1.0, show_info=lambda *a: None)
+    if i.get("mood", "calm") != "calm":
+        from mood import feel
+        wav = feel(wav, rate, i["mood"])
     sf.write(i["out"], wav, rate)
     print(i["out"], file=sys.stderr, flush=True)

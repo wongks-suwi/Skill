@@ -55,25 +55,29 @@ function narrate(story) {
   const job = {voice: v.voice || 'th-TH-NiwatNeural', rate: v.rate, pitch: v.pitch, items: story.scenes.map((s, i) => ({text: spoken(s.tts || s.say), out: path.join(vd, `${i + 1}.mp3`), ...(story.cast?.[s.who]?.voice)}))}; // a speaker can have a pitch and pace of their own
   for (const k of ['rate', 'pitch']) if (!job[k]) delete job[k];
   const py = process.env.STORY_PYTHON || 'python3'; let r;
-  if (v.clone) {
+  // The user's own voice: for the whole story ("narrator"), or for one character ("cast": {"mali": {"clone", "cloneText"}}) while the rest keep a computer voice.
+  const cloned = (v, items) => {
     const ref = path.join(dir, v.clone);
     if (!fs.existsSync(ref)) die(`voice sample ${v.clone} not found`);
     if (!v.cloneText) die('"cloneText" must hold exactly what is said in the voice sample');
-    const wav = path.join(vd, 'sample.wav'); ff('ffmpeg', ['-y', '-v', 'error', '-i', ref, '-t', '12', '-ac', '1', '-ar', '24000', wav]);
-    const items = job.items.map(i => ({...i, out: i.out.replace(/mp3$/, 'wav')}));
+    const wav = path.join(fs.mkdtempSync(path.join(require('os').tmpdir(), 'voice-')), 'sample.wav'); ff('ffmpeg', ['-y', '-v', 'error', '-i', ref, '-t', '12', '-ac', '1', '-ar', '24000', wav]);
+    items = items.map(i => ({...i, out: i.out.replace(/mp3$/, 'wav')}));
     r = spawnSync(py, [path.join(__dirname, 'clone.py')], {input: JSON.stringify({ref: wav, refText: v.cloneText, speed: v.speed, seed: v.seed, items}, (k, x) => x), encoding: 'utf8', maxBuffer: 1 << 28});
     if (r.status) die(/ModuleNotFoundError/.test(r.stderr) ? 'f5-tts is missing. Run: pip install f5-tts  (or set STORY_PYTHON to a Python that has it)' : r.stderr.slice(-1500));
     console.log(`${items.length} files in ${vd} (voice of ${v.clone})`);
-    return;
-  }
+  };
+  job.items.forEach((x, i) => { const m = story.scenes[i].mood; if (m) x.mood = m; if (story.scenes[i].speed) x.speed = story.scenes[i].speed; });
+  if (v.clone) return cloned(v, job.items);
+  for (const [id, c] of Object.entries(story.cast || {})) if (c.clone) { const own = job.items.filter((x, i) => story.scenes[i].who === id); if (own.length) cloned(c, own); job.items = job.items.filter(x => !own.includes(x)); }
+  if (!job.items.length) return;
   for (let n = 0; n < 4; n++) { // the free service drops a connection now and then
     r = spawnSync(py, [path.join(__dirname, 'tts.py')], {input: JSON.stringify(job), encoding: 'utf8'});
     if (!r.status) break;
     if (/ModuleNotFoundError/.test(r.stderr)) die('edge-tts is missing. Run: pip install edge-tts  (or set STORY_PYTHON to a Python that has it)');
   }
   if (r.status) die(`the voice service did not answer for ${job.voice}:\n${r.stderr.slice(-500)}\nTry the other Thai voice, or use the user's own recording.`);
-  JSON.parse(r.stdout).forEach((w, i) => fs.writeFileSync(path.join(vd, `${i + 1}.json`), JSON.stringify(w)));
-  console.log(`${story.scenes.length} files in ${vd} (${job.voice})`);
+  JSON.parse(r.stdout).forEach((w, i) => fs.writeFileSync(job.items[i].out.replace(/mp3$/, 'json'), JSON.stringify(w)));
+  console.log(`${job.items.length} files in ${vd} (${job.voice})`);
 }
 
 // Per-scene files -> one track, trimmed of dead air, with a short breath between scenes.
