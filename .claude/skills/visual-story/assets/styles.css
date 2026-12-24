@@ -90,3 +90,10 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .popup .tag{background:#fff3d6;border-radius:40px}
 .popup .line{color:#fffaf0;-webkit-text-stroke:18px #3a251c;paint-order:stroke fill;stroke-linejoin:round}.popup .line.mark{color:#ffd66e}
 .popup .cap{background:#1f1712d9;color:#fff;border-radius:22px}
+
+/* sitcom: thick wobbling ink, one shot per line, the speaker's name beside the words */
+.sitcom{--font:'Mitr';--ink:#1b1420;background:#1b1420}
+.sitcom .line{color:#fff;-webkit-text-stroke:26px #1b1420;paint-order:stroke fill;stroke-linejoin:round;rotate:-2deg}
+.sitcom .line.mark{color:#ffd23f}
+.sitcom .cap{color:#fff;font-size:58px;line-height:1.35;-webkit-text-stroke:18px #1b1420;paint-order:stroke fill;stroke-linejoin:round;white-space:nowrap}
+.sitcom .cap b{font-size:34px;font-weight:600;-webkit-text-stroke:0;border:6px solid #1b1420;border-radius:14px;padding:2px 16px;margin-right:18px;vertical-align:8px}

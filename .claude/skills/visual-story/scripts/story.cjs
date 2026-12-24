@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const {spawnSync} = require('child_process');
 
-const FLAT = ['sticker', 'sketch', 'pastel', 'comic', 'chalk'], SOLID = ['cartoon', 'clay', 'toon', 'toy', 'paper', 'night'], STYLES = [...SOLID, 'popup', ...FLAT], FPS = 30, W = 1080, H = 1920;
+const FLAT = ['sticker', 'sketch', 'pastel', 'comic', 'chalk'], SOLID = ['cartoon', 'clay', 'toon', 'toy', 'paper', 'night'], STYLES = [...SOLID, 'popup', 'sitcom', ...FLAT], FPS = 30, W = 1080, H = 1920;
 const SKILL = path.join(__dirname, '..');
 const die = m => { console.error('error: ' + m); process.exit(1); };
 const [cmd, dirArg] = process.argv.slice(2);
@@ -52,7 +52,7 @@ const spoken = s => s.replace(/\|/g, ' ').replace(/\s+/g, ' ').trim();
 function narrate(story) {
   const v = story.narrator || {}, vd = path.join(dir, 'voice', 'auto');
   fs.rmSync(vd, {recursive: true, force: true}); fs.mkdirSync(vd, {recursive: true}); // only ever holds generated files
-  const job = {voice: v.voice || 'th-TH-NiwatNeural', rate: v.rate, pitch: v.pitch, items: story.scenes.map((s, i) => ({text: spoken(s.tts || s.say), out: path.join(vd, `${i + 1}.mp3`)}))};
+  const job = {voice: v.voice || 'th-TH-NiwatNeural', rate: v.rate, pitch: v.pitch, items: story.scenes.map((s, i) => ({text: spoken(s.tts || s.say), out: path.join(vd, `${i + 1}.mp3`), ...(story.cast?.[s.who]?.voice)}))}; // a speaker can have a pitch and pace of their own
   for (const k of ['rate', 'pitch']) if (!job[k]) delete job[k];
   const py = process.env.STORY_PYTHON || 'python3'; let r;
   if (v.clone) {
@@ -83,7 +83,7 @@ function joinVoice(scenes, tmp) {
     const src = ['', 'auto'].flatMap(d => ['m4a', 'mp3', 'wav'].map(e => path.join(dir, 'voice', d, `${i + 1}.${e}`))).find( // a real recording wins
       f => fs.existsSync(f));
     if (!src) die(`voice/${i + 1}.mp3 not found: run "voice" first`);
-    const wav = path.join(tmp, `v${i}.wav`), trim = 'silenceremove=start_periods=1:start_threshold=-45dB', gap = (i === scenes.length - 1 ? 1.8 : .3) + (s.pause || 0); // "pause" leaves room for a move after the words
+    const wav = path.join(tmp, `v${i}.wav`), trim = 'silenceremove=start_periods=1:start_threshold=-45dB', gap = (i === scenes.length - 1 ? 1.8 : s.quick ? .1 : .3) + (s.pause || 0); // "pause" leaves room for a move after the words
     ff('ffmpeg', ['-y', '-v', 'error', '-i', src, '-af', `${trim},areverse,${trim},areverse,adelay=120:all=1,apad=pad_dur=${gap}`, '-ac', '1', '-ar', '48000', wav]);
     wavs.push(wav); s.gap = gap; s.auto = src.includes(path.join('voice', 'auto')); cuts.push(cuts.at(-1) + seconds(wav));
   });
@@ -149,8 +149,21 @@ function checkBook(A, scenes, need) {
     (s.desk || []).forEach(d => { bad(d.kind, ['page', 'pencil', 'mug', ...A.props], 'desk thing'); if (d.kind === 'page') { need(d.image, i); d.image = path.basename(d.image); } });
   });
 }
+// The sitcom look: one speaker per scene, so every line is its own shot.
+function checkSitcom(story) {
+  const src = fs.readFileSync(path.join(__dirname, 'sitcom.js'), 'utf8'), names = (a, b) => [...src.slice(src.indexOf(a), src.indexOf(b)).matchAll(/^  (\w+)\(/gm)].map(m => m[1]);
+  const kinds = names('const KINDS', 'const REST'), acts = names('const ACTIONS', 'const STAY'), sets = names('const WORLDS', 'const FRONT');
+  story.scenes.forEach((s, i) => {
+    const one = (v, list, what) => list.includes(v) || die(`scene ${i + 1}: unknown ${what} "${v}". Use ${list.join(', ')}`), here = Object.keys(s.place || {});
+    one(s.set, sets, 'set'); one(s.camera || 'wide', ['wide', 'two', 'close'], 'camera'); here.forEach(id => { one(id, Object.keys(story.cast || {}), 'cast member'); one(story.cast[id].kind, kinds, 'kind'); });
+    if (s.camera === 'close') one(s.on || s.who, here, 'person for the close shot'); if (s.who) one(s.who, Object.keys(story.cast), 'speaker');
+    (s.do || []).forEach(a => { one(a.do, acts, 'action'); one(a.who, here, 'person'); a.at ??= 0; if (['walk', 'leave', 'arrive'].includes(a.do)) a.for ??= .7; });
+    s.quick = i < story.scenes.length - 1;
+  });
+}
 // Swaps the story for one scene per character: front, side, and pleased.
 function castSheet(story) {
+  if (story.style === 'sitcom') { const people = Object.entries(story.cast); story.cast = Object.fromEntries(people.flatMap(([id, c]) => [0, 1, 2].map(i => [id + i, c]))); story.voice = null; story.scenes = people.map(([id, c]) => ({card: c, say: '-', seconds: 3, set: 'kitchen', fridge: false, place: {[id + 0]: {x: 190, size: .56}, [id + 1]: {x: 540, size: .56}, [id + 2]: {x: 890, size: .56}}, do: [{who: id + 1, do: 'point', at: 0}, {who: id + 2, do: 'panic', at: 0}]})); return; }
   const book = story.style === 'popup', found = story.scenes.flatMap(s => s.spread?.pieces || []).find(p => p.kind === 'crumple'), cast = {}, scenes = [];
   const add = (card, place, act, pieces = []) => scenes.push({card, say: '-', seconds: 4, view: 'mid', camera: 'mid', orbit: 0, place, do: act, ...(book && {spread: {sky: 'dawn', ground: 'meadow', pieces}, ...(!scenes.length && {cover: {title: '', open: -4}})})});
   for (const [id, c] of Object.entries(story.cast || {})) {
@@ -165,6 +178,7 @@ function load(tmp) {
   const f = path.join(dir, 'story.json');
   if (!fs.existsSync(f)) die(`no story.json in ${dir}`);
   let story; try { story = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { die('story.json: ' + e.message); }
+  const toon = story.style === 'sitcom' && cmd !== 'styles';
   if (cmd === 'cast') castSheet(story);
   const {scenes} = story;
   if (!Array.isArray(scenes) || !scenes.length) die('story.json needs a "scenes" list');
@@ -172,11 +186,12 @@ function load(tmp) {
   if (cmd === 'voice') return narrate(story);
   const A = import3d(), solid = SOLID.includes(story.style) || (cmd === 'styles' && scenes[0].place);
   const book = story.style === 'popup' && cmd !== 'styles';
+  if (toon) checkSitcom(story);
   if (book) checkBook(A, scenes, (f, i) => (f && fs.existsSync(path.join(dir, path.basename(f)))) || die(`scene ${i + 1}: ${f} not found in the story folder`));
   scenes.forEach((s, i) => {
     if (!s.say) die(`scene ${i + 1} has no "say"`);
     if (solid && !s.place && !s.sprites && !s.backdrop) die(`scene ${i + 1}: the ${story.style} look is 3D, so every scene needs a "place"`);
-    if (s.place) checkScene(A, story, s, i);
+    if (s.place && !toon) checkScene(A, story, s, i);
     // Pictures of the user's own: a backdrop, a product card, and characters drawn in several poses.
     const need = f => (f && fs.existsSync(path.join(dir, path.basename(f)))) || die(`scene ${i + 1}: ${f} not found in the story folder`);
     if (s.backdrop) need(s.backdrop);
@@ -256,7 +271,7 @@ async function open(browser, data, style) {
     const n = path.basename(new URL(r.request().url()).pathname);
     if (n === 'index.html') return r.fulfill({contentType: 'text/html; charset=utf-8', body: html(data, style)});
     if (r.request().url().includes('/shot/')) return r.fulfill({contentType: 'image/' + (/\.(png|webp)$/i.exec(n)?.[1].toLowerCase() || 'jpeg'), body: fs.readFileSync(path.join(dir, decodeURIComponent(n)))});
-    const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'book.js': path.join(__dirname, n), 'scenery.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
+    const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'book.js': path.join(__dirname, n), 'scenery.js': path.join(__dirname, n), 'sitcom.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
     return f ? r.fulfill({contentType: 'text/javascript; charset=utf-8', body: fs.readFileSync(f, 'utf8')}) : r.fulfill({status: 404, body: ''});
   });
   await page.goto('http://story.local/index.html'); await page.waitForFunction(() => window.ready);

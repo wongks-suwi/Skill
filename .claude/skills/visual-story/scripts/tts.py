@@ -12,8 +12,8 @@ import edge_tts
 
 
 async def speak(job, item):
-    c = edge_tts.Communicate(item["text"], job["voice"], rate=job.get("rate", "+0%"),
-                             pitch=job.get("pitch", "+0Hz"), boundary="WordBoundary")
+    c = edge_tts.Communicate(item["text"], job["voice"], rate=item.get("rate") or job.get("rate", "+0%"),
+                             pitch=item.get("pitch") or job.get("pitch", "+0Hz"), boundary="WordBoundary")
     words = []
     with open(item["out"], "wb") as f:
         async for x in c.stream():

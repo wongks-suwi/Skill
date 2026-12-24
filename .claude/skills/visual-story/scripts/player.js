@@ -3,11 +3,13 @@ const {scenes, style, cast, env, q} = DATA;
 import {makeWorld, LOOKS} from './actors.js';
 import {makeBook} from './book.js';
 import './scenery.js';
+import {makeSitcom} from './sitcom.js';
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
 stage.className = style;
 stage.innerHTML = '<div class="bg"></div>';
 let draw3d = () => {}, bookCanvas;
+if (style === 'sitcom') { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; stage.append(c); draw3d = makeSitcom(c, scenes, cast, env); }
 if (LOOKS[style]) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; stage.append(c);
   if (style === 'popup') bookCanvas = c; // its pages carry lettering, so it waits for the fonts
@@ -124,7 +126,8 @@ function build() {
       if (l.until) run(n, [{opacity: 1}, {opacity: 0}], s.start + l.until, .2, {fill: 'forwards'});
     });
     const caps = el('caps', box);
-    s.caps.forEach(c => run(el('cap', caps, c.text), [{opacity: 1}, {opacity: 1}], c.start, c.end - c.start, {fill: 'none'}));
+    const who = style === 'sitcom' && cast[s.who];
+    s.caps.forEach(c => { const e = el('cap', caps, c.text); if (who?.name) { const b = document.createElement('b'); b.textContent = who.name; b.style.background = who.color || '#e5533d'; e.prepend(b); } run(e, [{opacity: 1}, {opacity: 1}], c.start, c.end - c.start, {fill: 'none'}); });
     caps.querySelectorAll('.cap').forEach(c => { c.style.opacity = 0; });
   });
 }
