@@ -237,7 +237,7 @@ class Actor {
     if (s.walk) { const w = s.walk, a = s.step;
       for (const [f, q, h, ph] of [[P.fR, 'tR', P.L, 0], [P.fL, 'tL', P.R, PI]]) { f.z += w * .24 * cos(a + ph); f.y += w * .15 * max(0, sin(a + ph)) ; P[q] = w * .4 * -sin(a + ph); h.z += w * .24 * cos(a + ph); h.y += w * .06; }
       P.hipY += w * (.028 * abs(sin(a)) - .03); P.side += w * .05 * sin(a); P.twist += w * .14 * cos(a); P.lean += w * .08; }
-    const bl = (t + sd * 1.3) % 3.4; P.lid = bl < .16 ? sin(bl / .16 * PI) : 0;
+    const bl = (t + sd * 1.3 + 1.2) % 3.4; P.lid = bl < .16 ? sin(bl / .16 * PI) : 0; // the 1.2 keeps eyes open on the first frame
     const hold = {};
     for (const a of this.acts) {
       const f = ACTIONS[a.do]; if (!f) continue;
