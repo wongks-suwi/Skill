@@ -3,16 +3,18 @@
 //   story.cjs voice  <dir>   computer narration, one file per scene -> voice/auto/
 //   story.cjs styles <dir>   first scene in every look         -> out/styles.png
 //   story.cjs sheet  <dir>   one still per scene               -> out/sheet.png
+//   story.cjs cast   <dir>   every character, front, side and in a mood -> out/cast.jpg
+//   story.cjs board  <dir>   storyboard: pictures, words, action -> out/board-1.jpg, ...
 //   story.cjs motion <dir>   a frame every 0.4 s, to check acting -> out/motion.jpg
 //   story.cjs video  <dir>   the clip and its cover            -> out/video.mp4, out/cover.jpg
 const fs = require('fs'), path = require('path'), os = require('os');
 const {spawnSync} = require('child_process');
 
-const FLAT = ['sticker', 'sketch', 'pastel', 'comic', 'chalk'], SOLID = ['cartoon', 'clay', 'toon', 'toy', 'paper', 'night'], STYLES = [...SOLID, ...FLAT], FPS = 30, W = 1080, H = 1920;
+const FLAT = ['sticker', 'sketch', 'pastel', 'comic', 'chalk'], SOLID = ['cartoon', 'clay', 'toon', 'toy', 'paper', 'night'], STYLES = [...SOLID, 'popup', ...FLAT], FPS = 30, W = 1080, H = 1920;
 const SKILL = path.join(__dirname, '..');
 const die = m => { console.error('error: ' + m); process.exit(1); };
 const [cmd, dirArg] = process.argv.slice(2);
-if (!['voice', 'styles', 'sheet', 'motion', 'video'].includes(cmd) || !dirArg) die('usage: story.cjs voice|styles|sheet|motion|video <story folder>');
+if (!['voice', 'styles', 'cast', 'sheet', 'board', 'motion', 'video'].includes(cmd) || !dirArg) die('usage: story.cjs voice|styles|cast|sheet|board|motion|video <story folder>');
 const dir = path.resolve(dirArg), out = path.join(dir, 'out');
 
 function ff(bin, args) {
@@ -81,7 +83,7 @@ function joinVoice(scenes, tmp) {
     const src = ['', 'auto'].flatMap(d => ['m4a', 'mp3', 'wav'].map(e => path.join(dir, 'voice', d, `${i + 1}.${e}`))).find( // a real recording wins
       f => fs.existsSync(f));
     if (!src) die(`voice/${i + 1}.mp3 not found: run "voice" first`);
-    const wav = path.join(tmp, `v${i}.wav`), trim = 'silenceremove=start_periods=1:start_threshold=-45dB', gap = i === scenes.length - 1 ? 1.8 : .3;
+    const wav = path.join(tmp, `v${i}.wav`), trim = 'silenceremove=start_periods=1:start_threshold=-45dB', gap = (i === scenes.length - 1 ? 1.8 : .3) + (s.pause || 0); // "pause" leaves room for a move after the words
     ff('ffmpeg', ['-y', '-v', 'error', '-i', src, '-af', `${trim},areverse,${trim},areverse,adelay=120:all=1,apad=pad_dur=${gap}`, '-ac', '1', '-ar', '48000', wav]);
     wavs.push(wav); s.gap = gap; s.auto = src.includes(path.join('voice', 'auto')); cuts.push(cuts.at(-1) + seconds(wav));
   });
@@ -122,7 +124,9 @@ function splitVoice(file, scenes) {
 // Names are checked here, where a typo gets a clear message, rather than in the browser.
 function import3d() {
   const src = fs.readFileSync(path.join(__dirname, 'actors.js'), 'utf8'), names = (from, to, re) => [...src.slice(src.indexOf(from), src.indexOf(to)).matchAll(re)].map(m => m[1]);
-  return {props: names('export const PROPS', 'function bowl', /^  (\w+)\(g/gm), acts: names('export const ACTIONS', 'export const LENGTH', /(?:^  |}, |\) \{\}, )(\w+)\((?:P|\))/gm), kinds: names('const KINDS', 'export const KIND_NAMES', /^  (\w+): \{/gm), sets: names('const SETS', 'export const SET_NAMES', /^  (\w+)\(/gm),
+  const bk = fs.readFileSync(path.join(__dirname, 'book.js'), 'utf8'), keys = n => [...new RegExp(`const ${n} = \\{([\\s\\S]*?)\\n?\\};`).exec(bk)[1].matchAll(/(\w+): [\['"]/g)].map(m => m[1]);
+  return {pieces: [...bk.slice(bk.indexOf('export const PIECES'), bk.indexOf('function sheet')).matchAll(/^  (\w+)\(g/gm)].map(m => m[1]), views: keys('VIEWS'),
+    props: names('export const PROPS', 'function bowl', /^  (\w+)\(g/gm), acts: names('export const ACTIONS', 'export const LENGTH', /(?:^  |}, |\) \{\}, )(\w+)\((?:P|\))/gm), kinds: names('const KINDS', 'export const KIND_NAMES', /^  (\w+): \{/gm), sets: names('const SETS', 'export const SET_NAMES', /^  (\w+)\(/gm),
     length: Object.fromEntries([...src.slice(src.indexOf('export const LENGTH')).split('\n')[0].matchAll(/(\w+): ([\d.]+)/g)].map(m => [m[1], +m[2]]))};
 }
 function checkScene(A, story, s, i) {
@@ -132,15 +136,43 @@ function checkScene(A, story, s, i) {
   (s.do || []).forEach(a => { one(a.do, A.acts, 'action'); if (!s.place[a.who]) die(`${at}: ${a.do} is for "${a.who}", who is not in "place"`); a.at ??= 0; a.for ??= A.length[a.do]; });
 }
 
+// The pop-up book: scenes with a "spread" turn to a new page, the others stay on the page before.
+const TIMES = ['at', 'until', 'for', 'rise', 'set', 'open', 'unfold', 'fold', 'fly', 'skyAt', 'pop'];
+function checkBook(A, scenes, need) {
+  if (!scenes[0].spread) die('the popup look opens its book in scene 1, so scene 1 needs a "spread"');
+  let page;
+  scenes.forEach((s, i) => {
+    const bad = (v, list, what) => { if (v && !list.includes(v)) die(`scene ${i + 1}: unknown ${what} "${v}". Use ${list.join(', ')}`); };
+    bad(s.view, A.views, 'view'); if (s.spread) page = s.spread;
+    (s.spread?.pieces || []).forEach(p => bad(p.kind, [...A.pieces, ...A.props], 'piece'));
+    (s.cues || []).forEach(c => { c.target = page.pieces?.find(p => p.id === c.piece || p.kind === c.piece) || die(`scene ${i + 1}: no piece "${c.piece}" on this page`); });
+    (s.desk || []).forEach(d => { bad(d.kind, ['page', 'pencil', 'mug', ...A.props], 'desk thing'); if (d.kind === 'page') { need(d.image, i); d.image = path.basename(d.image); } });
+  });
+}
+// Swaps the story for one scene per character: front, side, and pleased.
+function castSheet(story) {
+  const book = story.style === 'popup', found = story.scenes.flatMap(s => s.spread?.pieces || []).find(p => p.kind === 'crumple'), cast = {}, scenes = [];
+  const add = (card, place, act, pieces = []) => scenes.push({card, say: '-', seconds: 4, view: 'mid', camera: 'mid', orbit: 0, place, do: act, ...(book && {spread: {sky: 'dawn', ground: 'meadow', pieces}, ...(!scenes.length && {cover: {title: '', open: -4}})})});
+  for (const [id, c] of Object.entries(story.cast || {})) {
+    if (!c.kind) continue;
+    const at = [[-1.25, 0], [0, 75], [1.25, 0]].map(([x, face], i) => { cast[id + i] = c; return [id + i, {x: book ? x : x * .8, z: book ? 2.7 : 0, face, at: 0}]; });
+    add(c, Object.fromEntries(at), [{who: id + 2, do: 'heart', at: 1}]);
+  }
+  if (book && found) add(found, {}, [], [{x: -1.4}, {x: .05, unfold: 1}, {x: 1.35, unfold: 1, fold: 1, turn: 125, size0: .8}].map(p => ({kind: 'crumple', z: 2.7, color: found.color, size0: .95, ...p})));
+  Object.assign(story, {cast, scenes, voice: null});
+}
 function load(tmp) {
   const f = path.join(dir, 'story.json');
   if (!fs.existsSync(f)) die(`no story.json in ${dir}`);
   let story; try { story = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { die('story.json: ' + e.message); }
+  if (cmd === 'cast') castSheet(story);
   const {scenes} = story;
   if (!Array.isArray(scenes) || !scenes.length) die('story.json needs a "scenes" list');
   if (cmd !== 'styles' && !STYLES.includes(story.style)) die(`"style" must be one of ${STYLES.join(', ')}`);
   if (cmd === 'voice') return narrate(story);
   const A = import3d(), solid = SOLID.includes(story.style) || (cmd === 'styles' && scenes[0].place);
+  const book = story.style === 'popup' && cmd !== 'styles';
+  if (book) checkBook(A, scenes, (f, i) => (f && fs.existsSync(path.join(dir, path.basename(f)))) || die(`scene ${i + 1}: ${f} not found in the story folder`));
   scenes.forEach((s, i) => {
     if (!s.say) die(`scene ${i + 1} has no "say"`);
     if (solid && !s.place && !s.sprites && !s.backdrop) die(`scene ${i + 1}: the ${story.style} look is 3D, so every scene needs a "place"`);
@@ -183,12 +215,17 @@ function load(tmp) {
     let acc = 0; const marks = [0, ...ph.map(p => (acc += weight(p)) / sum)].map((x, k, l) => k === l.length - 1 ? to + .1 : clock(x));
     s.caps = ph.map((text, k) => ({text, start: marks[k], end: marks[k + 1]}));
     // "c3" means the moment caption 3 appears, "c3+0.5" half a second later. It survives a change of voice.
-    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || []), ...(s.shot?.moves || []), ...(s.sprites || []).flatMap(c => c.poses)]) for (const k of ['at', 'until', 'for']) {
+    for (const o of [...(s.do || []), ...(s.labels || []), ...(s.props || []), ...(s.shot?.moves || []), ...(s.sprites || []).flatMap(c => c.poses), ...(book ? [s.spread, s.cover, s.lamp, ...(s.spread?.pieces || []), ...(s.cues || []), ...Object.values(s.place || {})] : [])].filter(Boolean)) for (const k of TIMES) {
       const m = typeof o[k] === 'string' && /^c(\d+)([+-][\d.]+)?$/.exec(o[k]);
       if (typeof o[k] === 'string' && !m) die(`scene ${i + 1}: "${k}": "${o[k]}" should be seconds, or a caption such as "c2" or "c2+0.5"`);
       if (!m) continue;
       if (!s.caps[m[1] - 1]) die(`scene ${i + 1}: "${k}": "${o[k]}", but it has ${s.caps.length} captions`);
       o[k] = Math.max(0, s.caps[m[1] - 1].start - s.start + Number(m[2] || 0)); if (k === 'for') o[k] -= o.at || 0;
+    }
+    if (book) { // pieces outlive their scene, so they keep time from the start of the clip
+      const abs = o => { for (const k of TIMES) if (k !== 'for' && typeof o?.[k] === 'number') o[k] += s.start; };
+      abs(s.spread); (s.spread?.pieces || []).filter(p => A.pieces.includes(p.kind)).forEach(abs);
+      (s.cues || []).forEach(({piece, target, ...c}) => { abs(c); Object.assign(target, c); }); delete s.cues;
     }
     (s.do || []).forEach(a => {
       a.for ??= s.end - s.start - a.at;
@@ -219,12 +256,20 @@ async function open(browser, data, style) {
     const n = path.basename(new URL(r.request().url()).pathname);
     if (n === 'index.html') return r.fulfill({contentType: 'text/html; charset=utf-8', body: html(data, style)});
     if (r.request().url().includes('/shot/')) return r.fulfill({contentType: 'image/' + (/\.(png|webp)$/i.exec(n)?.[1].toLowerCase() || 'jpeg'), body: fs.readFileSync(path.join(dir, decodeURIComponent(n)))});
-    const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
+    const f = {'player.js': path.join(__dirname, n), 'actors.js': path.join(__dirname, n), 'book.js': path.join(__dirname, n), 'three.js': path.join(SKILL, 'assets', n)}[n];
     return f ? r.fulfill({contentType: 'text/javascript; charset=utf-8', body: fs.readFileSync(f, 'utf8')}) : r.fulfill({status: 404, body: ''});
   });
   await page.goto('http://story.local/index.html'); await page.waitForFunction(() => window.ready);
   const sizes = await page.evaluate(() => window.ready);
-  return {page, sizes, shot: async (t, file) => { await page.evaluate(x => window.seek(x), t); await page.screenshot({path: file, type: 'jpeg', quality: 93}); }};
+  return {page, sizes, shot: async (t, file, clip) => { await page.evaluate(x => window.seek(x), t); await page.screenshot({path: file, type: 'jpeg', quality: 93, clip}); }};
+}
+
+const esc = x => String(x).replace(/[&<]/g, c => c === '&' ? '&amp;' : '&lt;');
+// A page of cards, saved as a picture that reads well on a phone.
+async function poster(browser, data, style, body, file) {
+  const page = await browser.newPage({viewport: {width: 1080, height: 800}, deviceScaleFactor: 1.6}), faces = /<style>([\s\S]*?)\n/.exec(html(data, style))[1];
+  await page.setContent(`<meta charset="utf-8"><style>${faces} *{box-sizing:border-box;margin:0}body{font-family:'IBM Plex Sans Thai';font-weight:600;background:#f4ecdc;color:#33261d;padding:36px;font-size:29px;line-height:1.6}h1{font-size:50px;margin-bottom:24px}section{background:#fffdf7;border-radius:26px;padding:26px;margin-bottom:28px}h2{font-size:36px;display:flex;gap:18px;align-items:center;margin-bottom:16px}h2 b{background:#8f2f3b;color:#fff;border-radius:50%;min-width:58px;height:58px;display:grid;place-items:center}h2 i{margin-left:auto;font-style:normal;color:#8a7460;font-size:27px;white-space:nowrap}section>img{width:100%;border-radius:18px;display:block;margin-bottom:16px}.p{display:flex;gap:14px}.p img{width:calc((100% - 28px)/3);border-radius:16px}.say{font-size:33px;color:#8f2f3b;margin:16px 0 4px}</style>${body}`);
+  await page.evaluate(() => document.fonts.ready); await page.screenshot({path: file, fullPage: true, type: 'jpeg', quality: 88}); await page.close();
 }
 
 (async () => {
@@ -251,6 +296,27 @@ async function open(browser, data, style) {
       p.sizes.forEach((z, i) => z < 70 && console.log(`note: scene ${i + 1} title shrank to ${z}px; shorten its longest line`));
       for (const [i, s] of scenes.entries()) await p.shot(still(s), path.join(tmp, `${String(i).padStart(5, '0')}.jpg`));
       row(scenes.length, path.join(out, 'sheet.png')); console.log(path.join(out, 'sheet.png'));
+      return;
+    }
+    if (cmd === 'cast') {
+      const p = await open(browser, data, story.style), cards = [];
+      await p.page.addStyleTag({content: '.caps{display:none!important}'});
+      for (const [i, s] of scenes.entries()) { const f = path.join(tmp, `c${i}.jpg`); await p.shot(s.end - .6, f, {x: 0, y: 620, width: W, height: 860}); cards.push(`<section><img src="data:image/jpeg;base64,${fs.readFileSync(f).toString('base64')}"><h2>${esc(s.card.name || s.card.kind)}</h2><p>${esc(s.card.about || '')}</p></section>`); }
+      await poster(browser, data, story.style, `<h1>${esc(story.name || '')} · ตัวละคร</h1>${cards.join('')}`, path.join(out, 'cast.jpg'));
+      console.log(path.join(out, 'cast.jpg'));
+      return;
+    }
+    if (cmd === 'board') { // one card per scene: up to three frames, the words, and what happens
+      const p = await open(browser, data, story.style), cards = [];
+      await p.page.addStyleTag({content: '.caps{display:none!important}'});
+      for (const [i, s] of scenes.entries()) {
+        const len = s.end - s.start, pics = [];
+        for (const [k, f] of (s.board || [.5]).entries()) { const file = path.join(tmp, `b${i}-${k}.jpg`); await p.shot(s.start + f * len, file); pics.push(`<img src="data:image/jpeg;base64,${fs.readFileSync(file).toString('base64')}">`); }
+        cards.push(`<section><h2><b>${i + 1}</b>${esc(s.name || (s.title || []).join(' ').replace(/\*/g, ''))}<i>${s.start.toFixed(0)}-${s.end.toFixed(0)} วิ</i></h2><div class="p">${pics.join('')}</div><p class="say">“${esc(spoken(s.say))}”</p>${s.note ? `<p>${esc(s.note)}</p>` : ''}</section>`);
+      }
+      const per = 4, files = [];
+      for (let k = 0; k * per < cards.length; k++) { const f = path.join(out, `board-${k + 1}.jpg`); await poster(browser, data, story.style, (k ? '' : `<h1>${esc(story.name || 'Storyboard')} · ${total.toFixed(0)} วินาที</h1>`) + cards.slice(k * per, k * per + per).join(''), f); files.push(f); }
+      console.log(files.join('\n'));
       return;
     }
     if (cmd === 'motion') {

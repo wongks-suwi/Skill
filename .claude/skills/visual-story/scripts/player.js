@@ -1,14 +1,16 @@
 // Runs in the page. Every movement is a paused Web Animation, so seek(t) always draws the same frame.
 const {scenes, style, cast, env, q} = DATA;
 import {makeWorld, LOOKS} from './actors.js';
+import {makeBook} from './book.js';
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
 stage.className = style;
 stage.innerHTML = '<div class="bg"></div>';
-let draw3d = () => {};
+let draw3d = () => {}, bookCanvas;
 if (LOOKS[style]) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; stage.append(c);
-  draw3d = makeWorld(c, style, scenes, cast, env, q);
+  if (style === 'popup') bookCanvas = c; // its pages carry lettering, so it waits for the fonts
+  else draw3d = makeWorld(c, style, scenes, cast, env, q);
 }
 const anims = [], pics = [], alive = [];
 const picture = (parent, file) => { const img = document.createElement('img'); img.src = 'shot/' + encodeURIComponent(file.split('/').pop()); parent.append(img); pics.push(img.decode()); return img; };
@@ -131,4 +133,6 @@ window.seek = t => {
   alive.forEach(a => { if (t >= a.from && t < a.to) { const b = .008 * Math.sin(t * 2.6 + a.phase) + .03 * voice; a.img.style.transform = `translateX(-50%) scale(${1 - b / 2},${1 + b})`; } });
 };
 window.ready = Promise.all(['Mitr', 'IBM Plex Sans Thai', 'Mali'].flatMap(f => ['ก', 'A'].map(c => document.fonts.load(`600 40px "${f}"`, c))))
-  .then(async () => { build(); await Promise.all(pics); seek(0); return scenes.map(s => s.titleSize); });
+  .then(async () => {
+    if (bookCanvas) draw3d = await makeBook(bookCanvas, scenes, cast, env, q, async f => { const i = new Image(); i.src = 'shot/' + encodeURIComponent(f); await i.decode(); return i; });
+    build(); await Promise.all(pics); seek(0); return scenes.map(s => s.titleSize); });

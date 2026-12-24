@@ -15,11 +15,13 @@ export const LOOKS = {
   cartoon: {wall: '#ffd9a0', floor: '#f2b872', accent: '#4fb0a5', wood: '#b8703f', grass: '#8ccf6b', sky: '#a9dff5', toon: true, two: true, sun: 0, fill: 0},
   toy: {wall: '#b9d3ff', floor: '#93b8f5', accent: '#ff7d92', wood: '#ffb45e', grass: '#7edb9a', sky: '#c4e6ff', rough: .22, env: .55, sun: 2.0, fill: 1.0},
   paper: {wall: '#e9dfcb', floor: '#d9c7a5', accent: '#cf6a4c', wood: '#a5764e', grass: '#9db87a', sky: '#cfe0dc', rough: 1, flat: true, sun: 2.7, fill: 1.3},
+  popup: {wall: '#f6ead2', floor: '#eadbb8', accent: '#cf6a4c', wood: '#a5764e', grass: '#a9cc7e', sky: '#cfe0dc', rough: 1, bump: true, sun: 0, fill: 0}, // drawn by book.js
   night: {wall: '#4a56a6', floor: '#3a4488', accent: '#f2a65a', wood: '#6b4a78', grass: '#33597a', sky: '#1f2659', rough: .75, sun: 1.9, fill: 1.5, sunColor: '#a9b8ff', lamp: true},
 };
 // "night": true on a scene re-colours its set for the evening, whatever the look.
 const NIGHT = {wall: '#4a4690', floor: '#37346f', sky: '#252a63', grass: '#2f5f66', lamp: true};
 let look, mats, ramp;
+export const useLook = name => { look = LOOKS[name]; mats = {}; };
 function mat(color) {
   const k = color; if (mats[k]) return mats[k];
   let m;
@@ -142,7 +144,7 @@ function limb(parent, r1, r2, r3, l1, l2, cUp, cLow) {
   };
 }
 
-class Actor {
+export class Actor {
   constructor(scene, spec, place, acts, seed) {
     const k = {...KINDS[spec.kind], ...spec}; this.k = k; this.seed = seed; this.place = place; this.acts = acts;
     const fur = k.color, shirt = k.shirt || fur, pants = k.pants || fur, light = k.person ? fur : '#fff6ea';
@@ -218,6 +220,7 @@ class Actor {
       if (a.do === 'sit') { s.rise = max(s.rise, sin(PI * clamp(u)) * (1 - s.sit)); s.sit = lerp(s.sit, 1, e); }
       if (a.do === 'stand') { s.rise = max(s.rise, sin(PI * clamp(u)) * s.sit); s.sit = lerp(s.sit, 0, e); }
       if (a.do === 'turn') s.yaw = lerp(s.yaw, a.to ?? 0, e);
+      if (a.do === 'leap') { const m = clamp((u - .22) / .6); s.x = lerp(s.x, a.to ?? s.x, m); s.z = lerp(s.z, a.toz ?? s.z + 3, m); s.up = (a.high ?? 1.5) * 4 * m * (1 - m); }
       if (a.do === 'walk') {
         const dx = (a.to ?? 0) - s.x, dz = (a.toz ?? s.z) - s.z, dist = Math.hypot(dx, dz), dir = Math.atan2(dx, dz) * 180 / PI, w = ease(u * a.for / .35) * ease((1 - u) * a.for / .35);
         const m = clamp(u) - sin(2 * PI * clamp(u)) / (2 * PI) * .35; s.x += dx * m; s.z += dz * m; s.yaw = lerp(s.yaw, dir, w); s.walk = max(s.walk, w); s.step = dist * m / .62 * PI;
@@ -246,7 +249,7 @@ class Actor {
       f(P, w, u, a.for, a, {hold, sit, env, lerp3: (h, x, y, z) => h.lerp(V(x, y, z), w)});
     }
     // apply
-    const r = this.root; r.position.set(s.x, P.jump, s.z); r.rotation.y = s.yaw * PI / 180 + P.spin;
+    const r = this.root; r.position.set(s.x, P.jump + (s.up || 0), s.z); r.rotation.y = s.yaw * PI / 180 + P.spin;
     this.hips.position.set(P.hipX, P.hipY, P.hipZ - max(0, P.lean) * .16 * (1 - sit)); this.hips.rotation.set(P.lean * .5, P.twist * .5, P.side * .5, 'YXZ');
     this.chest.rotation.set(P.lean * .5, P.twist * .5, P.side * .5, 'YXZ'); this.head.rotation.set(P.hp, P.hy, P.hr, 'YXZ');
     this.arms.forEach(({s: S, ik, hand}) => { const {end, q} = ik(V(S * .26, .27, .02), S < 0 ? P.R : P.L, V(S * .75, -.6, -.5)); hand.position.copy(end); hand.quaternion.identity(); if (P.wrist && S < 0) hand.rotation.set(...P.wrist); });
@@ -271,6 +274,9 @@ const add = (P, k, v, w) => { P[k] += v * w; };
 const to = (P, k, v, w) => { P[k] = lerp(P[k], v, w); };
 export const ACTIONS = {
   sit() {}, stand() {}, turn() {}, walk() {},
+  // Crouch, fly with arms and knees up, land soft. Where it goes is worked out in state().
+  leap(P, w, u, d, a, {lerp3}) { const q = u / d, dip = sin(PI * clamp(q / .22)) + .8 * sin(PI * clamp((q - .8) / .2)), air = ease((q - .2) / .12) * ease((.84 - q) / .12); P.hipY -= .16 * dip; P.lean += .35 * dip; lerp3(P.R, lerp(-.3, -.52, air), lerp(.05, .66, air), lerp(-.1, .16, air)); lerp3(P.L, lerp(.3, .52, air), lerp(.05, .66, air), lerp(-.1, .16, air)); P.fR.y += .2 * air; P.fL.y += .1 * air; P.fL.z -= .25 * air; P.fR.z += .15 * air; to(P, 'open', .8 * air, w); to(P, 'happy', air > .5 || q > .85 ? 1 : 0, w); },
+  ride(P, w, u, d, a, {lerp3}) { lerp3(P.R, -.3, .1, .4); lerp3(P.L, .4, .5 + .08 * sin(u * 3), .12); add(P, 'lean', .12, w); add(P, 'hr', .08 * sin(u * 1.8), w); to(P, 'happy', sin(u * 1.1) > 0 ? 1 : 0, w); to(P, 'open', .35, w); },
   eat(P, w, u, d, a, {hold, sit, lerp3}) {
     const n = 1.7 / (a.speed || 1), q = (u / n) % 1, up = ease((q - .22) / .2) * (1 - ease((q - .56) / .2)), chew = q > .5 || q < .2 ? .5 + .5 * sin(u * 15) : 0;
     const seat = sit > .5; // seated: bowl is on the table; standing: it is in the other hand
@@ -314,7 +320,7 @@ export const ACTIONS = {
   // Mouth follows the loudness of the real narration, so it is quiet when the voice is.
   talk(P, w, u, d, a, {env, lerp3}) { to(P, 'open', max(P.open, env), w); add(P, 'hp', .07 * sin(u * 3.1) - .04 * env, w); add(P, 'hr', .07 * sin(u * 2.1), w); add(P, 'twist', .1 * sin(u * 1.7), w); if (a.hands !== false) { lerp3(P.R, -.36, .2 + .12 * sin(u * 3.3), .34); lerp3(P.L, .36, .17 + .12 * sin(u * 2.7 + 1.5), .34); } },
 };
-export const LENGTH = {sit: 1, stand: 1.1, turn: .6, walk: 1.6, bow: 2, wave: 1.8, look: 1.8, nod: 1, shake: 1.1, idea: 1.4, surprise: 1.3, jump: .8, drink: 2.4};
+export const LENGTH = {sit: 1, stand: 1.1, turn: .6, walk: 1.6, bow: 2, wave: 1.8, look: 1.8, nod: 1, shake: 1.1, idea: 1.4, surprise: 1.3, jump: .8, drink: 2.4, leap: 1.5};
 
 // ---------------------------------------------------------------- world
 const WALL = ['window', 'picture', 'shelf', 'clock'];
@@ -374,3 +380,4 @@ export function makeWorld(canvas, name, scenes, cast, env, q = 1) {
     R.render(w.S, cam);
   };
 }
+export {mesh, group, ball, cyl, rbox, mat, glow, clamp, ease, lerp};

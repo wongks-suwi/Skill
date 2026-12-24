@@ -20,6 +20,8 @@ can post. Everything here is free: no accounts, no keys. Talk to them in their l
 S=<this folder>/scripts/story.cjs
 node $S voice  <story>   # narration, one file per scene   (needs: pip install edge-tts)
 node $S styles <story>   # scene 1 in every look           -> out/styles.png
+node $S cast   <story>   # the characters, front, side and pleased -> out/cast.jpg
+node $S board  <story>   # storyboard: pictures, words, action -> out/board-1.jpg, ...
 node $S sheet  <story>   # one still per scene             -> out/sheet.png
 node $S motion <story>   # a frame every 0.4 s             -> out/motion.jpg
 node $S video  <story>   # -> out/video.mp4 (1080x1920) and out/cover.jpg
@@ -50,6 +52,10 @@ graphics card, so run `video` in the background and settle everything with `shee
    `video.mp4` and `cover.jpg`, with post text: a first line that works alone, 2-3 short lines, and 3-5
    specific hashtags.
 
+For a longer story, or when the user wants to approve it first, show `cast` and `board` and wait for a yes before
+rendering. `"name"` and `"note"` on a scene, and `"board": [0.1, 0.5, 0.9]` (which moments to picture), fill the cards;
+`"name"` and `"about"` on a cast member do the same for `cast`.
+
 If the user is away or said to just make it, choose for them, say what you chose, and deliver the clip.
 
 ## Looks
@@ -63,7 +69,9 @@ If the user is away or said to just make it, choose for them, say what you chose
 | `paper` | folded low-poly | history, nature, calm explaining |
 | `night` | moonlight and warm lamp | sleep, feelings, late-night stories |
 
-Characters really act in all six; `cartoon` is the same rig seen as a flat drawing. There are also five still-drawing looks, `sticker`, `sketch`, `pastel`,
+| `popup` | a storybook that opens on a real desk; paper scenery springs up, pages really turn, the hero can jump out | a story with a journey, a strong ending, showing a printed product on the desk |
+
+Characters really act in all seven; `popup` is built differently, so read `references/popup-book.md` before using it. `cartoon` is the same rig seen as a flat drawing. There are also five still-drawing looks, `sticker`, `sketch`, `pastel`,
 `comic` and `chalk`, for diagrams and lists; drawings there only pop in, float or draw themselves, so do
 not choose them when the user asked for movement. `references/flat-art.md` covers drawing for them.
 

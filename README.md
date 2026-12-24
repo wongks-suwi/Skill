@@ -23,7 +23,7 @@ characters that act it out, Thai narration, captions and a cover. All free tools
 
 Open this repo in Claude Code and say, for example, "ทำคลิป 30 วินาที เรื่องกินช้า ๆ ดีกว่า ไม่ต้องออกกล้อง".
 
-- 11 looks: 2D `cartoon`; 3D `clay`, `toon`, `toy`, `paper`, `night`; flat `sticker`, `sketch`, `pastel`, `comic`, `chalk`
+- 12 looks: `popup`, a storybook that opens on a desk; 2D `cartoon`; 3D `clay`, `toon`, `toy`, `paper`, `night`; flat `sticker`, `sketch`, `pastel`, `comic`, `chalk`
 - 6 characters: cat, dog, rabbit, bear, girl, boy
 - Voice: a free computer voice, your own recording, a free clone of your voice, or none
 
