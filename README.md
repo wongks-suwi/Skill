@@ -16,6 +16,10 @@ Requires `ffmpeg`, `yt-dlp`, and Python 3.10+ on your machine.
 
 `watch` is from [bradautomates/claude-video](https://github.com/bradautomates/claude-video) (MIT, see `skills/watch/LICENSE`).
 
+## ha-ngern
+
+หาเงินจากคลิปสอนฟรี: พิมพ์ `/ha-ngern` แล้ว Claude จะเลือกงานที่มีโอกาสได้เงินที่สุดหนึ่งงาน ทำให้เสร็จ และจดผลไว้ปรับรอบหน้า (ไม่รับประกันรายได้)
+
 ## phut-san
 
 พูดสั้น กระชับ ได้ใจความ: พิมพ์ `/phut-san` หรือบอกว่า "พูดสั้นๆ" แล้วทุกคำตอบในแชตนั้นจะสั้นลง

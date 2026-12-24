@@ -79,6 +79,10 @@ function narrate(story) {
   }
   if (r.status) die(`the voice service did not answer for ${job.voice}:\n${r.stderr.slice(-500)}\nTry the other Thai voice, or use the user's own recording.`);
   JSON.parse(r.stdout).forEach((w, i) => fs.writeFileSync(job.items[i].out.replace(/mp3$/, 'json'), JSON.stringify(w)));
+  for (const x of job.items) if (x.clear) { // "clear": true on a speaker's voice: less boom, crisper consonants, steadier and louder; same length, so the word timings still fit
+    const raw = x.out.replace(/mp3$/, 'raw.mp3'); fs.renameSync(x.out, raw);
+    ff('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-af', 'highpass=f=130,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=4,treble=g=2:f=8000,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=3,volume=3dB,alimiter=limit=0.9:level=0', '-b:a', '128k', x.out]); fs.unlinkSync(raw);
+  }
   console.log(`${job.items.length} files in ${vd} (${job.voice})`);
 }
 

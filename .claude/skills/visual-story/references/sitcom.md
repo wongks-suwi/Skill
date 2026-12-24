@@ -62,5 +62,5 @@ because the app changes.
 
 ## Voices without a recording
 
-Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate}`. Mali: `en-US-EmmaMultilingualNeural`, +65Hz, -2%, polite lines
-ending in คะ/ค่ะ. Uncle: `th-TH-NiwatNeural`, -22Hz, +6%. A scene's `mood` changes pitch and speed a little more.
+Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate}`. Mali: `en-US-AvaMultilingualNeural`, +52Hz, -10%,
+`clear: true` (crisper and louder), polite lines ending in คะ/ค่ะ. Uncle: `th-TH-NiwatNeural`, -22Hz, +6%. A scene's `mood` changes pitch and speed a little more.
