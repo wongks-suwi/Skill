@@ -49,7 +49,8 @@
 
 `kind`: `cat`, `dog`, `rabbit`, `bear`, `girl`, `boy`. Optional: `color` (fur or skin), `shirt`, `pants`,
 `scarf`, `shoes`, `food` (what is on the spoon). For people also `hair` and `hairstyle` (`short`, `long`,
-`bun`). Give each character one strong colour so viewers can tell them apart.
+`bun`,
+`pony`, `twin`) and `glasses` (`true` or a frame colour). Give each character one strong colour so viewers can tell them apart.
 
 ## Actions
 

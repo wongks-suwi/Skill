@@ -189,6 +189,9 @@ export class Actor {
       if (k.hairstyle === 'long') { mesh(ball(), k.hair, head, {pos: [0, this.hc - .1, -.18], scale: [.5, .52, .35]}); for (const s of [-1, 1]) mesh(ball(), k.hair, head, {pos: [s * .46, this.hc - .14, .02], scale: [.1, .33, .15], line: false}); }
       for (const s of [-1, 1]) if (k.hairstyle !== 'long') mesh(ball(), fur, head, {pos: [s * .5, this.hc - .04, 0], scale: [.06, .09, .06]});
       if (k.hairstyle === 'bun') mesh(ball(.19), k.hair, head, {pos: [0, this.hc + .52, -.08]});
+      if (k.hairstyle === 'pony') { mesh(ball(.14), k.hair, head, {pos: [.3, this.hc + .36, -.3]}); mesh(ball(), k.hair, head, {pos: [.56, this.hc + .06, -.3], scale: [.15, .34, .15], rot: [0, 0, .5]}); mesh(ball(.075), shirt, head, {pos: [.4, this.hc + .3, -.26], line: false}); }
+      if (k.hairstyle === 'twin') for (const s of [-1, 1]) { mesh(ball(.075), shirt, head, {pos: [s * .48, this.hc + .12, -.1], line: false}); mesh(ball(), k.hair, head, {pos: [s * .6, this.hc - .15, -.1], scale: [.16, .3, .15], rot: [0, 0, s * .3]}); }
+      if (k.glasses) { const c = gloss(typeof k.glasses === 'string' ? k.glasses : '#2b2230'); for (const s of [-1, 1]) { const g = group(head, ...on(s * .42, -.02, 1.09)); g.rotation.y = s * .42; mesh(new T.TorusGeometry(.105, .014, 8, 32), c, g, {line: false, shadow: false}); } mesh(rbox(.14, .016, .016, .005), c, head, {pos: [0, this.hc + .01, .5], line: false, shadow: false}); }
     }
     // tail: a chain, so it curls
     this.tail = []; let tp = hips;
