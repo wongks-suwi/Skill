@@ -70,6 +70,8 @@ function narrate(story) {
   if (v.clone) return cloned(v, job.items);
   for (const [id, c] of Object.entries(story.cast || {})) if (c.clone) { const own = job.items.filter((x, i) => story.scenes[i].who === id); if (own.length) cloned(c, own); job.items = job.items.filter(x => !own.includes(x)); }
   if (!job.items.length) return;
+  const MOOD = {shock: [26, 14], panic: [22, 18], excited: [24, 12], curious: [12, 2], sad: [-12, -14]}, num = x => parseFloat(x) || 0, sign = x => (x < 0 ? '' : '+') + x; // Hz, % on top of the speaker's own
+  for (const x of job.items) if (MOOD[x.mood]) { x.pitch = sign(num(x.pitch || job.pitch) + MOOD[x.mood][0]) + 'Hz'; x.rate = sign(num(x.rate || job.rate) + MOOD[x.mood][1]) + '%'; }
   for (let n = 0; n < 4; n++) { // the free service drops a connection now and then
     r = spawnSync(py, [path.join(__dirname, 'tts.py')], {input: JSON.stringify(job), encoding: 'utf8'});
     if (!r.status) break;

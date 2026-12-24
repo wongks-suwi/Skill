@@ -1,5 +1,5 @@
 """Free Thai narration through Microsoft Edge's online voices (pip install edge-tts; no account or key).
-stdin: {"voice","rate","pitch","items":[{"text","out"}]}. Writes each mp3, prints the word timings as JSON."""
+stdin: {"voice","rate","pitch","items":[{"text","out","voice","rate","pitch"}]}. Writes each mp3, prints the word timings as JSON."""
 import asyncio, json, os, sys
 
 import certifi
@@ -12,7 +12,7 @@ import edge_tts
 
 
 async def speak(job, item):
-    c = edge_tts.Communicate(item["text"], job["voice"], rate=item.get("rate") or job.get("rate", "+0%"),
+    c = edge_tts.Communicate(item["text"], item.get("voice") or job["voice"], rate=item.get("rate") or job.get("rate", "+0%"),
                              pitch=item.get("pitch") or job.get("pitch", "+0Hz"), boundary="WordBoundary")
     words = []
     with open(item["out"], "wb") as f:
@@ -26,6 +26,17 @@ async def speak(job, item):
 
 async def main():
     job = json.load(sys.stdin)
-    print(json.dumps([await speak(job, i) for i in job["items"]], ensure_ascii=False))
+    gate = asyncio.Semaphore(3)
+
+    async def one(i):
+        async with gate:
+            for n in range(3):  # the free service drops a connection now and then
+                try:
+                    return await speak(job, i)
+                except Exception:
+                    if n == 2:
+                        raise
+                    await asyncio.sleep(1 + n)
+    print(json.dumps(await asyncio.gather(*[one(i) for i in job["items"]]), ensure_ascii=False))
 
 asyncio.run(main())
