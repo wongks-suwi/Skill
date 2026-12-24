@@ -31,6 +31,20 @@ It needs ffmpeg, Node and Playwright with Chromium. If `python3` lacks edge-tts,
 `STORY_PYTHON` at its Python. A 30-second 3D clip takes roughly 7 minutes to render on 4 cores without a
 graphics card, so run `video` in the background and settle everything with `sheet` and `motion` first.
 
+## Standing rule: packed backgrounds
+
+The owner of this skill wants every clip to have a full, detailed background, with no empty areas. Follow it without being
+asked, in every scene:
+
+- Use the packed sets with `cartoon`: `study`, `village`, `forest`, `sky` (see `references/directing.md`), and start from
+  `examples/next-year-2d`. If a story needs another place, draw a new packed set in `scripts/scenery.js`.
+- `studio` and other plain walls or floors are not acceptable. In another look, fill the frame with a detailed `backdrop`
+  or many props.
+- Fill the top, both sides, the floor and the foreground, and let small things move. Titles, captions and faces stay readable.
+- Check `sheet` for bare areas before rendering, and fill any you find.
+
+Only a direct request for a plain background overrides this.
+
 ## Steps
 
 1. **Find the one thing the story says.** If the idea is thin, ask one question: what happened, or what do
@@ -42,7 +56,7 @@ graphics card, so run `video` in the background and settle everything with `shee
    surprise, already in motion on the first frame. One idea per scene. The last scene asks for something
    small. Write the way people talk; read it aloud in your head.
 3. **Make the story folder** outside the skill, in the user's working directory: copy
-   `examples/eat-slow/story.json` and rewrite it. Read `references/directing.md` first; it lists every
+   `examples/next-year-2d/story.json` and rewrite it. Read `references/directing.md` first; it lists every
    character, action, prop and set, and what makes acting readable.
 4. **Voice, then look.** Run `voice` first because its length sets the timing of every scene. Run `styles`
    and show the picture so the user can choose, unless they already did.
