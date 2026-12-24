@@ -106,7 +106,7 @@ function mouth(x, y, w, o, sad, c = '#7a1f35') { // o = how open
   if (o < .12) return line([[x - w, y + sad * 10], [x, y - sad * 10], [x + w, y + sad * 10]], 8);
   blob([[x - w, y - 6], [x, y - 14 - o * 8], [x + w, y - 6], [x + w * .8, y + 26 * o + 12], [x, y + 58 * o + 8], [x - w * .8, y + 26 * o + 12]], c, {lw: 8}); if (o > .3) { rect(x - w * .55, y - 10 - o * 5, w * 1.1, 15, '#fff', {r: 4, lw: 4}); oval(x, y + 40 * o, w * .42, 12 * o + 3, '#f27a86', {lw: 0}); }
 }
-const eye = (x, y, a, b, lid, px, py, r, skin) => { oval(x, y, a, b, '#fff', {lw: 7}); const blink = (T * .37 + .3) % 1 > .965 ? 1 : lid; oval(x + px * (a - r - 4), y + py * (b - r - 4), r, r, INK, none); if (blink > .03) { g.save(); g.beginPath(); g.ellipse(x, y, a + 5, b + 5, 0, 0, TAU); g.clip(); g.fillStyle = skin; g.fillRect(x - a - 8, y - b - 8, a * 2 + 16, (b * 2 + 12) * blink + 2); g.restore(); const v = y - b + b * 2 * blink; line([[x - a * 1.02, v], [x + a * 1.02, v]], 7); oval(x, y, a, b, null, {lw: 7}); } };
+const eye = (x, y, a, b, lid, px, py, r, skin) => { oval(x, y, a, b, '#fff', {lw: 7}); const blink = (T * .37 + .5) % 1 > .965 ? 1 : lid; oval(x + px * (a - r - 4), y + py * (b - r - 4), r, r, INK, none); if (blink > .03) { g.save(); g.beginPath(); g.ellipse(x, y, a + 5, b + 5, 0, 0, TAU); g.clip(); g.fillStyle = skin; g.fillRect(x - a - 8, y - b - 8, a * 2 + 16, (b * 2 + 12) * blink + 2); g.restore(); const v = y - b + b * 2 * blink; line([[x - a * 1.02, v], [x + a * 1.02, v]], 7); oval(x, y, a, b, null, {lw: 7}); } };
 const KINDS = {
   uncle(p) { // deadpan, curly perm, vest and sarong
     const S = '#d99a6c', D = '#b5784f', L = p.look; legs(p, 58, 130, 40, S, (x, y) => { rect(x - 38, y - 18, 100, 20, '#3f6fd0', {r: 9}); line([[x + 4, y - 20], [x + 30, y - 44], [x + 50, y - 18]], 9, '#ffd23f'); });
@@ -138,6 +138,25 @@ const KINDS = {
     }, p.tilt);
     arm(84, -590, p.R[0], p.R[1], 36, C, S, -1);
   },
+  niece(p) { // all nerves too: round glasses, long hair with two buns, dungarees and a backpack
+    const S = '#f6c9a0', D = '#dc9f74', C = '#ff7aa8', B = '#4a6fd0', H = '#5a3a2e', L = p.look, sw = 10 * sin(T * 3 + 1) - p.tilt * 160 + p.panic * 22 * sin(T * 24);
+    at(0, -590, 1, () => blob([[-112, -150], [0, -210], [112, -150], [136, -20], [150 + sw, 130], [96 + sw, 214], [0 + sw * .6, 190], [-96 + sw, 214], [-150 + sw, 130], [-136, -20]], H, {lw: 9, shade: .76}), p.tilt * .6);
+    legs(p, 44, 190, 30, S, (x, y) => { rect(x - 20, y - 74, 40, 46, x < 0 ? '#ffd23f' : '#fff', {r: 6, lw: 6}); blob([[x - 32, y - 38], [x + 14, y - 42], [x + 58, y - 16], [x + 56, y], [x - 34, y]], '#e5333d', {lw: 7}); line([[x - 30, y - 8], [x + 54, y - 8]], 6, '#fff'); });
+    arm(-86, -500, p.L[0], p.L[1], 36, C, S, 1);
+    blob([[-74, -552], [0, -564], [74, -552], [102, -480], [104, -380], [0, -350], [-104, -380], [-102, -480]], C, {lw: 9, shade: .74}); for (let i = 0; i < 3; i++) line([[-92 + i * 4, -500 + i * 34], [0, -492 + i * 34], [92 - i * 4, -500 + i * 34]], 9, '#fff4f7');
+    blob([[-72, -430], [72, -430], [100, -340], [116, -180], [0, -164], [-116, -180], [-100, -340]], B, {lw: 9, shade: .74}); for (const s of [-1, 1]) { tube([[s * 58, -424], [s * 62, -540]], 20, B); oval(s * 58, -420, 12, 12, '#ffd23f', {lw: 5}); } rect(-42, -390, 84, 74, shadeOf(B, .88), {r: 12, lw: 6}); blob([[0, -334], [-26, -360], [-13, -376], [0, -364], [13, -376], [26, -360]], '#ffd23f', {lw: 5});
+    tube([[0, -590], [0, -548]], 40, S);
+    at(0, -580, 1, () => {
+      for (const s of [-1, 1]) { oval(s * 84, -236 - p.panic * 10 * abs(sin(T * 20)), 50, 48, H, {lw: 9}); line([[s * 84 - 24, -240], [s * 84, -258], [s * 84 + 22, -240]], 5, '#8a6250'); oval(s * 70, -198, 25, 14, '#ff7aa8', {lw: 6}); oval(s * 110, -84, 20, 26, S, {lw: 7}); oval(s * 114, -52, 8, 8, '#ffd23f', {lw: 4}); }
+      blob([[-94, -178], [0, -204], [94, -178], [116, -96], [92, -14], [44, 22], [0, 28], [-44, 22], [-92, -14], [-116, -96]], S, {lw: 9, shade: .8});
+      for (const s of [-1, 1]) oval(s * 78 + L * 14, -32, 20, 12, '#ff9d9d', none);
+      const e = 1 + p.panic * .1; for (const s of [-1, 1]) { eye(s * 48 + L * 18, -84, 40 * e, 46 * e, p.lid, p.px, p.py, 13, D); oval(s * 48 + L * 18, -84, 47 * e, 52 * e, null, {lw: 9, ink: '#c23b4e'}); } line([[-5 + L * 18, -90], [5 + L * 18, -90]], 9, '#c23b4e');
+      blob([[-112, -112], [-104, -180], [-40, -216], [40, -216], [104, -180], [112, -112], [84, -146], [52, -134], [22, -156], [-10, -136], [-42, -156], [-74, -132]], H, {lw: 9}); line([[-56, -188], [-10, -200], [34, -194]], 6, '#8a6250');
+      for (const s of [-1, 1]) line([[s * 74 + L * 18, -138 - p.brow * 10], [s * 48 + L * 18, -148 - p.brow * 14], [s * 26 + L * 18, -146 - p.brow * 18]], 9, '#3a241c');
+      line([[L * 28 - 7, -34], [L * 28 + 4, -27]], 6); mouth(L * 22, -4, 26 + p.panic * 10, p.mouth, p.smile ? -1 : p.panic > .3 ? .9 : .2); if (p.panic > .3) sweat(118, -140);
+    }, p.tilt);
+    arm(86, -500, p.R[0], p.R[1], 36, C, S, -1);
+  },
   soy(p) { // a sauce bottle with opinions
     legs(p, 44, 120, 22, '#3a2430', (x, y) => blob([[x - 26, y - 26], [x + 18, y - 28], [x + 48, y - 10], [x + 46, y], [x - 28, y]], '#e5533d', {lw: 7})); arm(-120, -300, p.L[0], p.L[1], 22, '#3a2430', '#fff', 1);
     blob([[-128, -100], [128, -100], [138, -170], [134, -390], [104, -470], [52, -520], [48, -610], [-48, -610], [-52, -520], [-104, -470], [-134, -390], [-138, -170]], '#4a2433', {lw: 9, shade: .78}); rect(-60, -690, 120, 90, '#e5533d', {r: 12, lw: 9}); rect(-122, -262, 244, 140, '#ffe9b0', {r: 6}); word('ซีอิ๊ว', 0, -192, 78, '#a3202f');
@@ -146,13 +165,13 @@ const KINDS = {
 };
 
 // Acting: each action bends the pose while its weight w is up. u = seconds since it began.
-const REST = {uncle: {L: [-150, -350], R: [150, -350], lid: .5, brow: 0, px: 0, py: 0}, nephew: {L: [-96, -380], R: [96, -380], lid: 0, brow: .3, px: 0, py: 0}, soy: {L: [-150, -190], R: [150, -190], lid: .25, brow: 0, px: 0, py: 0}};
+const REST = {uncle: {L: [-150, -350], R: [150, -350], lid: .5, brow: 0, px: 0, py: 0}, nephew: {L: [-96, -380], R: [96, -380], lid: 0, brow: .3, px: 0, py: 0}, niece: {L: [-112, -300], R: [112, -300], lid: 0, brow: .3, px: 0, py: 0}, soy: {L: [-150, -190], R: [150, -190], lid: .25, brow: 0, px: 0, py: 0}};
 const ACTIONS = {
-  panic(P, u, w, k) { const h = P.kind === 'uncle' ? -680 : P.kind === 'soy' ? -520 : -860; mix(P, 'L', [-190 + 40 * sin(u * 23), h + 60 * sin(u * 19)], w); mix(P, 'R', [190 + 40 * sin(u * 21 + 1), h + 60 * cos(u * 20)], w); P.panic = max(P.panic, w); P.brow += w; P.x += w * 5 * sin(u * 47); P.tilt += w * .07 * sin(u * 13); P.jump += w * 34 * abs(sin(u * 9)); P.open = max(P.open, .35 * w); },
+  panic(P, u, w, k) { const h = P.kind === 'uncle' ? -680 : P.kind === 'soy' ? -520 : P.kind === 'niece' ? -790 : -860; mix(P, 'L', [-190 + 40 * sin(u * 23), h + 60 * sin(u * 19)], w); mix(P, 'R', [190 + 40 * sin(u * 21 + 1), h + 60 * cos(u * 20)], w); P.panic = max(P.panic, w); P.brow += w; P.x += w * 5 * sin(u * 47); P.tilt += w * .07 * sin(u * 13); P.jump += w * 34 * abs(sin(u * 9)); P.open = max(P.open, .35 * w); },
   point(P, u, w, k) { mix(P, 'R', [k.up ? 120 : 270, k.up ? P.top - 60 : -560 + 8 * sin(u * 9)], w); P.look = lerp(P.look, .8, w); P.px = lerp(P.px, .7, w); },
   you(P, u, w) { mix(P, 'R', [96, -470 + 12 * sin(u * 8)], w); P.lean += .05 * w; P.brow += .5 * w; },
   shrug(P, u, w) { mix(P, 'L', [-230, -520], w); mix(P, 'R', [230, -520], w); P.squash += .04 * w; P.brow += .6 * w; P.tilt += .08 * w; },
-  think(P, u, w) { mix(P, 'R', [60, P.kind === 'uncle' ? -580 : -650], w); P.px = lerp(P.px, .5, w); P.py = lerp(P.py, -.7, w); P.tilt -= .06 * w; },
+  think(P, u, w) { mix(P, 'R', [60, P.kind === 'uncle' || P.kind === 'niece' ? -580 : -650], w); P.px = lerp(P.px, .5, w); P.py = lerp(P.py, -.7, w); P.tilt -= .06 * w; },
   lookup(P, u, w) { P.py = lerp(P.py, -1, w); P.lid = lerp(P.lid, .12, w); P.brow += .9 * w; P.tilt -= .03 * w; },
   stare(P, u, w) { P.px = lerp(P.px, 0, w); P.lid = lerp(P.lid, .56, w); P.look = lerp(P.look, 0, w); },
   peek(P, u, w, k) { P.look = lerp(P.look, k.side === 'left' ? -1 : 1, w); P.px = lerp(P.px, k.side === 'left' ? -.9 : .9, w); P.lean += (k.side === 'left' ? -.05 : .05) * w; },
@@ -233,7 +252,7 @@ const FRONT = {
   shop(t) { at(80, 1960, 1.2, () => { rect(-170, -170, 340, 190, '#c98a52', {lw: 9, shade: true}); word('อะไหล่', 0, -70, 60, '#6b3c22'); for (let i = 0; i < 5; i++) line([[-120 + i * 56, -166], [-150 + i * 62, -250 - 20 * (i % 2)], [-90 + i * 60, -230], [-100 + i * 60, -166]], 13, ['#e5333d', '#ffd23f', '#42e0c8', '#2b2f6b', '#ff9ab5'][i]); }); at(560, 1970, 1, () => { rect(-190, -110, 380, 110, '#f7f3e6', {r: 14, lw: 9}); for (let r = 0; r < 2; r++) for (let i = 0; i < 8; i++) rect(-174 + i * 44, -96 + r * 42, 36, 32, (i + r * 3) % 7 === 2 ? '#ff9a3d' : '#cfc8b4', {r: 6, lw: 5}); }); at(980, 1960, 1.25, () => { rect(-80, -170, 160, 180, '#ff5d8f', {r: 18, lw: 9, shade: true}); oval(0, -170, 78, 20, '#6b3c22', {lw: 8}); word('ลุง', 0, -80, 62, '#fff'); line([[80, -130], [130, -110], [120, -50], [80, -40]], 16); }); steam(980, 1720); },
 };
 export function makeSitcom(canvas, scenes, cast, env) {
-  g = canvas.getContext('2d'); const HEAD = {uncle: -690, nephew: -740, soy: -390};
+  g = canvas.getContext('2d'); const HEAD = {uncle: -690, nephew: -740, niece: -640, soy: -390};
   return time => {
     const i = max(0, scenes.findIndex(q => time < q.end)), s = time >= scenes.at(-1).end ? scenes.at(-1) : scenes[i], u = time - s.start, len = s.end - s.start, volume = env ? env[floor(time * 30 + .5)] || 0 : .5 + .5 * sin(time * 18);
     T = time; boil = floor(time * 8) % 4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
