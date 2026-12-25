@@ -1,0 +1,398 @@
+{
+ "name": "กดหรือไม่กด",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "บัญชีคุณผิดปกติ กดลิงก์ด่วน | ลุงใจหายวาบ",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "bankLink",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "กดหรือ",
+    "*ไม่กด"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "นิ้วลุง อยู่ห่างจากลิงก์ | แค่นิดเดียว",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "bankLink",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "หน้าเว็บแบบนี้ เหมือนของจริงมาก | ขอเลขบัตร รหัสผ่าน และโอทีพี",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "fakeWeb",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ถ้ากดเข้าไป"
+  },
+  {
+   "who": "lung",
+   "say": "กรอกครบเมื่อไร | เงินอาจหายทั้งบัญชี",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "fakeWeb",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ถ้ากดเข้าไป",
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "แต่ลุงจำได้ว่า | ธนาคารเลิกส่งลิงก์ทางเอสเอ็มเอสแล้ว",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "noLink",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "จับพิรุธ"
+  },
+  {
+   "who": "lung",
+   "say": "ข้อความแบบนี้ | ไม่กด ไม่กรอก",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "noClick",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "อยากเช็กบัญชี | เปิดแอปธนาคารเอง หรือโทรเบอร์หลังบัตร",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "realApp",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "เผลอกรอกไปแล้ว | รีบโทรธนาคารให้อายัด | แล้วโทรหนึ่งสี่สี่หนึ่ง",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": "c3",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "hotlineSlip",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลุงกำลังโล่งใจ | โทรศัพท์ก็ดังอีก | ปลายสายบอกว่า | ผมเป็นตำรวจ คุณพัวพันคดีฟอกเงิน | อยากรู้กดติดตาม",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c4",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "police",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 1.8,
+   "title": [
+    "ตำรวจ",
+    "*โทรหาลุง"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
