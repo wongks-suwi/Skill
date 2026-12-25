@@ -1,0 +1,443 @@
+{
+ "name": "กล่องที่ 3 ใครสั่ง",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "เมื่อเช้า มีคนมาส่งกล่อง | เก็บเงินปลายทาง เก้าร้อยบาท",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "parcel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "กล่องที่ 3",
+    "*ใครสั่ง"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ชื่อลุง เบอร์ลุง | ที่อยู่ก็ถูกหมด",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "codLabel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลุงเกือบควักเงินจ่าย | นึกว่าตัวเองกดซื้อตอนตีสองอีก",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "wallet",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลุงเปิดแอปเช็ก | ไม่มีคำสั่งซื้อนี้เลย",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "noOrder",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "เบาะแส 1"
+  },
+  {
+   "who": "lung",
+   "say": "ชื่อร้านคนส่ง | ไม่เคยได้ยินมาก่อน",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "shrug",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "parcel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "เบาะแส 2"
+  },
+  {
+   "who": "lung",
+   "say": "คนส่งของเร่ง | จ่ายมาก่อนครับ ค่อยแกะ",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "codLabel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "เบาะแส 3",
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ลุงไม่จ่าย | บอกว่าไม่ได้สั่ง ขอไม่รับ",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "refuse",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "แล้วข้างในคืออะไร | คนข้างห้องกลับมา เล่าว่าเคยจ่ายกล่องแบบนี้ | เปิดมามีแต่ผ้าขี้ริ้ว",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c3",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "rag",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "จำไว้เลย | ไม่ได้สั่ง ไม่รับ ไม่จ่าย",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "refuse",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "เผลอจ่ายไปแล้ว เก็บกล่องไว้ | แจ้งขนส่ง แล้วโทรหนึ่งสี่สี่หนึ่ง",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "hotline",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ว่าแต่คนข้างห้อง | หายไปไหนมาสามวัน | อยากรู้กดติดตาม",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": "c3",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "nextdoor",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 1.8,
+   "title": [
+    "เขาหาย",
+    "*ไปไหน"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
