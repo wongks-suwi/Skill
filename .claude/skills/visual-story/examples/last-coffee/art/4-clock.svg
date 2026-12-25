@@ -1,0 +1,8 @@
+<svg viewBox="0 0 960 760" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <g data-in="pop" data-at="0.4"><circle cx="480" cy="380" r="270" fill="var(--c3)"/><circle cx="480" cy="380" r="222" fill="var(--paper)"/>
+    <g stroke="none" font-size="50" text-anchor="middle"><text x="480" y="236">12</text><text x="654" y="398">3</text><text x="480" y="570">6</text><text x="306" y="398">9</text></g></g>
+  <g data-in="draw" data-at="1.4" data-flat stroke="var(--c1)" stroke-width="26"><path d="M405 250A150 150 0 1 0 630 380"/></g>
+  <g data-in="fade" data-at="1" data-flat stroke-width="14"><path d="M480 380l-58-100M480 380h112"/><circle cx="480" cy="380" r="14" fill="var(--ink)"/></g>
+  <g data-in="left" data-at="2.6"><rect x="20" y="70" width="290" height="120" rx="28" fill="var(--c4)"/><text x="165" y="150" text-anchor="middle" font-size="54" stroke="none">นอน 23:00</text></g>
+  <g data-in="right" data-at="3.6" data-loop="pulse"><rect x="620" y="580" width="320" height="130" rx="28" fill="var(--c2)"/><text x="780" y="666" text-anchor="middle" font-size="56" stroke="none">หยุด 15:00</text></g>
+</svg>

@@ -1,0 +1,526 @@
+{
+ "name": "5 งานที่สั่งเป็นภาษาไทย",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89",
+   "voice": {
+    "pitch": "-22Hz",
+    "rate": "-6%"
+   }
+  },
+  "mali": {
+   "kind": "niece",
+   "name": "มะลิ",
+   "color": "#ff6a1f"
+  }
+ },
+ "scenes": [
+  {
+   "title": [
+    "สั่งเป็นภาษาไทย",
+    "*ได้ของจริง 5 อย่าง"
+   ],
+   "who": "mali",
+   "say": "ลุง! | มันทำงานเสร็จก่อนหนูตื่นอีก!",
+   "mood": "shock",
+   "set": "kitchen",
+   "vivid": true,
+   "shake": true,
+   "camera": "wide",
+   "pc": {
+    "mode": "cook"
+   },
+   "place": {
+    "mali": {
+     "x": 190
+    },
+    "lung": {
+     "x": 500,
+     "y": 1400
+    }
+   },
+   "do": [
+    {
+     "who": "mali",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "lung",
+   "say": "อ๋อ Claude Code | พิมพ์ไทยสั่งได้เลย",
+   "tts": "อ๋อ คล็อด โค้ด พิมพ์ไทย สั่งได้เลย",
+   "set": "kitchen",
+   "vivid": true,
+   "camera": "close",
+   "pc": {
+    "mode": "cook"
+   },
+   "place": {
+    "mali": {
+     "x": 190
+    },
+    "lung": {
+     "x": 500,
+     "y": 1400
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "shrug",
+     "at": "c2"
+    }
+   ]
+  },
+  {
+   "who": "lung",
+   "say": "หนึ่ง | ทำเว็บร้านขนม",
+   "set": "shop",
+   "camera": "wide",
+   "place": {
+    "lung": {
+     "x": 270,
+     "y": 1430,
+     "size": 0.7
+    },
+    "mali": {
+     "x": 560,
+     "y": 1430,
+     "size": 0.7
+    }
+   },
+   "pc": {
+    "x": 850,
+    "y": 1430,
+    "size": 0.72,
+    "mode": "type"
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    },
+    {
+     "who": "mali",
+     "do": "smile",
+     "at": 0.5
+    }
+   ],
+   "teach": {
+    "kind": "task",
+    "n": 1,
+    "color": "#ff5d8f",
+    "pic": "site",
+    "at": 0.8,
+    "items": [
+     {
+      "text": "ทำเว็บร้านขนม",
+      "at": 0
+     },
+     {
+      "text": "มีเมนู มีปุ่มสั่ง",
+      "at": 0
+     }
+    ]
+   },
+   "pause": 1.0
+  },
+  {
+   "who": "lung",
+   "say": "สอง | จัดไฟล์รก ๆ",
+   "set": "shop",
+   "camera": "wide",
+   "place": {
+    "lung": {
+     "x": 270,
+     "y": 1430,
+     "size": 0.7
+    },
+    "mali": {
+     "x": 560,
+     "y": 1430,
+     "size": 0.7
+    }
+   },
+   "pc": {
+    "x": 850,
+    "y": 1430,
+    "size": 0.72,
+    "mode": "type"
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    },
+    {
+     "who": "mali",
+     "do": "lookup",
+     "at": 0.5
+    }
+   ],
+   "teach": {
+    "kind": "task",
+    "n": 2,
+    "color": "#3fa9c9",
+    "pic": "files",
+    "at": 0.8,
+    "items": [
+     {
+      "text": "จัดไฟล์เข้าโฟลเดอร์",
+      "at": 0
+     },
+     {
+      "text": "ห้ามลบอะไรเลย",
+      "at": 0
+     }
+    ]
+   },
+   "pause": 1.0
+  },
+  {
+   "who": "lung",
+   "say": "สาม | รวมบิลเป็นตาราง",
+   "set": "shop",
+   "camera": "wide",
+   "place": {
+    "lung": {
+     "x": 270,
+     "y": 1430,
+     "size": 0.7
+    },
+    "mali": {
+     "x": 560,
+     "y": 1430,
+     "size": 0.7
+    }
+   },
+   "pc": {
+    "x": 850,
+    "y": 1430,
+    "size": 0.72,
+    "mode": "type"
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    },
+    {
+     "who": "mali",
+     "do": "smile",
+     "at": 0.5
+    }
+   ],
+   "teach": {
+    "kind": "task",
+    "n": 3,
+    "color": "#2f8f5a",
+    "pic": "table",
+    "at": 0.8,
+    "items": [
+     {
+      "text": "รวมบิลเป็นตาราง",
+      "at": 0
+     },
+     {
+      "text": "แล้วบวกยอดให้",
+      "at": 0
+     }
+    ]
+   },
+   "pause": 1.0
+  },
+  {
+   "who": "lung",
+   "say": "สี่ | ทำโปสเตอร์ขายของ",
+   "set": "shop",
+   "camera": "wide",
+   "place": {
+    "lung": {
+     "x": 270,
+     "y": 1430,
+     "size": 0.7
+    },
+    "mali": {
+     "x": 560,
+     "y": 1430,
+     "size": 0.7
+    }
+   },
+   "pc": {
+    "x": 850,
+    "y": 1430,
+    "size": 0.72,
+    "mode": "type"
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    },
+    {
+     "who": "mali",
+     "do": "lookup",
+     "at": 0.5
+    }
+   ],
+   "teach": {
+    "kind": "task",
+    "n": 4,
+    "color": "#a77bff",
+    "pic": "poster",
+    "at": 0.8,
+    "items": [
+     {
+      "text": "ทำโปสเตอร์คุกกี้",
+      "at": 0
+     },
+     {
+      "text": "โปร 2 แถม 1",
+      "at": 0
+     }
+    ]
+   },
+   "pause": 1.0
+  },
+  {
+   "who": "mali",
+   "say": "แล้วข้อห้า | คืออะไรอะลุง",
+   "mood": "curious",
+   "set": "shop",
+   "camera": "close",
+   "place": {
+    "mali": {
+     "x": 300
+    },
+    "lung": {
+     "x": 640,
+     "y": 1400
+    }
+   },
+   "pc": {
+    "mode": "type",
+    "x": 930
+   },
+   "do": [
+    {
+     "who": "mali",
+     "do": "think",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "lung",
+   "say": "ห้า | การ์ตูนที่ดูอยู่นี่ไง",
+   "set": "shop",
+   "camera": "wide",
+   "place": {
+    "lung": {
+     "x": 270,
+     "y": 1430,
+     "size": 0.7
+    },
+    "mali": {
+     "x": 560,
+     "y": 1430,
+     "size": 0.7
+    }
+   },
+   "pc": {
+    "x": 850,
+    "y": 1430,
+    "size": 0.72,
+    "mode": "type"
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    },
+    {
+     "who": "mali",
+     "do": "lookup",
+     "at": 0.5
+    }
+   ],
+   "teach": {
+    "kind": "task",
+    "n": 5,
+    "color": "#ff6a1f",
+    "pic": "toon",
+    "at": 0.8,
+    "items": [
+     {
+      "text": "ทำการ์ตูนสั้น",
+      "at": 0
+     },
+     {
+      "text": "ลุงกับหลานสอน AI",
+      "at": 0
+     }
+    ]
+   },
+   "pause": 1.0
+  },
+  {
+   "who": "mali",
+   "say": "หา! | หนูก็ไม่มีจริงเหรอลุง!",
+   "mood": "panic",
+   "set": "shop",
+   "vivid": true,
+   "shake": true,
+   "camera": "close",
+   "place": {
+    "mali": {
+     "x": 300
+    },
+    "lung": {
+     "x": 640,
+     "y": 1400
+    }
+   },
+   "pc": {
+    "mode": "type",
+    "x": 930
+   },
+   "do": [
+    {
+     "who": "mali",
+     "do": "panic",
+     "at": 0
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "lung",
+   "say": "เซฟหน้านี้ไว้ | แล้วตรวจงานก่อนใช้ทุกครั้ง",
+   "set": "shop",
+   "camera": "wide",
+   "place": {
+    "lung": {
+     "x": 270,
+     "y": 1430,
+     "size": 0.7
+    },
+    "mali": {
+     "x": 560,
+     "y": 1430,
+     "size": 0.7
+    }
+   },
+   "pc": {
+    "x": 850,
+    "y": 1430,
+    "size": 0.72,
+    "mode": "done"
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    },
+    {
+     "who": "mali",
+     "do": "stare",
+     "at": 0
+    }
+   ],
+   "teach": {
+    "kind": "save",
+    "head": "เซฟไว้สั่งตาม",
+    "items": [
+     {
+      "text": "ทำเว็บร้านขนม มีเมนู มีปุ่มสั่ง",
+      "at": 0
+     },
+     {
+      "text": "จัดไฟล์เข้าโฟลเดอร์ ห้ามลบอะไรเลย",
+      "at": 0
+     },
+     {
+      "text": "รวมบิลเป็นตาราง แล้วบวกยอดให้",
+      "at": 0
+     },
+     {
+      "text": "ทำโปสเตอร์คุกกี้ โปร 2 แถม 1",
+      "at": 0
+     },
+     {
+      "text": "ทำการ์ตูนสั้น ลุงกับหลานสอน AI",
+      "at": 0
+     }
+    ]
+   },
+   "pause": 1.6
+  },
+  {
+   "title": [
+    "ตอนหน้า",
+    "*รูปใบเดียว ได้คลิป"
+   ],
+   "who": "lung",
+   "say": "ตอนหน้า ทำคลิปขายของ | จากรูปใบเดียว | กดติดตามไว้",
+   "set": "kitchen",
+   "vivid": true,
+   "camera": "wide",
+   "pc": {
+    "mode": "cook"
+   },
+   "place": {
+    "mali": {
+     "x": 190
+    },
+    "lung": {
+     "x": 500,
+     "y": 1400
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    },
+    {
+     "who": "mali",
+     "do": "hop",
+     "at": 0.4
+    }
+   ]
+  }
+ ]
+}

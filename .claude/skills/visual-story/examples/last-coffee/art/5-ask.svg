@@ -1,0 +1,6 @@
+<svg viewBox="0 0 960 760" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <g data-in="rise" data-at="0.2" data-loop="float"><path d="M330 330h300l-36 370H366z" fill="var(--paper)"/><path d="M344 440h272l-15 150H358z" fill="var(--c1)"/><path d="M310 270h340v60H310z" fill="var(--c5)"/><path d="M350 220h260l16 50H334z" fill="var(--c5)"/>
+    <circle cx="435" cy="500" r="13" fill="var(--ink)"/><circle cx="525" cy="500" r="13" fill="var(--ink)"/><path d="M458 530q22 26 44 0"/></g>
+  <g data-in="pop" data-at="0.5" data-loop="wiggle"><circle cx="180" cy="260" r="118" fill="var(--c2)"/><text x="180" y="315" text-anchor="middle" font-size="150" stroke="none">?</text></g>
+  <g data-in="pop" data-at="0.8" data-loop="wiggle"><path d="M700 150h180a40 40 0 0 1 40 40v110a40 40 0 0 1-40 40H790l-54 52 4-52h-40a40 40 0 0 1-40-40V190a40 40 0 0 1 40-40z" fill="var(--c3)"/><g fill="var(--paper)"><circle cx="730" cy="246" r="14"/><circle cx="790" cy="246" r="14"/><circle cx="850" cy="246" r="14"/></g></g>
+</svg>

@@ -1,0 +1,646 @@
+{
+ "name": "ทำคลิปขายของด้วยมือถือ",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "title": [
+    "ทำคลิปขายของ",
+    "*มือถือเครื่องเดียว"
+   ],
+   "say": "ทำคลิปขายของ | มือถือเครื่องเดียวจบ",
+   "set": "sauce",
+   "vivid": true,
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "prop": {
+    "pic": "ad",
+    "x": 780,
+    "y": 1060,
+    "size": 1.9
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    }
+   ],
+   "badge": "มือใหม่ทำได้"
+  },
+  {
+   "who": "lung",
+   "say": "วางของใกล้หน้าต่าง | เช็ดเลนส์",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "light",
+    "head": "1. จัดแสง",
+    "color": "#ff6a1f",
+    "items": [
+     {
+      "at": "c1+0.7"
+     },
+     {
+      "at": "c2+0.1"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "ถ่ายแนวตั้ง | ทั้งขวด | เปิดฝา | ตักใส่ข้าว | กินให้ดู",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "shots",
+    "head": "2. ถ่าย 4 ช็อต",
+    "color": "#ff3d6e",
+    "items": [
+     {
+      "at": "c2"
+     },
+     {
+      "at": "c3"
+     },
+     {
+      "at": "c4"
+     },
+     {
+      "at": "c5"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "พูดสี่เรื่อง | ขายอะไร | เด่นตรงไหน | ราคา | สั่งยังไง",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "talk",
+    "head": "3. พูดขาย",
+    "color": "#2f8f5a",
+    "items": [
+     {
+      "at": "c2"
+     },
+     {
+      "at": "c3"
+     },
+     {
+      "at": "c4"
+     },
+     {
+      "at": "c5"
+     }
+    ],
+    "rows": [
+     [
+      "ขายอะไร",
+      "น้ำพริกสูตรคุณยาย"
+     ],
+     [
+      "เด่นตรงไหน",
+      "ตำสดทุกเช้า"
+     ],
+     [
+      "ราคา",
+      "ขวดละ 39 บาท"
+     ],
+     [
+      "สั่งยังไง",
+      "ทักแชตได้เลย"
+     ]
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "เปิด TikTok | กดปุ่มบวก",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "home",
+    "head": "4. เอาคลิปเข้าแอป",
+    "color": "#ff6a1f",
+    "items": [
+     {
+      "at": "c2+0.5"
+     }
+    ]
+   },
+   "pause": 0.45,
+   "tts": "เปิด ติ๊กต็อก | กดปุ่มบวก"
+  },
+  {
+   "who": "lung",
+   "say": "กดอัปโหลด | เลือกสี่คลิป | กดถัดไป",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "pick",
+    "head": "4. เอาคลิปเข้าแอป",
+    "color": "#ff6a1f",
+    "items": [
+     {
+      "at": "c1+0.7"
+     },
+     {
+      "at": "c2"
+     },
+     {
+      "at": "c2+0.35"
+     },
+     {
+      "at": "c2+0.7"
+     },
+     {
+      "at": "c2+1.05"
+     },
+     {
+      "at": "c3+0.6"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "กดแก้ไข | เลื่อนไปจุดที่ไม่เอา | กดแยก | แตะท่อนนั้น กดลบ",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "cut",
+    "head": "5. ตัดส่วนเกิน",
+    "color": "#a77bff",
+    "items": [
+     {
+      "at": "c1+0.6"
+     },
+     {
+      "at": "c2+0.9"
+     },
+     {
+      "at": "c3+0.4"
+     },
+     {
+      "at": "c4+0.4"
+     },
+     {
+      "at": "c4+1.2"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "กดข้อความ | พิมพ์ชื่อกับราคา | อย่าวางชิดขอบ",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "text",
+    "head": "6. ใส่ข้อความ",
+    "color": "#ff3d6e",
+    "items": [
+     {
+      "at": "c1+0.6"
+     },
+     {
+      "at": "c2+0.2"
+     },
+     {
+      "at": "c3+0.4"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "กดคำบรรยาย | ได้ซับอัตโนมัติ | แตะซับ แก้คำผิด",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "caps",
+    "head": "7. ใส่ซับ",
+    "color": "#3fa9c9",
+    "items": [
+     {
+      "at": "c1+0.7"
+     },
+     {
+      "at": "c3+0.4"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "ไม่มีปุ่มนี้ | กดข้อความ พิมพ์เอง",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "text",
+    "head": "7. ใส่ซับ",
+    "color": "#3fa9c9",
+    "items": [
+     {
+      "at": "c2+0.5"
+     },
+     {
+      "at": "c2+1.0"
+     }
+    ],
+    "typed": "ตำสดทุกเช้า"
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "กดถัดไป | กดเลือกปก | เอาภาพที่เห็นของชัด | กดบันทึก",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "cover",
+    "head": "8. เลือกปก",
+    "color": "#2f8f5a",
+    "items": [
+     {
+      "at": "c1+0.6"
+     },
+     {
+      "at": "c2+0.6"
+     },
+     {
+      "at": "c3+0.8"
+     },
+     {
+      "at": "c4+0.5"
+     }
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "แคปชั่น | ขึ้นต้นด้วยชื่อกับราคา",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "post",
+    "head": "9. โพสต์",
+    "color": "#ff6a1f",
+    "items": [
+     {
+      "at": "c1+0.5"
+     }
+    ],
+    "rows": [
+     "น้ำพริก 39 บาท",
+     "ตำสดทุกเช้า",
+     "ทักแชตได้เลย"
+    ]
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "แจ้งว่าโปรโมทของเราเอง | กดโพสต์",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 215,
+     "y": 1440,
+     "size": 0.74
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "phone",
+    "view": "post",
+    "head": "9. โพสต์",
+    "color": "#ff6a1f",
+    "items": [
+     {
+      "at": "c1-1"
+     },
+     {
+      "at": "c1+1.0"
+     },
+     {
+      "at": "c2+0.5"
+     }
+    ],
+    "rows": [
+     "น้ำพริก 39 บาท",
+     "ตำสดทุกเช้า",
+     "ทักแชตได้เลย"
+    ],
+    "full": true
+   },
+   "pause": 1.2
+  },
+  {
+   "who": "lung",
+   "say": "เซฟไว้ทำตาม",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 540,
+     "y": 1440,
+     "size": 0.72
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "up": true
+    }
+   ],
+   "teach": {
+    "kind": "save",
+    "head": "เซฟไว้ทำตาม",
+    "items": [
+     {
+      "text": "แสงหน้าต่าง + เช็ดเลนส์",
+      "at": 0.1
+     },
+     {
+      "text": "ถ่าย 4 ช็อต ช็อตละ 3 วินาที",
+      "at": 0.22
+     },
+     {
+      "text": "พูด: ของ จุดเด่น ราคา สั่งยังไง",
+      "at": 0.33999999999999997
+     },
+     {
+      "text": "ตัด ใส่ข้อความ ใส่ซับ",
+      "at": 0.45999999999999996
+     },
+     {
+      "text": "เลือกปก เขียนแคปชั่น โพสต์",
+      "at": 0.58
+     }
+    ]
+   },
+   "pause": 2.6
+  },
+  {
+   "who": "lung",
+   "title": [
+    "ติดขั้นไหน",
+    "*คอมเมนต์มา"
+   ],
+   "say": "ติดขั้นไหน คอมเมนต์มา | กดติดตาม ลุงสอนฟรี",
+   "set": "sauce",
+   "vivid": true,
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "prop": {
+    "pic": "ad",
+    "x": 780,
+    "y": 1060,
+    "size": 1.9
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    }
+   ],
+   "follow": true,
+   "pause": 1.6
+  }
+ ]
+}
