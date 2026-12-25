@@ -1,0 +1,335 @@
+{
+ "name": "ใครส่งของมาหน้าห้องลุง",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "เมื่อคืนลุงนอนคนเดียว | ล็อกประตูแล้ว | แต่เงินหายสามพัน",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "wallet",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "ใครเอาเงิน",
+    "*ของลุงไป"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "สองวันต่อมา | มีกล่องปริศนาหน้าห้อง | ข้างในคือรองเท้าแตะทอง",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "boxSandals",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "กล่องที่ 1"
+  },
+  {
+   "who": "lung",
+   "say": "คืนนั้นเงินหายอีก | แล้วกล่องที่สองก็มา | ข้างในคือหม้อห้าใบ",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "boxPots",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "กล่องที่ 2",
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ลุงสงสัยคนข้างห้อง | แต่เขาไม่อยู่มาสามวันแล้ว",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "nextdoor",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ผู้ต้องสงสัย 1"
+  },
+  {
+   "who": "lung",
+   "say": "สงสัยแมว | แต่แมวกดมือถือไม่เป็น",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "shrug",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "catphone",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ผู้ต้องสงสัย 2"
+  },
+  {
+   "who": "lung",
+   "say": "คืนต่อมา ลุงตั้งกล้อง | ถ่ายตัวเองตอนนอน",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "tripod",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ตีสอง | มีคนลุกขึ้นมาในความมืด | แล้วหยิบมือถือลุง",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "shadow",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ภาพจากกล้อง"
+  },
+  {
+   "who": "lung",
+   "say": "คนนั้นใส่ผ้าขาวม้า | ลายเดียวกับลุง",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "sarong",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ภาพจากกล้อง",
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ลุงเอง! | ตื่นเข้าห้องน้ำ เจอของลดราคา | กดซื้อ แล้วหลับต่อ",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "caught",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลุงลบบัตรออกจากแอป | อยากได้อะไร รอเช้าค่อยซื้อ",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "nocard",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "แต่เช้านี้ มีกล่องมาอีกใบ | ลุงยังไม่กล้าเปิด | อยากรู้กดติดตาม",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "parcel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 1.8,
+   "title": [
+    "กล่องที่ 3",
+    "*มีอะไร"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
