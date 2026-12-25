@@ -1,0 +1,423 @@
+{
+ "name": "เขารู้ได้ยังไง",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "คนแปลกหน้า รู้ว่าลุงอยู่ห้องหนึ่ง | เขารู้ได้ยังไง",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "stranger",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "เขารู้",
+    "*ได้ยังไง"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ลุงคิดทั้งคืน | บอกใครบ้าง | ก็ไม่เคยบอกใคร",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c3",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "stranger",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "จนลุงเดินผ่านถังขยะ | แล้วขนลุก",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "trash",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "เบาะแส"
+  },
+  {
+   "who": "lung",
+   "say": "กล่องที่ลุงทิ้งไว้ | ป้ายยังอยู่ครบ",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "trash",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ชื่อ เบอร์โทร เลขห้อง | ใครหยิบไปก็รู้หมด",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "shipLabel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ตั้งแต่วันนั้น | ก่อนทิ้งกล่อง ลุงฉีกป้ายก่อน",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "tornLabel",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "หรือเอาปากกาดำ | ขีดทับให้มิด",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "scribble",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "เจอข้อความแปลกๆ | ไม่ต้องตอบ แคปไว้ แล้วบล็อก",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "blockIt",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ถ้าเขาขู่ หรือมาถึงหน้าห้อง | แจ้งตำรวจ หนึ่งเก้าหนึ่ง",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "call191",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลุงบล็อกเบอร์นั้นแล้ว | แต่อีกนาที | มีข้อความจากธนาคาร | บัญชีคุณผิดปกติ กดลิงก์ด่วน | อยากรู้กดติดตาม",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c3",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "bankLink",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 1.8,
+   "title": [
+    "กดหรือ",
+    "*ไม่กด"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
