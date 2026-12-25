@@ -249,9 +249,14 @@ const KINDS = {
       for (let i = 0; i < 9; i++) { const x = -110 + i * 28, y = -238 - 26 * sin(i / 8 * PI) + (i % 2) * 22; line([[x - 12, y], [x, y - 12], [x + 10, y], [x, y + 8]], 5, '#8f7b9c'); }
       blob([[-112, -196], [0, -216], [112, -196], [126, -120], [128, -50], [84, 14], [0, 30], [-84, 14], [-128, -50], [-126, -120]], S, {lw: 9, shade: .8});
       g.save(); g.globalAlpha = .55; blob([[-88, -58], [0, -46], [88, -58], [92, -20], [60, 12], [0, 20], [-60, 12], [-92, -20]], D, none); g.restore();
-      eye(-48 + L * 22, -118 + p.nod, 44, 36, p.lid, p.px, p.py, 10, D); eye(50 + L * 22, -118 + p.nod, 44, 36, p.lid, p.px, p.py, 10, D); for (const s of [-1, 1]) line([[s * 50 - 46 + L * 22, -160 - p.brow * 26 + (s < 0 ? 4 : 0)], [s * 50 + L * 22, -172 - p.brow * 30], [s * 50 + 46 + L * 22, -160 - p.brow * 26 + (s > 0 ? 4 : 0)]], 20, '#3d3048'); for (const s of [-1, 1]) line([[s * 50 - 24 + L * 22, -72], [s * 50 + 22 + L * 22, -72]], 4);
-      mouth(L * 26, -6, 34, p.mouth, p.smile ? -1 : .7); blob([[L * 26 - 74, -22], [L * 26 - 40, -50], [L * 26, -42], [L * 26 + 40, -50], [L * 26 + 74, -22], [L * 26 + 30, -20], [L * 26, -24], [L * 26 - 30, -20]], '#3d3048', {lw: 5}); oval(L * 36, -64, 32, 26, '#e8a57b', {lw: 7});
-      if (p.mouth < .4) line([[L * 26 + 30, 0], [L * 26 + 96, 16]], 7, '#f0d9a0');
+      // feelings: eye size, lids, pupil size, then each brow's inner and outer end (minus is up)
+      const F = {shock: [1.22, 0, 0, 7, -34, -30, -34, -30], scared: [1.16, 0, .05, 6, -40, 6, -40, 6], cry: [1, .34, .34, 12, -38, 14, -38, 14], sus: [1, .66, .14, 9, 20, 2, -34, -30], smug: [1, .42, .42, 10, -16, -16, -16, -16]}[p.face];
+      const [ez, ll, lr, pr, li, lo, ri, ro] = F || [1, p.lid, p.lid, 10, 0, 0, 0, 0], px = p.face === 'sus' ? .9 : p.px;
+      eye(-48 + L * 22, -118 + p.nod, 44 * ez, 36 * ez, ll, px, p.py, pr, D); eye(50 + L * 22, -118 + p.nod, 44 * ez, 36 * ez, lr, px, p.py, pr, D); for (const s of [-1, 1]) { const inner = s < 0 ? li : ri, outer = s < 0 ? lo : ro, a = s < 0 ? outer : inner, c = s < 0 ? inner : outer, up = F ? 0 : p.brow; line([[s * 50 - 46 + L * 22, -160 - up * 26 + (s < 0 ? 4 : 0) + a], [s * 50 + L * 22, -172 - up * 30 + (a + c) / 2], [s * 50 + 46 + L * 22, -160 - up * 26 + (s > 0 ? 4 : 0) + c]], 20, '#3d3048'); } for (const s of [-1, 1]) line([[s * 50 - 24 + L * 22, -72], [s * 50 + 22 + L * 22, -72]], 4);
+      mouth(L * 26, -6, p.face === 'shock' ? 44 : 34, p.face === 'shock' || p.face === 'scared' ? max(p.mouth, .45) : p.mouth, p.face === 'smug' || p.smile ? -1 : p.face === 'cry' ? 1.4 : .7); blob([[L * 26 - 74, -22], [L * 26 - 40, -50], [L * 26, -42], [L * 26 + 40, -50], [L * 26 + 74, -22], [L * 26 + 30, -20], [L * 26, -24], [L * 26 - 30, -20]], '#3d3048', {lw: 5}); oval(L * 36, -64, 32, 26, '#e8a57b', {lw: 7});
+      if (p.face === 'cry') for (const s of [-1, 1]) { const x = s * 74 + L * 22; tube([[x, -92], [x + s * 14, -40], [x + s * 18, 26]], 17, '#7fd0ff'); const q = (T * 1.7 + (s > 0 ? .5 : 0)) % 1; oval(x + s * 30, 40 + q * 110, 12, 17, '#7fd0ff', {lw: 5}); }
+      if (p.face === 'shock' || p.face === 'scared') { sweat(118, -170); for (let i = 0; i < 3; i++) line([[-36 + i * 36, -226], [-36 + i * 36, -188 + 8 * sin(T * 30 + i)]], 8, '#5b6fd0'); }
+      if (p.mouth < .4 && !F) line([[L * 26 + 30, 0], [L * 26 + 96, 16]], 7, '#f0d9a0');
     }, p.tilt);
     arm(118, -540, p.R[0], p.R[1], 46, S, S, -1, 0);
   },
@@ -297,6 +302,7 @@ const KINDS = {
 // Acting: each action bends the pose while its weight w is up. u = seconds since it began.
 const REST = {uncle: {L: [-150, -350], R: [150, -350], lid: .5, brow: 0, px: 0, py: 0}, nephew: {L: [-96, -380], R: [96, -380], lid: 0, brow: .3, px: 0, py: 0}, niece: {L: [-112, -300], R: [112, -300], lid: 0, brow: .3, px: 0, py: 0}, soy: {L: [-150, -190], R: [150, -190], lid: .25, brow: 0, px: 0, py: 0}};
 const ACTIONS = {
+  face(P, u, w, k) { if (w > .4) P.face = k.f; },
   panic(P, u, w, k) { const h = P.kind === 'uncle' ? -680 : P.kind === 'soy' ? -520 : P.kind === 'niece' ? -790 : -860; mix(P, 'L', [-190 + 40 * sin(u * 23), h + 60 * sin(u * 19)], w); mix(P, 'R', [190 + 40 * sin(u * 21 + 1), h + 60 * cos(u * 20)], w); P.panic = max(P.panic, w); P.brow += w; P.x += w * 5 * sin(u * 47); P.tilt += w * .07 * sin(u * 13); P.jump += w * 34 * abs(sin(u * 9)); P.open = max(P.open, .35 * w); },
   point(P, u, w, k) { mix(P, 'R', [k.up ? 120 : 270, k.up ? P.top - 60 : -560 + 8 * sin(u * 9)], w); P.look = lerp(P.look, .8, w); P.px = lerp(P.px, .7, w); },
   you(P, u, w) { mix(P, 'R', [96, -470 + 12 * sin(u * 8)], w); P.lean += .05 * w; P.brow += .5 * w; },

@@ -21,6 +21,7 @@ Good for jokes and for teaching through a conversation. Full example: `examples/
 - **vivid**: stronger set colours, for the first and last scene. Otherwise sets stay softer than the characters.
 - **pc**: a computer with arms, `cook`, `type` or `done`. It takes the place of the fridge.
 - **do**: `panic`, `point` (`up`), `you`, `shrug`, `think`, `lookup`, `stare`, `peek`, `grab`, `hop`, `smile`, `walk`, `leave`, `arrive`. `at` takes seconds or `"c2"`.
+- Feelings: `{"do": "face", "f": "shock", "at": "c2", "for": 99}` with `shock`, `scared`, `cry`, `sus` or `smug` (the uncle only). Put it last in `do`.
 - **badge**: a short tag on the scene, such as `"ตอน 2/7"`. **follow**: `true` on the last scene shows a follow button that a
   finger presses in the last 2.5 seconds; give that scene `"pause": 1.5`.
 - **cast** kinds: `uncle`, `nephew`, `niece`, `soy`.

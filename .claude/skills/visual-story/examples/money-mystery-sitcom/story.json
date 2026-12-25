@@ -31,6 +31,13 @@
      "who": "lung",
      "do": "panic",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c3",
+     "for": 99
     }
    ],
    "prop": {
@@ -64,6 +71,20 @@
      "who": "lung",
      "do": "stare",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": "c3",
+     "for": 99
     }
    ],
    "prop": {
@@ -92,6 +113,20 @@
      "who": "lung",
      "do": "panic",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c3",
+     "for": 99
     }
    ],
    "prop": {
@@ -121,6 +156,13 @@
      "who": "lung",
      "do": "think",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
     }
    ],
    "prop": {
@@ -149,6 +191,20 @@
      "who": "lung",
      "do": "shrug",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c2",
+     "for": 99
     }
    ],
    "prop": {
@@ -177,6 +233,13 @@
      "who": "lung",
      "do": "point",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
     }
    ],
    "prop": {
@@ -204,6 +267,20 @@
      "who": "lung",
      "do": "stare",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c3",
+     "for": 99
     }
    ],
    "prop": {
@@ -232,6 +309,20 @@
      "who": "lung",
      "do": "panic",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
     }
    ],
    "prop": {
@@ -261,6 +352,20 @@
      "who": "lung",
      "do": "panic",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c2",
+     "for": 99
     }
    ],
    "prop": {
@@ -288,6 +393,13 @@
      "who": "lung",
      "do": "point",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
     }
    ],
    "prop": {
@@ -315,6 +427,20 @@
      "who": "lung",
      "do": "you",
      "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": "c3",
+     "for": 99
     }
    ],
    "prop": {
