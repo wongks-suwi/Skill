@@ -1,0 +1,308 @@
+{
+ "name": "เงินลุงหายไปไหน",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "เงินเดือนหมื่นห้า | สามวันเหลือยี่สิบบาท | ลุงนึกว่าโดนขโมย",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "wallet",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "เงินลุง",
+    "*หายไปไหน"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "วันแรก จ่ายค่าห้องสี่พัน | เป็นคนดีมาก",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "smile",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "rent",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "วันที่ 1"
+  },
+  {
+   "who": "lung",
+   "say": "ตกเย็น เลี้ยงเพื่อนทั้งซอย | หมดไปสามพัน",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "hop",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "feast",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "วันที่ 1"
+  },
+  {
+   "who": "lung",
+   "say": "วันที่สอง ซื้อรองเท้าแตะทอง | เดินแล้วดูมีฐานะ",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "sandals",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "วันที่ 2"
+  },
+  {
+   "who": "lung",
+   "say": "ได้ปลาทองพร้อมตู้ สามพัน | มันมองหน้าลุงก่อน",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "fish",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "วันที่ 2"
+  },
+  {
+   "who": "lung",
+   "say": "วันที่สาม หม้อลดราคาห้าใบ | ลุงต้มไข่เป็นอย่างเดียว",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "shrug",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "pots",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "วันที่ 3"
+  },
+  {
+   "who": "lung",
+   "say": "พอจดดูถึงรู้ | คนร้ายคือลุงเอง",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "receipt",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "เดือนต่อมา เงินออกปุ๊บ | แยกค่าห้อง แยกเงินออม | ที่เหลือกินวันละสามร้อย",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "jars",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "เดือนต่อมา"
+  },
+  {
+   "who": "lung",
+   "say": "สิ้นเดือนมีเงินเหลือครั้งแรก | ปลายังอยู่ | แต่หม้อขายคืนไม่ได้",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "smile",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "tank",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "สิ้นเดือน"
+  },
+  {
+   "who": "lung",
+   "say": "ใครเป็นแบบลุง คอมเมนต์มา | กดติดตาม เดี๋ยวลุงเล่าต่อ",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    }
+   ],
+   "prop": {
+    "pic": "wallet",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 1.6,
+   "title": [
+    "ใครเป็นแบบลุง",
+    "*คอมเมนต์มา"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
