@@ -1,0 +1,407 @@
+{
+ "name": "ตำรวจโทรมา ตอนจบ",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "ผมเป็นตำรวจ | คุณพัวพันคดีฟอกเงิน",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "police",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "ตอนจบ",
+    "*ตำรวจโทรมา"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "เขาบอกว่า ห้ามบอกใคร | ให้โอนเงินมาตรวจสอบ",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "police",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลุงมือสั่น | แต่นึกขึ้นได้",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "police",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ตำรวจจริง | ไม่ให้โอนเงินไปตรวจสอบ",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "noTransfer",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "จับพิรุธ"
+  },
+  {
+   "who": "lung",
+   "say": "ลุงเลยวางสาย | แล้วโทรหนึ่งเก้าหนึ่ง ถามเอง",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "hangUp",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "เรื่องทั้งหมดนี้ สอนลุงหกข้อ | กล่องไม่ได้สั่ง ไม่จ่าย | บัญชี ห้ามให้ใครใช้",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "recap2",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "เงินเข้าแปลกๆ ไม่โอนเอง | ป้ายกล่อง ฉีกก่อนทิ้ง",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "recap4",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ลิงก์ในข้อความ ไม่กด | ใครให้โอนตรวจสอบ วางสาย",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "recap6",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "เซฟคลิปนี้ไว้ | แล้วส่งให้คนที่บ้านดู",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "recap6",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ใครเคยเจอข้อไหน | คอมเมนต์บอกลุง | แล้วกดติดตาม รอเรื่องใหม่",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "recap6",
+    "x": 775,
+    "y": 1090,
+    "size": 0.9
+   },
+   "pause": 1.8,
+   "title": [
+    "จบแล้ว",
+    "*เจอข้อไหน"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
