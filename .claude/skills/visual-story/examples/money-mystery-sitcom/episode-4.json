@@ -1,0 +1,424 @@
+{
+ "name": "เงินใครเข้าบัญชี",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "มีเงินเข้าบัญชีลุง ห้าพันบาท | ลุงไม่รู้จักคนโอน",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "surprise",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "title": [
+    "เงินใคร",
+    "*เข้าบัญชี"
+   ],
+   "vivid": true,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ลุงดีใจอยู่สามวินาที",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 1.6,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "keepMoney",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "แล้วเบอร์แปลกก็โทรมา | ขอโทษครับ ผมโอนผิด",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "stare",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "caller",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "สายที่ 1"
+  },
+  {
+   "who": "lung",
+   "say": "เขาเร่งมาก | ช่วยโอนคืนเดี๋ยวนี้เลยครับ",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "caller",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ลุงกำลังจะโอน | แต่เลขบัญชีที่ให้มา | ไม่ใช่บัญชีที่โอนเข้า",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "cry",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c3",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "otherAcc",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "จับพิรุธ"
+  },
+  {
+   "who": "lung",
+   "say": "ลุงไม่โอน | เพราะเงินนี้อาจเป็นเงินที่โกงคนอื่นมา",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "scared",
+     "at": "c2",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "noSend",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "ถ้ามีเงินเข้ามาแบบนี้ | หนึ่ง อย่าใช้ | สอง อย่าโอนคืนเอง",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "keepMoney",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "จำ 3 ข้อ"
+  },
+  {
+   "who": "lung",
+   "say": "สาม โทรหาธนาคาร | ให้ธนาคารตรวจและดึงคืน",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "bank",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5,
+   "badge": "จำ 3 ข้อ"
+  },
+  {
+   "who": "lung",
+   "say": "โดนขู่หรือสงสัย | โทรหนึ่งสี่สี่หนึ่ง",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "sus",
+     "at": 0,
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "hotlineSlip",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 0.5
+  },
+  {
+   "who": "lung",
+   "say": "พอลุงบอกว่าจะแจ้งธนาคาร | เขาวางสายทันที | แล้วส่งข้อความมาว่า | ลุงอยู่ห้องหนึ่งใช่ไหม | อยากรู้กดติดตาม",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 290,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "smug",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "f": "shock",
+     "at": "c4",
+     "for": 99
+    }
+   ],
+   "prop": {
+    "pic": "caller",
+    "x": 775,
+    "y": 1060,
+    "size": 1.15
+   },
+   "pause": 1.8,
+   "title": [
+    "เขารู้ได้ไง",
+    "*ว่าลุงอยู่ไหน"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
