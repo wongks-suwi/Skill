@@ -81,3 +81,5 @@ Each `cast` entry can have its own free voice: `voice: {voice, pitch, rate, plai
 (no pitch, speed or mood change): the user heard raised and boosted voices as broken. The user's
 choice is ลุงชิต in `th-TH-NiwatNeural`, rate -9%, as in `examples/twelve-nights`. Without `plain`, a scene's `mood` changes pitch and speed;
 `clear: true` adds EQ and compression, so use it only when the user asks.
+
+`"narrator": {"phrased": true}` reads each `|` phrase on its own and joins them with a set breath (`breath`, default 0.22 s), so a Thai voice pauses only where the script has `|`. Put `|` wherever a pause is wanted; spaces between Thai words inside a phrase are removed.

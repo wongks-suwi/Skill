@@ -73,13 +73,37 @@ function narrate(story) {
   const MOOD = {shock: [26, 14], panic: [22, 18], excited: [24, 12], curious: [12, 2], sad: [-12, -14]}, num = x => parseFloat(x) || 0, sign = x => (x < 0 ? '' : '+') + x; // Hz, % on top of the speaker's own
   for (const x of job.items) if (MOOD[x.mood] && !x.plain) { // "plain": true on a speaker's voice keeps it exactly as the service made it
     x.pitch = sign(num(x.pitch || job.pitch) + MOOD[x.mood][0]) + 'Hz'; x.rate = sign(num(x.rate || job.rate) + MOOD[x.mood][1]) + '%'; }
+  // "phrased": true on the narrator: each "|" phrase is read on its own, then joined with a set breath, so pauses fall only where the script puts them.
+  let scenesItems = null;
+  if (v.phrased) {
+    scenesItems = job.items;
+    const th = /(?<=[\u0E00-\u0E7F])\s+(?=[\u0E00-\u0E7F])/g;
+    job.items = scenesItems.flatMap((x, i) => (story.scenes[i].tts || story.scenes[i].say).split('|').map((part, k) => ({...x, text: part.trim().replace(th, ''), out: x.out.replace(/mp3$/, `p${k}.mp3`), scene: i})));
+  }
   for (let n = 0; n < 4; n++) { // the free service drops a connection now and then
     r = spawnSync(py, [path.join(__dirname, 'tts.py')], {input: JSON.stringify(job), encoding: 'utf8'});
     if (!r.status) break;
     if (/ModuleNotFoundError/.test(r.stderr)) die('edge-tts is missing. Run: pip install edge-tts  (or set STORY_PYTHON to a Python that has it)');
   }
   if (r.status) die(`the voice service did not answer for ${job.voice}:\n${r.stderr.slice(-500)}\nTry the other Thai voice, or use the user's own recording.`);
-  JSON.parse(r.stdout).forEach((w, i) => fs.writeFileSync(job.items[i].out.replace(/mp3$/, 'json'), JSON.stringify(w)));
+  let timings = JSON.parse(r.stdout);
+  if (scenesItems) {
+    const trim = 'silenceremove=start_periods=1:start_threshold=-45dB', breath = v.breath ?? .22;
+    timings = scenesItems.map((x, i) => {
+      const own = job.items.map((p, n) => [p, timings[n]]).filter(([p]) => p.scene === i), words = []; let at = 0;
+      const wavs = own.map(([p, w], k) => {
+        const wav = p.out.replace(/mp3$/, 'wav');
+        ff('ffmpeg', ['-y', '-v', 'error', '-i', p.out, '-af', `${trim},areverse,${trim},areverse,apad=pad_dur=${k === own.length - 1 ? 0 : breath}`, '-ac', '1', '-ar', '24000', wav]);
+        words.push(...w.map(q => [at + q[0] - w[0][0], q[1], q[2]])); at += seconds(wav); return wav;
+      });
+      const list = x.out.replace(/mp3$/, 'txt'); fs.writeFileSync(list, wavs.map(f => `file '${path.resolve(f)}'`).join('\n'));
+      ff('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-b:a', '128k', x.out]);
+      for (const f of [list, ...wavs, ...own.map(([p]) => p.out)]) fs.unlinkSync(f);
+      return words;
+    });
+    job.items = scenesItems;
+  }
+  timings.forEach((w, i) => fs.writeFileSync(job.items[i].out.replace(/mp3$/, 'json'), JSON.stringify(w)));
   for (const x of job.items) if (x.clear) { // "clear": true on a speaker's voice: less boom, crisper consonants, steadier and louder; same length, so the word timings still fit
     const raw = x.out.replace(/mp3$/, 'raw.mp3'); fs.renameSync(x.out, raw);
     ff('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-af', 'highpass=f=130,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=4,treble=g=2:f=8000,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=3,volume=3dB,alimiter=limit=0.9:level=0', '-b:a', '128k', x.out]); fs.unlinkSync(raw);
