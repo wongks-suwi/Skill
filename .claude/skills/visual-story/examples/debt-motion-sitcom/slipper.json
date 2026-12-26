@@ -1,0 +1,679 @@
+{
+ "name": "รองเท้าแตะหายข้างเดียว",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%",
+  "phrased": true
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "ตื่นมา | รองเท้าลุง | หายไปข้างหนึ่ง",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": -120,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "walk",
+     "at": 0,
+     "for": 1.3,
+     "to": 300
+    },
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 1.5,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "shock"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "title": [
+    "รองเท้าหาย",
+    "*ข้างเดียว"
+   ],
+   "vivid": true
+  },
+  {
+   "who": "lung",
+   "say": "ใครเอาไป | ลุงจะสืบเอง",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "badge": "คดีรองเท้า",
+   "prop": {
+    "pic": "search",
+    "x": 790,
+    "y": 1080,
+    "size": 1.0,
+    "from": 1300
+   }
+  },
+  {
+   "who": "lung",
+   "say": "ผู้ต้องสงสัยคนแรก | แมวส้มข้างบ้าน",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "badge": "สอบปากคำ",
+   "prop": {
+    "pic": "catLook",
+    "x": 780,
+    "y": 1150,
+    "size": 1.05,
+    "from": 1300
+   }
+  },
+  {
+   "who": "lung",
+   "say": "ถามแล้วไม่ตอบ | แถมหาวใส่ | มีพิรุธชัดๆ",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "shock"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "smug"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "badge": "สอบปากคำ",
+   "prop": {
+    "pic": "catYawn",
+    "x": 780,
+    "y": 1150,
+    "size": 1.05
+   }
+  },
+  {
+   "who": "lung",
+   "say": "เฮ้ย | รองเท้าลุงมีขา | แล้วมันวิ่งหนี",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 350,
+     "y": 1430,
+     "size": 0.72
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "dash",
+     "at": "c3",
+     "for": 99,
+     "r": 170
+    },
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "shock"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "shake": true,
+   "prop": {
+    "pic": "slipperRun",
+    "x": 780,
+    "y": 1220,
+    "size": 0.8,
+    "chase": 140,
+    "hop": 80
+   }
+  },
+  {
+   "who": "lung",
+   "say": "ลุงวิ่งตาม | จนสะดุดล้ม | มันหนีเข้าครัว",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 640,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "fall",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "scared"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "cry"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "prop": {
+    "pic": "slipperRun",
+    "x": 760,
+    "y": 1190,
+    "size": 0.8,
+    "hop": 60,
+    "from": 300,
+    "dur": 1.0
+   }
+  },
+  {
+   "who": "lung",
+   "say": "ลุงหิวน้ำ | เปิดตู้เย็น | แล้วก็เจอ",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 80,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "walk",
+     "at": 0,
+     "for": 1.3,
+     "to": 300
+    },
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "shock"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "lung",
+   "say": "รองเท้าลุง | ใส่แว่นดำ | นอนตากเย็นอยู่ข้างน้ำปลา",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "shock"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "prop": {
+    "pic": "fridgeShoe",
+    "x": 790,
+    "y": 1070,
+    "size": 1.0
+   }
+  },
+  {
+   "who": "lung",
+   "say": "มันบอกว่า | ข้างนอกร้อน | ขอลาพักหนึ่งวัน",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "shrug",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "smug"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": -1
+    }
+   ],
+   "pause": 0.35,
+   "prop": {
+    "pic": "slipperRun",
+    "x": 780,
+    "y": 1180,
+    "size": 0.9,
+    "hop": 25
+   }
+  },
+  {
+   "who": "lung",
+   "say": "ลุงยอมจ่าย | ค่าจ้างเป็นน้ำแข็งสองก้อน | มันถึงยอมกลับ",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "hop",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "pause": 0.35,
+   "prop": {
+    "pic": "slipper",
+    "x": 790,
+    "y": 1330,
+    "size": 0.8,
+    "hop": 40
+   }
+  },
+  {
+   "who": "lung",
+   "say": "ครบสองข้างแล้ว | ลุงมีความสุข | เอ๊ะ",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 420,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "hop",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "shock"
+    }
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "lung",
+   "say": "แล้วอีกข้าง | กระโดดเข้าตู้เย็น | ไปแทนแล้ว",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 340,
+     "y": 1430,
+     "size": 0.75
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "dash",
+     "at": "c3",
+     "for": 99,
+     "r": 150
+    },
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "scared"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "cry"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": 1
+    }
+   ],
+   "pause": 0.35,
+   "shake": true,
+   "prop": {
+    "pic": "slipperRun",
+    "x": 790,
+    "y": 1220,
+    "size": 0.7,
+    "chase": 120,
+    "hop": 90
+   }
+  },
+  {
+   "who": "lung",
+   "say": "แท็กเพื่อนขี้ลืม | แล้วกดติดตาม | มาช่วยลุงตามรองเท้า",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    },
+    {
+     "who": "lung",
+     "do": "onefoot",
+     "at": 0,
+     "for": 99,
+     "side": 1
+    }
+   ],
+   "pause": 1.8,
+   "title": [
+    "แท็กเพื่อน",
+    "*ขี้ลืม"
+   ],
+   "vivid": true,
+   "follow": true,
+   "prop": {
+    "pic": "slipperRun",
+    "x": 800,
+    "y": 1210,
+    "size": 0.6,
+    "hop": 40
+   }
+  }
+ ]
+}
