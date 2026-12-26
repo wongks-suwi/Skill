@@ -1,0 +1,545 @@
+{
+ "name": "บิลวิ่งไล่ลุง",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%"
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "ลุงซื้อพัดลม สามพัน | รูดบัตรไปก่อน",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": -120,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "walk",
+     "at": 0,
+     "for": 1.3,
+     "to": 300
+    },
+    {
+     "who": "lung",
+     "do": "smile",
+     "at": 1.3,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 1.3,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "fanBox",
+    "x": 780,
+    "y": 1150,
+    "size": 1.1,
+    "from": 1300
+   },
+   "pause": 0.45,
+   "title": [
+    "บิลวิ่งไล่",
+    "*ลุง"
+   ],
+   "vivid": true
+  },
+  {
+   "who": "lung",
+   "say": "สิ้นเดือน บิลมา | ลุงจ่ายแค่ขั้นต่ำ | สบายใจ",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 0.3,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0.3,
+     "for": 99,
+     "f": "shock"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "billLegs",
+    "x": 790,
+    "y": 1150,
+    "size": 0.75,
+    "from": 1300
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "เดือนต่อมา บิลไม่หาย | มันตัวใหญ่ขึ้น",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "shock"
+    }
+   ],
+   "prop": {
+    "pic": "billLegs",
+    "x": 780,
+    "y": 1100,
+    "size": 1.25,
+    "hop": 60
+   },
+   "pause": 0.45,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "แต่ลุงยังรูดเพิ่มอีก | หม้อ รองเท้า มือถือ",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "hop",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "boxPots",
+    "x": 780,
+    "y": 1090,
+    "size": 1.0,
+    "from": 1300
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "บิลเลยโกรธ | วิ่งไล่ลุง",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 350,
+     "y": 1430,
+     "size": 0.72
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "dash",
+     "at": 0,
+     "for": 99,
+     "r": 170
+    },
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "scared"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "cry"
+    }
+   ],
+   "prop": {
+    "pic": "billLegs",
+    "x": 830,
+    "y": 1150,
+    "size": 0.8,
+    "chase": 170,
+    "hop": 70
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "จนลุงสะดุดล้ม | ไปต่อไม่ไหว",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 640,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "fall",
+     "at": 0.5,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "scared"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0.5,
+     "for": 99,
+     "f": "cry"
+    }
+   ],
+   "prop": {
+    "pic": "billLegs",
+    "x": 880,
+    "y": 1100,
+    "size": 0.95,
+    "hop": 40,
+    "from": 1300,
+    "dur": 1.6
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "ลุงถึงรู้ความจริง | จ่ายขั้นต่ำ ยอดที่เหลือ | ยังโดนดอกเบี้ยทุกวัน",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "shock"
+    }
+   ],
+   "prop": {
+    "pic": "interest",
+    "x": 775,
+    "y": 1080,
+    "size": 1.1
+   },
+   "pause": 0.45,
+   "badge": "เฉลย"
+  },
+  {
+   "who": "lung",
+   "say": "ลุงเลยตั้งหลัก | หนึ่ง หยุดรูดเพิ่ม",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0.6,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "stopSwipe",
+    "x": 775,
+    "y": 1080,
+    "size": 1.1
+   },
+   "pause": 0.45,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "สอง จ่ายให้เต็มยอด | ไม่ไหว ก็จ่ายให้มากที่สุด",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "payFull",
+    "x": 775,
+    "y": 1080,
+    "size": 1.1
+   },
+   "pause": 0.45,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "สาม ยังไม่ไหว | ไปคุยกับธนาคาร ขอลดดอกเบี้ย",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 80,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "walk",
+     "at": 0,
+     "for": 1.5,
+     "to": 300
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "talkBank",
+    "x": 790,
+    "y": 1050,
+    "size": 1.0
+   },
+   "pause": 0.45,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "หลายเดือนผ่านไป | บิลตัวเล็กลง | แล้วก็เดินจากลุงไป",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "hop",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "billLegs",
+    "x": 1350,
+    "y": 1220,
+    "size": 0.45,
+    "hop": 30,
+    "from": 560,
+    "dur": 4.5
+   },
+   "pause": 0.45
+  },
+  {
+   "who": "lung",
+   "say": "ใครกำลังโดนบิลไล่ | เซฟคลิปนี้ไว้ | แล้วกดติดตามลุง",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "billLegs",
+    "x": 790,
+    "y": 1150,
+    "size": 0.5,
+    "hop": 25
+   },
+   "pause": 1.8,
+   "title": [
+    "ใครโดน",
+    "*บิลไล่อยู่"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
