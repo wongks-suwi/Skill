@@ -1,0 +1,589 @@
+{
+ "name": "แอปเงินกู้วิ่งตามทวง",
+ "style": "sitcom",
+ "voice": "scenes",
+ "narrator": {
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-9%",
+  "phrased": true
+ },
+ "cast": {
+  "lung": {
+   "kind": "uncle",
+   "name": "ลุงชิต",
+   "color": "#2f8f89"
+  }
+ },
+ "scenes": [
+  {
+   "who": "lung",
+   "say": "ลุงต้องใช้เงินด่วน | แล้วก็เจอโฆษณา | กู้ง่าย ได้ไว",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": -120,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "walk",
+     "at": 0,
+     "for": 1.3,
+     "to": 300
+    },
+    {
+     "who": "lung",
+     "do": "smile",
+     "at": 1.3,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "loanAd",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1,
+    "from": 1300
+   },
+   "pause": 0.35,
+   "title": [
+    "แอปเงินกู้",
+    "*วิ่งตามทวง"
+   ],
+   "vivid": true
+  },
+  {
+   "who": "lung",
+   "say": "แอปขอดูรายชื่อในเครื่อง | ลุงกดอนุญาตทันที",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "askContacts",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35
+  },
+  {
+   "who": "lung",
+   "say": "ขอกู้ห้าพัน | แต่เงินเข้าจริง | แค่สามพัน",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": "c3",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "shock"
+    }
+   ],
+   "prop": {
+    "pic": "got3000",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35
+  },
+  {
+   "who": "lung",
+   "say": "ผ่านไปเจ็ดวัน | โทรศัพท์งอกขา | วิ่งตามทวง",
+   "set": "cats",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 350,
+     "y": 1430,
+     "size": 0.72
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "dash",
+     "at": 0,
+     "for": 99,
+     "r": 170
+    },
+    {
+     "who": "lung",
+     "do": "panic",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "scared"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "cry"
+    }
+   ],
+   "prop": {
+    "pic": "phoneLegs",
+    "x": 780,
+    "y": 1150,
+    "size": 0.75,
+    "chase": 140,
+    "hop": 70
+   },
+   "pause": 0.35,
+   "shake": true
+  },
+  {
+   "who": "lung",
+   "say": "ไม่จ่าย | มันขู่ว่าจะโทรหา | ทุกคนในรายชื่อ",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 640,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "fall",
+     "at": "c2",
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "scared"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "cry"
+    }
+   ],
+   "prop": {
+    "pic": "phoneLegs",
+    "x": 880,
+    "y": 1100,
+    "size": 0.95,
+    "hop": 40
+   },
+   "pause": 0.35
+  },
+  {
+   "who": "lung",
+   "say": "จำสัญญาณไว้ | ข้อหนึ่ง | ให้โอนเงินก่อนได้กู้ | คือโกง",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0.6,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "payFee",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35,
+   "badge": "สัญญาณอันตราย"
+  },
+  {
+   "who": "lung",
+   "say": "ข้อสอง | ขอดูรายชื่อและรูปในเครื่อง | อย่ากดอนุญาต",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    }
+   ],
+   "prop": {
+    "pic": "askContacts",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35,
+   "badge": "สัญญาณอันตราย"
+  },
+  {
+   "who": "lung",
+   "say": "ข้อสาม | ดอกคิดเป็นรายวัน | หรือได้เงินไม่ครบ",
+   "set": "kitchen",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "think",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c3",
+     "for": 99,
+     "f": "shock"
+    }
+   ],
+   "prop": {
+    "pic": "dailyRate",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35,
+   "badge": "สัญญาณอันตราย"
+  },
+  {
+   "who": "lung",
+   "say": "กู้กันเอง | กฎหมายให้คิดดอก | ไม่เกินร้อยละสิบห้าต่อปี",
+   "set": "jelly",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "law15",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35,
+   "badge": "รู้ไว้"
+  },
+  {
+   "who": "lung",
+   "say": "ก่อนกู้ | เอาชื่อแอปไปเช็ก | ในเว็บแบงก์ชาติ | ไม่เจอชื่อ อย่ากู้",
+   "set": "mess",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 90,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "walk",
+     "at": 0,
+     "for": 1.4,
+     "to": 300
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c4",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "checkBot",
+    "x": 790,
+    "y": 1060,
+    "size": 1.05
+   },
+   "pause": 0.35,
+   "badge": "ทำแบบนี้"
+  },
+  {
+   "who": "lung",
+   "say": "ถ้าโดนแล้ว | อย่าโอนเพิ่ม | เก็บแชตและสลิปไว้ให้ครบ",
+   "set": "dojo",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "evidence",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35,
+   "badge": "ถ้าโดนแล้ว"
+  },
+  {
+   "who": "lung",
+   "say": "โทรปรึกษา | หนึ่งสองหนึ่งสาม | แจ้งความ | หนึ่งสี่สี่หนึ่ง",
+   "set": "shop",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "jolt",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "point",
+     "at": 0.6,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "call1213",
+    "x": 775,
+    "y": 1070,
+    "size": 1.1
+   },
+   "pause": 0.35,
+   "badge": "โทรเลย"
+  },
+  {
+   "who": "lung",
+   "say": "ส่งคลิปนี้ให้คนที่คุณรัก | ก่อนเขาจะกดกู้ | แล้วกดติดตามลุง",
+   "set": "sauce",
+   "camera": "wide",
+   "fridge": false,
+   "place": {
+    "lung": {
+     "x": 300,
+     "y": 1430
+    }
+   },
+   "do": [
+    {
+     "who": "lung",
+     "do": "you",
+     "at": 0,
+     "for": 99
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": 0,
+     "for": 99,
+     "f": "sus"
+    },
+    {
+     "who": "lung",
+     "do": "face",
+     "at": "c2",
+     "for": 99,
+     "f": "smug"
+    }
+   ],
+   "prop": {
+    "pic": "phoneLegs",
+    "x": 800,
+    "y": 1140,
+    "size": 0.6,
+    "hop": 30
+   },
+   "pause": 1.8,
+   "title": [
+    "ส่งให้",
+    "*คนที่รัก"
+   ],
+   "vivid": true,
+   "follow": true
+  }
+ ]
+}
