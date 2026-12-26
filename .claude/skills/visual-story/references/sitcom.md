@@ -22,6 +22,7 @@ Good for jokes and for teaching through a conversation. Full example: `examples/
 - **pc**: a computer with arms, `cook`, `type` or `done`. It takes the place of the fridge.
 - **do**: `panic`, `point` (`up`), `you`, `shrug`, `think`, `lookup`, `stare`, `peek`, `grab`, `hop`, `smile`, `walk`, `leave`, `arrive`. `at` takes seconds or `"c2"`.
 - Feelings: `{"do": "face", "f": "shock", "at": "c2", "for": 99}` with `shock`, `scared`, `cry`, `sus` or `smug` (the uncle only). Put it last in `do`.
+- Keep the speaker moving: `dash` (runs side to side, `r` px), `jolt` (startled jump), `fall` (topples; place near x=640 so the head stays in frame), beside `walk`. The `prop` can move too: `from` (slides in from that x, `dur` s), `hop` (bounce px), `chase` (sways after a dashing speaker, px).
 - **badge**: a short tag on the scene, such as `"ตอน 2/7"`. **follow**: `true` on the last scene shows a follow button that a
   finger presses in the last 2.5 seconds; give that scene `"pause": 1.5`.
 - **cast** kinds: `uncle`, `nephew`, `niece`, `soy`.
