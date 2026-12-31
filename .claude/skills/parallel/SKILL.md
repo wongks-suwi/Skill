@@ -19,9 +19,10 @@ This skill is the user's standing request to use subagents: start them without a
    - the one folder it may write to (a git worktree each if they edit the same repository)
    - where its inputs are
    - what it must not touch, publish or send
+   - to keep `PROGRESS.md` in its folder: percent done on the first line, then one short line per finished step
    - what to return: file paths, what it checked and how, what failed
 4. **Tell the user** in their language, in a few lines, what is running and what waits for what. Then end the turn.
-5. **Asked about progress?** Answer at once from the task list and the files the agents have written so far.
+5. **Asked about progress?** Answer at once from the `PROGRESS.md` files and the task list.
 6. **An agent finished?** Open its result and check it yourself, hand it over, then start whatever was waiting for it.
 
 ## Limits
@@ -29,6 +30,7 @@ This skill is the user's standing request to use subagents: start them without a
 | Situation | Do |
 | --- | --- |
 | Rendering, builds, full test suites | Prefix the command with `flock /tmp/heavy.lock` in every agent, so they take turns on the processor |
+| Stopping a program | By process id only. `pkill chrome` or `killall node` also kills the other agents' programs |
 | Two jobs change the same file | One agent does both, or worktrees and a merge at the end |
 | Plan quota | Parallel agents use it faster; say so once |
 | Publishing, paying, deleting, messaging people | Agents prepare it; the main conversation asks the user |
