@@ -32,4 +32,4 @@ In `.claude/skills/`, loaded automatically when this repository is open:
 - `video-director` from [win4r/video-director](https://github.com/win4r/video-director) at `4ea7a14` (MIT).
 - `earshot`, `real-sound` from [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) 1.0.0 (MIT). Install the tool from GitHub as the skill says: `earshot` on PyPI is a different project.
 
-The video skills also need Node, `ffmpeg` and Chrome. In a Claude Code cloud session, `reanimate` and `argo-guide` need `cdn.playwright.dev`, and `explainroo`'s free voice and `earshot`'s listening need `huggingface.co`, in the environment's allowed hosts.
+The video skills also need Node, `ffmpeg` and Chrome. In a Claude Code cloud session, `reanimate` and `argo-guide` need `cdn.playwright.dev`, `explainroo`'s free voice and `earshot`'s listening need `huggingface.co`, and `real-sound` downloads its recordings from Freesound and Mixkit (`freesound.org`, `cdn.freesound.org`, `mixkit.co`, `assets.mixkit.co`). Add the ones you use to the environment's allowed hosts.
