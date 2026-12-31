@@ -1,0 +1,4 @@
+# Files the bundled skills create inside their own folders when they run
+node_modules/
+__pycache__/
+.last-update-check
